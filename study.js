@@ -1,754 +1,579 @@
 /* ==========================================================================
-   STUDY.JS — CLEAN 100% GPU SCROLL ENGINE (ZERO CLIP-PATH/CANVAS STUTTER)
-   - Native-feel Lenis smooth scroll + GSAP ScrollTrigger
-   - Pure-GPU Circle -> Square -> Widescreen Poster Morph (borderRadius + scale)
-   - Flat, crisp Horizontal Filmstrip Reel (no rotateY blur, no card clipping)
-   - Smooth Circular Singularity Polarity Wipe (Light -> Dark)
-   - 3 Interactive Physics Labs + 4-Question Self-Test
+   FORMAT // VẬT LÍ 10 — INTERACTIVE STUDY ENGINE (NHÓM 1)
+   Features: Lenis Smooth Scroll, Hybrid [Enter] Navigation, Web Audio Click/Clack,
+             Notes Mode, ELI6 Mode, Matter.js Physics Lab, Quantum Spacetime Canvas
    ========================================================================== */
 
-(function () {
-  "use strict";
+document.addEventListener('DOMContentLoaded', () => {
 
-  var scrollPctEl = document.getElementById("scroll-pct");
-  var scrollBarEl = document.getElementById("scroll-bar");
-  var scrollNorm = 0;
+  /* --------------------------------------------------------------------------
+     1. WEB AUDIO SYNTHESIZER ("Click... Clack..." Obys tactile sound)
+     -------------------------------------------------------------------------- */
+  let soundEnabled = false;
+  let audioCtx = null;
 
-  /* ------------------------------------------------------------------------
-     1. LENIS SMOOTH SCROLL + SCROLL TELEMETRY & POLARITY INVERSION
-     ------------------------------------------------------------------------ */
-  var lenis = null;
-  if (window.Lenis) {
-    lenis = new window.Lenis({
-      duration: 1.05,
-      easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
-      smoothWheel: true
-    });
-    window.lenis = lenis;
-    if (window.ScrollTrigger) {
-      lenis.on("scroll", window.ScrollTrigger.update);
-    }
-    if (window.gsap && window.gsap.ticker) {
-      window.gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
-      window.gsap.ticker.lagSmoothing(0);
+  function playMechanicalTick(freq = 900, duration = 0.018) {
+    if (!soundEnabled) return;
+    try {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (e) {
+      // Ignore audio autoplay locks
     }
   }
 
-  document.querySelectorAll('.nav-links a[href^="#"]').forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      var target = document.querySelector(a.getAttribute("href"));
-      if (target && lenis) {
-        e.preventDefault();
-        lenis.scrollTo(target, { offset: -54 });
+  /* --------------------------------------------------------------------------
+     2. PRELOADER
+     -------------------------------------------------------------------------- */
+  const preloader = document.getElementById('preloader');
+  const preloaderCount = document.getElementById('preloaderCount');
+  let loadPct = 0;
+
+  const loadTimer = setInterval(() => {
+    loadPct += Math.floor(Math.random() * 18) + 9;
+    if (loadPct >= 100) {
+      loadPct = 100;
+      clearInterval(loadTimer);
+      setTimeout(() => {
+        preloader.classList.add('hidden');
+      }, 250);
+    }
+    preloaderCount.textContent = String(loadPct).padStart(3, '0') + '%';
+  }, 45);
+
+  /* --------------------------------------------------------------------------
+     3. LENIS SMOOTH SCROLL & TELEMETRY HUD
+     -------------------------------------------------------------------------- */
+  const sections = Array.from(document.querySelectorAll('.format-section'));
+  const scrollVelocityEl = document.getElementById('scrollVelocity');
+  const sectionCounterEl = document.getElementById('sectionCounter');
+  const progressBar = document.getElementById('progressBar');
+  let currentSectionIndex = 0;
+
+  let lenis = null;
+  if (typeof Lenis !== 'undefined') {
+    lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    lenis.on('scroll', (e) => {
+      const v = Math.abs(e.velocity * 60).toFixed(2);
+      scrollVelocityEl.textContent = `v = ${v} px/s`;
+    });
+  }
+
+  function updateScrollHUD() {
+    const scrollTop = window.scrollY;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
+    progressBar.style.width = `${pct}%`;
+
+    // Detect active section
+    const midScreen = scrollTop + window.innerHeight * 0.4;
+    sections.forEach((sec, idx) => {
+      const top = sec.offsetTop;
+      const bottom = top + sec.offsetHeight;
+      if (midScreen >= top && midScreen < bottom) {
+        if (currentSectionIndex !== idx) {
+          currentSectionIndex = idx;
+          sectionCounterEl.textContent = `0${idx + 1} / 0${sections.length}`;
+          playMechanicalTick(720, 0.015);
+        }
       }
+    });
+  }
+
+  window.addEventListener('scroll', updateScrollHUD, { passive: true });
+
+  function scrollToSection(index) {
+    const targetIdx = Math.max(0, Math.min(sections.length - 1, index));
+    const targetEl = sections[targetIdx];
+    if (!targetEl) return;
+    playMechanicalTick(1100, 0.025);
+    if (lenis) {
+      lenis.scrollTo(targetEl, { offset: -54 });
+    } else {
+      targetEl.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     4. OBYS MODE TOGGLES ([N] Notes, [E] ELI6, [S] Sound, [G] Grid, [Enter])
+     -------------------------------------------------------------------------- */
+  const btnNotes = document.getElementById('btnNotes');
+  const btnEli6 = document.getElementById('btnEli6');
+  const btnSound = document.getElementById('btnSound');
+  const btnGrid = document.getElementById('btnGrid');
+  const btnCloseDrawer = document.getElementById('btnCloseDrawer');
+  const drawerOverlay = document.getElementById('drawerOverlay');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+
+  function toggleNotes() {
+    const isOn = document.body.getAttribute('data-notes') === 'on';
+    document.body.setAttribute('data-notes', isOn ? 'off' : 'on');
+    btnNotes.classList.toggle('active', !isOn);
+    playMechanicalTick(950, 0.02);
+  }
+
+  function toggleEli6() {
+    const isOn = document.body.getAttribute('data-eli6') === 'on';
+    document.body.setAttribute('data-eli6', isOn ? 'off' : 'on');
+    btnEli6.classList.toggle('active', !isOn);
+    playMechanicalTick(1200, 0.025);
+  }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    btnSound.classList.toggle('active', soundEnabled);
+    btnSound.innerHTML = `<span class="indicator"></span> [S] SOUND: ${soundEnabled ? 'ON' : 'OFF'}`;
+    if (soundEnabled) playMechanicalTick(1300, 0.03);
+  }
+
+  function toggleDrawer(forceState) {
+    const willOpen = typeof forceState === 'boolean' ? forceState : !drawerOverlay.classList.contains('open');
+    drawerOverlay.classList.toggle('open', willOpen);
+    playMechanicalTick(800, 0.02);
+  }
+
+  btnNotes.addEventListener('click', toggleNotes);
+  btnEli6.addEventListener('click', toggleEli6);
+  btnSound.addEventListener('click', toggleSound);
+  btnGrid.addEventListener('click', () => toggleDrawer());
+  btnCloseDrawer.addEventListener('click', () => toggleDrawer(false));
+
+  document.querySelectorAll('.drawer-card').forEach((card) => {
+    card.addEventListener('click', (e) => {
+      e.preventDefault();
+      const idx = parseInt(card.getAttribute('data-sec'), 10);
+      toggleDrawer(false);
+      scrollToSection(idx);
     });
   });
 
-  var modernSec = document.getElementById("sec-modern");
+  btnPrev.addEventListener('click', () => scrollToSection(currentSectionIndex - 1));
+  btnNext.addEventListener('click', () => scrollToSection(currentSectionIndex + 1));
 
-  function updateScrollTelemetry() {
-    var docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    var y = window.scrollY || window.pageYOffset || 0;
-    scrollNorm = Math.max(0, Math.min(1, y / docH));
+  // Keyboard shortcuts (Hybrid Scroll + Presenter Enter)
+  window.addEventListener('keydown', (e) => {
+    if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
 
-    var pct = Math.round(scrollNorm * 100);
-    if (scrollPctEl) {
-      scrollPctEl.textContent = (pct < 10 ? "00" + pct : (pct < 100 ? "0" + pct : "100")) + "%";
+    if (e.key === 'Enter' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      scrollToSection(currentSectionIndex + 1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      scrollToSection(currentSectionIndex - 1);
+    } else if (e.key.toLowerCase() === 'n') {
+      toggleNotes();
+    } else if (e.key.toLowerCase() === 'e') {
+      toggleEli6();
+    } else if (e.key.toLowerCase() === 's') {
+      toggleSound();
+    } else if (e.key.toLowerCase() === 'g') {
+      toggleDrawer();
+    } else if (e.key === 'Escape') {
+      toggleDrawer(false);
     }
-    if (scrollBarEl) {
-      scrollBarEl.style.width = (scrollNorm * 100).toFixed(2) + "%";
+  });
+
+  /* --------------------------------------------------------------------------
+     5. CUSTOM CURSOR
+     -------------------------------------------------------------------------- */
+  const cursorDot = document.getElementById('cursorDot');
+  const cursorRing = document.getElementById('cursorRing');
+  const cursorLabel = document.getElementById('cursorLabel');
+
+  window.addEventListener('mousemove', (e) => {
+    cursorDot.style.left = `${e.clientX}px`;
+    cursorDot.style.top = `${e.clientY}px`;
+    cursorRing.style.left = `${e.clientX}px`;
+    cursorRing.style.top = `${e.clientY}px`;
+  });
+
+  document.querySelectorAll('[data-cursor]').forEach((el) => {
+    el.addEventListener('mouseenter', () => {
+      cursorRing.classList.add('expanded');
+      cursorLabel.textContent = el.getAttribute('data-cursor');
+    });
+    el.addEventListener('mouseleave', () => {
+      cursorRing.classList.remove('expanded');
+      cursorLabel.textContent = '';
+    });
+  });
+
+  /* --------------------------------------------------------------------------
+     6. INTERACTIVE 01: ARISTOTLE VS GALILEO COMPARISON
+     -------------------------------------------------------------------------- */
+  const thinkData = {
+    aristotle: {
+      fallTitle: '"Vật nặng rơi nhanh hơn vật nhẹ"',
+      fallDesc: 'Aristotle cho rằng vật nặng gấp 10 lần sẽ rơi nhanh gấp 10 lần vì nó có khuynh hướng quay về tâm vũ trụ mạnh hơn.',
+      forceTitle: '"Phải có lực tác dụng vật mới chuyển động"',
+      forceDesc: 'Ngừng đẩy xe thì xe dừng lại — nên ông kết luận lực là nguyên nhân duy trì chuyển động (chưa biết đến ma sát và quán tính).',
+      cosmoTitle: '"Thuyết Địa Tâm (Trái Đất là trung tâm)"',
+      cosmoDesc: 'Ptolemy và Aristotle tin rằng Trái Đất đứng yên ở tâm vũ trụ, còn Mặt Trời và các hành tinh quay xung quanh.'
+    },
+    galileo: {
+      fallTitle: '"Mọi vật rơi tự do với cùng gia tốc g"',
+      fallDesc: 'Galileo chứng minh bằng thực nghiệm: nếu loại bỏ sức cản không khí, viên đạn chì và chiếc lông vũ rơi chạm đất cùng một lúc!',
+      forceTitle: '"Chuyển động thẳng đều không cần lực duy trì"',
+      forceDesc: 'Theo quán tính (Định luật I Newton & Galileo), lực không phải để duy trì chuyển động mà là nguyên nhân làm biến đổi vận tốc (gây ra gia tốc).',
+      cosmoTitle: '"Thuyết Nhật Tâm (Mặt Trời là trung tâm Hệ)"',
+      cosmoDesc: 'Copernicus đề xuất và Galileo dùng kính thiên văn quan sát vệ tinh Sao Mộc để chứng minh Trái Đất quay quanh Mặt Trời.'
     }
+  };
 
-    if (modernSec) {
-      var rect = modernSec.getBoundingClientRect();
-      var shouldBeDark = rect.top < window.innerHeight * 0.55;
-      var curTheme = document.documentElement.getAttribute("data-theme");
-      var nextTheme = shouldBeDark ? "dark" : "light";
-      if (curTheme !== nextTheme) {
-        document.documentElement.setAttribute("data-theme", nextTheme);
+  document.querySelectorAll('[data-think]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-think]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const mode = btn.getAttribute('data-think');
+      const d = thinkData[mode];
+      document.getElementById('thFallTitle').textContent = d.fallTitle;
+      document.getElementById('thFallDesc').textContent = d.fallDesc;
+      document.getElementById('thForceTitle').textContent = d.forceTitle;
+      document.getElementById('thForceDesc').textContent = d.forceDesc;
+      document.getElementById('thCosmoTitle').textContent = d.cosmoTitle;
+      document.getElementById('thCosmoDesc').textContent = d.cosmoDesc;
+      playMechanicalTick(1050, 0.02);
+    });
+  });
+
+  /* --------------------------------------------------------------------------
+     7. INTERACTIVE 02: MATTER.JS 2D PHYSICS SANDBOX (GALILEO & NEWTON LAB)
+     -------------------------------------------------------------------------- */
+  const matterContainer = document.getElementById('matterContainer');
+  let airResistanceOn = false;
+
+  if (typeof Matter !== 'undefined' && matterContainer) {
+    const { Engine, Render, Runner, Bodies, Composite, Mouse, MouseConstraint, Body } = Matter;
+    const engine = Engine.create();
+    const width = matterContainer.clientWidth || 560;
+    const height = 340;
+
+    const render = Render.create({
+      element: matterContainer,
+      engine: engine,
+      options: {
+        width: width,
+        height: height,
+        wireframes: false,
+        background: 'transparent'
       }
-    }
-  }
-
-  window.addEventListener("scroll", updateScrollTelemetry, { passive: true });
-  window.addEventListener("resize", updateScrollTelemetry);
-  updateScrollTelemetry();
-
-  /* ------------------------------------------------------------------------
-     2. PURE-GPU GSAP SCROLLTRIGGER CHOREOGRAPHY (ZERO STUTTER)
-     ------------------------------------------------------------------------ */
-  if (window.gsap && window.ScrollTrigger) {
-    var gsap = window.gsap;
-    var ScrollTrigger = window.ScrollTrigger;
-    gsap.registerPlugin(ScrollTrigger);
-
-    // A. MORPH 1 (#sec-top -> #sec-morph): Pin Hero, Split Title & Morph Galileo Frame into Astrolabe Aperture
-    (function initHeroToErasMorph() {
-      var secTop = document.getElementById("sec-top");
-      var heroFrame = document.getElementById("hero-morph-frame");
-      var heroImg = document.getElementById("hero-parallax-img");
-      var hwLeft = document.querySelector("#hero-giant-word .hw-left");
-      var hwMid = document.querySelector("#hero-giant-word .hw-mid");
-      var hwRight = document.querySelector("#hero-giant-word .hw-right");
-      var quoteCol = document.querySelector(".hero-col-quote");
-      if (!secTop || !heroFrame) return;
-
-      var tlHero = gsap.timeline({
-        scrollTrigger: {
-          id: "obys-morph-1-hero-to-eras",
-          trigger: secTop,
-          start: "top top",
-          end: "+=105%",
-          pin: true,
-          pinSpacing: true,
-          scrub: 0.5,
-          anticipatePin: 1
-        }
-      });
-
-      if (hwLeft) tlHero.to(hwLeft, { xPercent: -35, opacity: 0, ease: "power2.inOut" }, 0);
-      if (hwRight) tlHero.to(hwRight, { xPercent: 35, opacity: 0, ease: "power2.inOut" }, 0);
-      if (hwMid) tlHero.to(hwMid, { scale: 0.65, opacity: 0, ease: "power2.inOut" }, 0.05);
-      if (quoteCol) tlHero.to(quoteCol, { y: -32, opacity: 0, ease: "power2.inOut" }, 0.05);
-      if (heroImg) tlHero.fromTo(heroImg, { scale: 1.08 }, { scale: 1.0, ease: "none" }, 0);
-
-      tlHero.to(heroFrame, {
-        scale: 0.72,
-        borderRadius: "50%",
-        borderColor: "#E63B2E",
-        ease: "power2.inOut"
-      }, 0.08);
-    })();
-
-    // B. MORPH 2 (#sec-morph -> #sec-pisa): Circle -> Arch -> Widescreen -> Vertical Plumb Slit opening #sec-pisa
-    (function initSectionMorph() {
-      var section = document.getElementById("sec-morph");
-      var aperture = document.getElementById("morph-aperture-box");
-      if (!section || !aperture) return;
-
-      var ring = document.getElementById("astrolabe-ring");
-      var pill = document.getElementById("morph-era-pill");
-      var shapeTag = document.getElementById("morph-shape-tag");
-      var img1 = document.getElementById("morph-img-1");
-      var img2 = document.getElementById("morph-img-2");
-      var img3 = document.getElementById("morph-img-3");
-      var eraCards = gsap.utils.toArray(section.querySelectorAll(".morph-era-card"));
-
-      var ERA_LABELS = [
-        ["585 TCN – TK XVI", "HÌNH THÁI 01: VÒNG TRÒN SUY LUẬN"],
-        ["TK XVII – TK XIX", "HÌNH THÁI 02: KHUNG THỰC NGHIỆM"],
-        ["CUỐI TK XIX – NAY", "HÌNH THÁI 03: KHUNG HIỆN ĐẠI"]
-      ];
-
-      gsap.set(aperture, { borderRadius: "50%", scaleX: 1, scaleY: 1 });
-      if (img1) gsap.set(img1, { opacity: 1 });
-      if (img2) gsap.set(img2, { opacity: 0 });
-      if (img3) gsap.set(img3, { opacity: 0 });
-
-      eraCards.forEach(function (card, i) {
-        card.classList.toggle("is-active", i === 0);
-        gsap.set(card, { opacity: i === 0 ? 1 : 0, y: i === 0 ? 0 : 24 });
-      });
-
-      var tl = gsap.timeline({
-        scrollTrigger: {
-          id: "obys-morph-2-eras-to-pisa",
-          trigger: section,
-          start: "top 52px",
-          end: "+=230%",
-          scrub: 0.5,
-          pin: true,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: function (self) {
-            var activeIdx = self.progress < 0.28 ? 0 : (self.progress < 0.58 ? 1 : 2);
-            eraCards.forEach(function (c, i) { c.classList.toggle("is-active", i === activeIdx); });
-            if (pill) pill.textContent = ERA_LABELS[activeIdx][0];
-            if (shapeTag) shapeTag.textContent = ERA_LABELS[activeIdx][1];
-          }
-        }
-      });
-
-      tl.to(aperture, { borderRadius: "16%", scaleX: 0.94, scaleY: 1.06, duration: 0.9, ease: "power2.inOut" }, 0.15)
-        .to(ring, { rotation: 180, duration: 0.9, ease: "power2.inOut" }, 0.15)
-        .to(img1, { opacity: 0, duration: 0.35, ease: "power1.inOut" }, 0.45)
-        .to(img2, { opacity: 1, duration: 0.35, ease: "power1.inOut" }, 0.5)
-
-        .to(aperture, { borderRadius: "0%", scaleX: 1.15, scaleY: 0.88, duration: 0.9, ease: "power2.inOut" }, 1.2)
-        .to(ring, { rotation: 360, opacity: 0.35, duration: 0.9, ease: "power2.inOut" }, 1.2)
-        .to(img2, { opacity: 0, duration: 0.35, ease: "power1.inOut" }, 1.55)
-        .to(img3, { opacity: 1, duration: 0.35, ease: "power1.inOut" }, 1.6)
-
-        // Collapse aperture into vertical free-fall plumb slit leading straight into #sec-pisa
-        .to(aperture, { scaleX: 0.04, scaleY: 1.1, borderRadius: "0px", borderColor: "#E63B2E", duration: 0.65, ease: "power3.inOut" }, 2.35);
-
-      if (eraCards.length === 3) {
-        tl.to(eraCards[0], { opacity: 0, y: -20, duration: 0.25 }, 0.72)
-          .to(eraCards[1], { opacity: 1, y: 0, duration: 0.3 }, 0.98)
-          .to(eraCards[1], { opacity: 0, y: -20, duration: 0.25 }, 1.8)
-          .to(eraCards[2], { opacity: 1, y: 0, duration: 0.3 }, 2.05);
-      }
-
-      // Open #sec-pisa directly from the vertical slit via simple 4-value inset clip-path
-      var secPisa = document.getElementById("sec-pisa");
-      if (secPisa) {
-        gsap.fromTo(secPisa,
-          { clipPath: "inset(0% 48% 0% 48%)" },
-          {
-            clipPath: "inset(0% 0% 0% 0%)",
-            ease: "power2.out",
-            scrollTrigger: {
-              id: "obys-morph-2b-pisa-open",
-              trigger: secPisa,
-              start: "top 90%",
-              end: "top 18%",
-              scrub: 0.5
-            }
-          }
-        );
-      }
-    })();
-
-    // C. MORPH 3 & 4 (#sec-pisa -> #sec-gallery Filmstrip -> Event Horizon Singularity Polarity Wipe)
-    (function initGalleryAndSingularity() {
-      var secPisa = document.getElementById("sec-pisa");
-      var pisaWorkbench = secPisa ? secPisa.querySelector(".interactive-workbench") : null;
-      if (secPisa && pisaWorkbench) {
-        gsap.to(pisaWorkbench, {
-          scaleY: 0.88,
-          clipPath: "inset(8% 0% 8% 0%)",
-          ease: "none",
-          scrollTrigger: {
-            id: "obys-morph-3-pisa-to-filmstrip",
-            trigger: secPisa,
-            start: "bottom 92%",
-            end: "bottom top",
-            scrub: 0.5
-          }
-        });
-      }
-
-      var gallery = document.getElementById("sec-gallery");
-      var track = document.getElementById("reel-track");
-      if (!gallery || !track) return;
-
-      var portal = gallery.querySelector(".singularity-portal");
-      if (!portal) {
-        portal = document.createElement("div");
-        portal.className = "singularity-portal";
-        portal.setAttribute("aria-hidden", "true");
-        gallery.appendChild(portal);
-      }
-      var eventRing = gallery.querySelector(".singularity-ring");
-      if (!eventRing) {
-        eventRing = document.createElement("div");
-        eventRing.className = "singularity-ring";
-        eventRing.setAttribute("aria-hidden", "true");
-        gallery.appendChild(eventRing);
-      }
-
-      var getScrollDist = function () {
-        return Math.max(0, track.scrollWidth - window.innerWidth + 48);
-      };
-
-      var tl = gsap.timeline({
-        scrollTrigger: {
-          id: "obys-morph-4-gallery-singularity",
-          trigger: gallery,
-          start: "top top",
-          end: function () { return "+=" + (getScrollDist() + window.innerHeight * 0.75); },
-          scrub: 0.55,
-          pin: true,
-          anticipatePin: 1,
-          invalidateOnRefresh: true
-        }
-      });
-
-      tl.to(track, { x: function () { return -getScrollDist(); }, duration: 0.78, ease: "none" }, 0)
-        .to(eventRing, { opacity: 1, scale: 0.45, duration: 0.06, ease: "power2.out" }, 0.78)
-        .to(portal, { clipPath: "circle(150% at 50% 50%)", duration: 0.22, ease: "power3.inOut" }, 0.78)
-        .to(eventRing, { scale: 3.4, opacity: 0, duration: 0.22, ease: "power3.inOut" }, 0.80);
-    })();
-
-    // D. MORPH 5 (#sec-modern -> #sec-check): Symmetrical Contraction splitting into 4 Quiz Quadrants
-    (function initModernToQuizMorph() {
-      var secModern = document.getElementById("sec-modern");
-      var modernGrid = secModern ? secModern.querySelector(".modern-pillars-grid") : null;
-      var secCheck = document.getElementById("sec-check");
-      var testCards = gsap.utils.toArray("#sec-check .test-card");
-
-      if (secModern && modernGrid) {
-        gsap.to(modernGrid, {
-          scale: 0.86,
-          clipPath: "inset(10% 14% 10% 14%)",
-          ease: "power2.inOut",
-          scrollTrigger: {
-            id: "obys-morph-5a-modern-collapse",
-            trigger: secModern,
-            start: "bottom 90%",
-            end: "bottom top",
-            scrub: 0.5
-          }
-        });
-      }
-
-      if (secCheck && testCards.length > 0) {
-        testCards.forEach(function (card, idx) {
-          var fromX = (idx % 2 === 0) ? 64 : -64;
-          var fromY = (idx < 2) ? 48 : -48;
-          gsap.fromTo(card,
-            { x: fromX, y: fromY, scale: 0.88, opacity: 0.2 },
-            {
-              x: 0,
-              y: 0,
-              scale: 1,
-              opacity: 1,
-              ease: "power2.out",
-              scrollTrigger: {
-                id: "obys-morph-5b-quiz-quadrant-" + idx,
-                trigger: secCheck,
-                start: "top 86%",
-                end: "top 22%",
-                scrub: 0.5
-              }
-            }
-          );
-        });
-      }
-    })();
-
-    // E. Reveal-Up Cards in Modern Section
-    document.querySelectorAll(".reveal-up").forEach(function (card) {
-      gsap.fromTo(card,
-        { y: 24, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          ease: "power3.out",
-          scrollTrigger: { trigger: card, start: "top 90%", once: true }
-        }
-      );
     });
 
-    window.addEventListener("load", function () { ScrollTrigger.refresh(true); }, { once: true });
+    // Walls
+    const wallOpts = { isStatic: true, render: { fillStyle: '#262626' } };
+    const ground = Bodies.rectangle(width / 2, height - 10, width, 20, wallOpts);
+    const ceiling = Bodies.rectangle(width / 2, -10, width, 20, wallOpts);
+    const leftWall = Bodies.rectangle(-10, height / 2, 20, height, wallOpts);
+    const rightWall = Bodies.rectangle(width + 10, height / 2, 20, height, wallOpts);
+
+    // Physics objects: Heavy Sphere (10kg) vs Light Sphere (1kg) & Geometric blocks
+    const heavyBall = Bodies.circle(width * 0.35, 60, 34, {
+      restitution: 0.65,
+      frictionAir: 0.001,
+      render: { fillStyle: '#ff3b00' }
+    });
+
+    const lightBall = Bodies.circle(width * 0.65, 60, 16, {
+      restitution: 0.65,
+      frictionAir: 0.001,
+      render: { fillStyle: '#f2efe9' }
+    });
+
+    const block1 = Bodies.rectangle(width * 0.5, 160, 80, 36, {
+      restitution: 0.5,
+      frictionAir: 0.001,
+      render: { fillStyle: '#333333', strokeStyle: '#f2efe9', lineWidth: 1 }
+    });
+
+    const triangle = Bodies.polygon(width * 0.25, 180, 3, 32, {
+      restitution: 0.6,
+      frictionAir: 0.001,
+      render: { fillStyle: '#525252' }
+    });
+
+    Composite.add(engine.world, [ground, ceiling, leftWall, rightWall, heavyBall, lightBall, block1, triangle]);
+
+    // Mouse drag interaction
+    const mouse = Mouse.create(render.canvas);
+    const mouseConstraint = MouseConstraint.create(engine, {
+      mouse: mouse,
+      constraint: {
+        stiffness: 0.2,
+        render: { visible: false }
+      }
+    });
+    Composite.add(engine.world, mouseConstraint);
+    render.mouse = mouse;
+
+    Render.run(render);
+    const runner = Runner.create();
+    Runner.run(runner, engine);
+
+    // Custom overlay labels on Matter canvas
+    Events_afterRender(render, heavyBall, lightBall);
+
+    function Events_afterRender(renderObj, heavy, light) {
+      Matter.Events.on(renderObj, 'afterRender', () => {
+        const ctx = renderObj.context;
+        ctx.font = '600 11px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText('10 KG', heavy.position.x, heavy.position.y);
+
+        ctx.fillStyle = '#0c0c0c';
+        ctx.fillText('1KG', light.position.x, light.position.y);
+      });
+    }
+
+    // Gravity controls
+    const gravityReadout = document.getElementById('gravityReadout');
+    document.querySelectorAll('[data-gravity]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-gravity]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const gScale = parseFloat(btn.getAttribute('data-gravity'));
+        engine.gravity.y = gScale;
+        if (gScale === 1) gravityReadout.textContent = 'g = 9.8 m/s² (TRÁI ĐẤT)';
+        else if (gScale === 0.16) gravityReadout.textContent = 'g = 1.6 m/s² (MẶT TRĂNG)';
+        else gravityReadout.textContent = 'g = 0.0 m/s² (KHÔNG TRỌNG LỰC)';
+        playMechanicalTick(900, 0.02);
+      });
+    });
+
+    // Drop pair simultaneously (Galileo's Pisa Tower demonstration)
+    document.getElementById('btnDropPair').addEventListener('click', () => {
+      Body.setPosition(heavyBall, { x: width * 0.35, y: 45 });
+      Body.setVelocity(heavyBall, { x: 0, y: 0 });
+      Body.setPosition(lightBall, { x: width * 0.65, y: 45 });
+      Body.setVelocity(lightBall, { x: 0, y: 0 });
+      playMechanicalTick(1250, 0.025);
+    });
+
+    // Toggle Air Resistance (Vacuum vs Atmosphere)
+    const btnAirToggle = document.getElementById('btnAirToggle');
+    btnAirToggle.addEventListener('click', () => {
+      airResistanceOn = !airResistanceOn;
+      heavyBall.frictionAir = airResistanceOn ? 0.004 : 0.0005;
+      lightBall.frictionAir = airResistanceOn ? 0.065 : 0.0005; // Light object slowed by air
+      btnAirToggle.textContent = `SỨC CẢN KHÍ: ${airResistanceOn ? 'BẬT (KHÍ QUYỂN)' : 'TẮT (CHÂN KHÔNG)'}`;
+      btnAirToggle.classList.toggle('active', airResistanceOn);
+      playMechanicalTick(1000, 0.02);
+    });
   }
 
-  /* ------------------------------------------------------------------------
-     3. TRẠM TƯƠNG TÁC 01: THÍ NGHIỆM THÁP PISA & KIỂM CHỨNG GIẢ THUYẾT
-     ------------------------------------------------------------------------ */
-  (function initPisaStation() {
-    var cv = document.getElementById("pisa-lab-canvas");
-    if (!cv) return;
-    var ctx = cv.getContext("2d");
-    var massSlider = document.getElementById("mass-slider");
-    var massReadout = document.getElementById("mass-readout");
-    var btnVac = document.getElementById("env-vacuum");
-    var btnAir = document.getElementById("env-air");
-    var btnRun = document.getElementById("btn-run-pisa");
-    var btnReset = document.getElementById("btn-reset-pisa");
-    var feedback = document.getElementById("pisa-feedback");
-    var timerEl = document.getElementById("pisa-timer");
+  /* --------------------------------------------------------------------------
+     8. INTERACTIVE 03: QUANTUM ENERGY & SPACETIME FIELD CANVAS
+     -------------------------------------------------------------------------- */
+  const freqSlider = document.getElementById('freqSlider');
+  const freqVal = document.getElementById('freqVal');
+  const energyVal = document.getElementById('energyVal');
+  let photonFreqFactor = 1.0;
 
-    var isVacuum = true;
-    var massKg = 15;
-    var ballY = 58, featherY = 58;
-    var running = false;
-    var raf = null;
+  if (freqSlider) {
+    freqSlider.addEventListener('input', () => {
+      const f = parseInt(freqSlider.value, 10); // THz
+      freqVal.textContent = `${f} THz`;
+      // Planck constant h = 6.626e-34 J.s -> E = 6.626e-34 * f * 1e12
+      const E = (6.626 * f * 1e-3).toFixed(2);
+      energyVal.textContent = `${E} × 10⁻¹⁹ J`;
+      photonFreqFactor = f / 500;
+    });
+  }
 
-    function drawStage(tSec, done) {
-      var W = cv.width, H = cv.height;
-      var groundY = H - 42;
-      ctx.clearRect(0, 0, W, H);
+  const qCanvas = document.getElementById('quantumCanvas');
+  if (qCanvas) {
+    const ctx = qCanvas.getContext('2d');
+    let cw = (qCanvas.width = qCanvas.clientWidth || 640);
+    let ch = (qCanvas.height = qCanvas.clientHeight || 380);
+    let mousePos = { x: cw / 2, y: ch / 2, active: false };
+    let tick = 0;
 
-      ctx.fillStyle = "#EAE4D7";
-      ctx.fillRect(0, 0, W, H);
+    qCanvas.addEventListener('mousemove', (e) => {
+      const rect = qCanvas.getBoundingClientRect();
+      mousePos.x = e.clientX - rect.left;
+      mousePos.y = e.clientY - rect.top;
+      mousePos.active = true;
+    });
 
-      ctx.strokeStyle = "rgba(18,18,18,0.10)";
-      for (var y = 58; y <= groundY; y += 56) {
-        ctx.beginPath(); ctx.moveTo(40, y); ctx.lineTo(W - 30, y); ctx.stroke();
+    qCanvas.addEventListener('mouseleave', () => {
+      mousePos.active = false;
+    });
+
+    function drawSpacetime() {
+      ctx.clearRect(0, 0, cw, ch);
+      tick += 0.035 * photonFreqFactor;
+
+      const spacing = 28;
+      ctx.strokeStyle = 'rgba(242, 239, 233, 0.16)';
+      ctx.lineWidth = 1;
+
+      // Warped Spacetime Grid (General Relativity)
+      for (let x = 0; x <= cw; x += spacing) {
+        ctx.beginPath();
+        for (let y = 0; y <= ch; y += 10) {
+          const dx = x - mousePos.x;
+          const dy = y - mousePos.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          const pull = mousePos.active ? Math.max(0, (130 - dist) / 130) : 0;
+          const wx = x - dx * pull * 0.42;
+          const wy = y - dy * pull * 0.42;
+          if (y === 0) ctx.moveTo(wx, wy);
+          else ctx.lineTo(wx, wy);
+        }
+        ctx.stroke();
       }
 
-      ctx.save();
-      ctx.translate(125, groundY);
-      ctx.rotate(4 * Math.PI / 180);
-      ctx.strokeStyle = "#121212";
-      ctx.lineWidth = 1.6;
-      ctx.strokeRect(-42, -335, 84, 335);
-      for (var f = 1; f <= 6; f++) {
-        ctx.beginPath(); ctx.moveTo(-44, -f * 54); ctx.lineTo(44, -f * 54); ctx.stroke();
+      for (let y = 0; y <= ch; y += spacing) {
+        ctx.beginPath();
+        for (let x = 0; x <= cw; x += 10) {
+          const dx = x - mousePos.x;
+          const dy = y - mousePos.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          const pull = mousePos.active ? Math.max(0, (130 - dist) / 130) : 0;
+          const wx = x - dx * pull * 0.42;
+          const wy = y - dy * pull * 0.42;
+          if (x === 0) ctx.moveTo(wx, wy);
+          else ctx.lineTo(wx, wy);
+        }
+        ctx.stroke();
       }
-      ctx.restore();
 
-      ctx.strokeStyle = "#121212";
-      ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.moveTo(20, groundY); ctx.lineTo(W - 20, groundY); ctx.stroke();
-
-      ctx.fillStyle = isVacuum ? "#E63B2E" : "#121212";
-      ctx.font = "700 11px 'JetBrains Mono', monospace";
-      ctx.fillText(isVacuum ? "CHẾ ĐỘ: BUỒNG CHÂN KHÔNG (0 Pa)" : "CHẾ ĐỘ: CÓ KHÔNG KHÍ (1 atm)", 220, 30);
-
-      ctx.fillStyle = "#121212";
-      ctx.beginPath(); ctx.arc(310, ballY, 17, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#F2EFE9";
-      ctx.font = "700 10px 'JetBrains Mono', monospace";
-      ctx.textAlign = "center";
-      ctx.fillText(massKg + "kg", 310, ballY + 3);
-
-      ctx.strokeStyle = "#E63B2E";
-      ctx.fillStyle = "rgba(230,59,46,0.22)";
-      ctx.lineWidth = 2;
+      // Quantum Wave-Particle Packet (E = hf)
       ctx.beginPath();
-      ctx.ellipse(455, featherY, 18, 7, -0.2, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.strokeStyle = '#ff3b00';
+      ctx.lineWidth = 2;
+      for (let x = 0; x < cw; x += 3) {
+        const envelope = Math.exp(-Math.pow((x - cw / 2) / 140, 2));
+        const y = ch / 2 + Math.sin(x * 0.04 * photonFreqFactor - tick * 3) * 65 * envelope;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
       ctx.stroke();
 
-      ctx.textAlign = "left";
-      ctx.fillStyle = "#121212";
-      ctx.fillText("CẦU SẮT", 284, groundY + 22);
-      ctx.fillStyle = "#E63B2E";
-      ctx.fillText("LÔNG VŨ (0.01kg)", 405, groundY + 22);
-
-      if (timerEl) timerEl.textContent = "t = " + tSec.toFixed(2) + " s" + (done ? " (HOÀN TẤT)" : "");
+      requestAnimationFrame(drawSpacetime);
     }
 
-    drawStage(0, false);
+    drawSpacetime();
+  }
 
-    massSlider.addEventListener("input", function () {
-      massKg = parseInt(massSlider.value, 10) || 15;
-      massReadout.textContent = massKg + " kg";
-      if (!running) drawStage(0, false);
-    });
-
-    function setEnv(vac) {
-      isVacuum = vac;
-      btnVac.classList.toggle("is-selected", vac);
-      btnAir.classList.toggle("is-selected", !vac);
-      if (!running) drawStage(0, false);
+  /* --------------------------------------------------------------------------
+     9. INTERACTIVE QUIZ (SECTION 06)
+     -------------------------------------------------------------------------- */
+  const quizQuestions = [
+    {
+      q: '01. Ai được mệnh danh là "Cha đẻ của phương pháp thực nghiệm" trong Vật lí học?',
+      options: ['Aristotle', 'Galileo Galilei', 'Isaac Newton', 'Albert Einstein'],
+      answer: 1,
+      explain: 'Galileo Galilei (1564–1642) là người tiên phong dùng thí nghiệm (như tại tháp nghiêng Pisa) để kiểm chứng giả thuyết thay vì chỉ suy luận triết học.'
+    },
+    {
+      q: '02. Cuộc Cách mạng Công nghiệp lần thứ hai (cuối thế kỷ XIX) gắn liền với thành tựu vật lí nào?',
+      options: ['Nhiệt động lực học & máy hơi nước', 'Cảm ứng điện từ & Điện từ học (Faraday, Maxwell)', 'Vật lí bán dẫn & tia Laser', 'Cơ học cổ điển của Newton'],
+      answer: 1,
+      explain: 'Khám phá về cảm ứng điện từ của Faraday và lý thuyết trường điện từ của Maxwell đã mở đường cho máy phát điện, động cơ điện và điện khí hóa (CMCN 2.0).'
+    },
+    {
+      q: '03. Năm 1900, nhà bác học nào đã đề xuất thuyết lượng tử năng lượng (E = hf), mở đầu cho Vật lí hiện đại?',
+      options: ['Max Planck', 'James Watt', 'Michael Faraday', 'Niels Bohr'],
+      answer: 0,
+      explain: 'Max Planck đề xuất năng lượng bức xạ không liên tục mà phát ra theo từng lượng nhỏ rời rạc gọi là lượng tử năng lượng.'
+    },
+    {
+      q: '04. Hạn chế lớn nhất của các nhà triết học tự nhiên thời kỳ Tiền Vật lí (585 TCN – 1600) là gì?',
+      options: [
+        'Không quan sát các hiện tượng tự nhiên',
+        'Chưa biết sử dụng toán học cơ bản',
+        'Chỉ dựa vào quan sát trực quan và suy luận chủ quan, thiếu thí nghiệm kiểm chứng',
+        'Chỉ nghiên cứu về điện từ mà bỏ qua cơ học'
+      ],
+      answer: 2,
+      explain: 'Thời kỳ Tiền Vật lí chưa có phương pháp thực nghiệm để kiểm tra lại các suy luận, dẫn đến những kết luận sai lầm kéo dài hàng thế kỷ.'
     }
-    btnVac.addEventListener("click", function () { setEnv(true); });
-    btnAir.addEventListener("click", function () { setEnv(false); });
+  ];
 
-    btnRun.addEventListener("click", function () {
-      var chosen = document.querySelector('input[name="pisa-predict"]:checked');
-      if (!chosen) {
-        feedback.className = "feedback-panel is-warn";
-        feedback.innerHTML = "<strong>Chưa chọn giả thuyết (Trạng thái trống):</strong> Hãy tích chọn 1 trong 3 dự đoán ở Bước 1 trước khi thả vật để đối chiếu phương pháp thực nghiệm!";
-        return;
-      }
+  const quizContainer = document.getElementById('quizContainer');
+  const quizScoreEl = document.getElementById('quizScore');
+  const btnResetQuiz = document.getElementById('btnResetQuiz');
+  let score = 0;
 
-      if (raf) cancelAnimationFrame(raf);
-      running = true;
-      var groundY = cv.height - 59;
-      var startY = 58;
-      var distPx = groundY - startY;
-      var tRealMax = 3.38;
-      var animDur = 1.65;
-      var t0 = performance.now();
+  function renderQuiz() {
+    score = 0;
+    quizScoreEl.textContent = `0 / ${quizQuestions.length}`;
+    quizContainer.innerHTML = '';
 
-      function step(now) {
-        var frac = Math.min(1, (now - t0) / (animDur * 1000));
-        var simT = frac * tRealMax;
-        var ballProg = Math.min(1, frac * frac);
-        var featherProg = isVacuum ? ballProg : Math.min(1, frac * 0.52);
+    quizQuestions.forEach((item, qIdx) => {
+      const card = document.createElement('div');
+      card.className = 'quiz-card';
 
-        ballY = startY + distPx * ballProg;
-        featherY = startY + distPx * featherProg;
+      const title = document.createElement('div');
+      title.className = 'quiz-q';
+      title.textContent = item.q;
 
-        var finished = isVacuum ? (ballProg >= 1) : (frac >= 1);
-        drawStage(simT, finished);
+      const optsGrid = document.createElement('div');
+      optsGrid.className = 'quiz-options';
 
-        if (!finished) {
-          raf = requestAnimationFrame(step);
-        } else {
-          if (!isVacuum) {
-            featherY = groundY;
-            drawStage(5.85, true);
-          }
-          running = false;
-          var val = chosen.value;
-          if (val === "equal") {
-            feedback.className = "feedback-panel is-ok";
-            feedback.innerHTML = "<strong>Chính xác!</strong> Trong chân không (không còn sức cản không khí), dù quả cầu nặng <strong>" + massKg + " kg</strong> hay nhẹ đến đâu, gia tốc <code>a = F/m = (m·g)/m = g ≈ 9.81 m/s²</code> luôn như nhau — cả hai chạm đất đồng thời ở <strong>t ≈ 3.38 s</strong>!";
+      const explain = document.createElement('div');
+      explain.className = 'quiz-explain';
+      explain.textContent = `// GIẢI THÍCH: ${item.explain}`;
+
+      item.options.forEach((optText, oIdx) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = optText;
+        btn.addEventListener('click', () => {
+          // Disable all buttons in this card
+          optsGrid.querySelectorAll('.quiz-opt').forEach(b => (b.disabled = true));
+          if (oIdx === item.answer) {
+            btn.classList.add('correct');
+            score++;
+            quizScoreEl.textContent = `${score} / ${quizQuestions.length}`;
+            playMechanicalTick(1400, 0.03);
           } else {
-            feedback.className = "feedback-panel is-warn";
-            feedback.innerHTML = "<strong>Dự đoán chưa khớp thực nghiệm — Hãy tự kiểm chứng lại:</strong> Bạn dự đoán hai vật rơi lệch nhau, nhưng trên buồng chân không cả quả cầu <strong>" + massKg + " kg</strong> lẫn lông vũ đều chạm đất cùng lúc (3.38 s)! Lí do: vật nặng chịu lực hút lớn hơn nhưng cũng có quán tính <code>m</code> lớn hơn tương ứng, nên gia tốc <code>g</code> bằng nhau.";
+            btn.classList.add('wrong');
+            optsGrid.children[item.answer].classList.add('correct');
+            playMechanicalTick(320, 0.04);
           }
-        }
-      }
-      raf = requestAnimationFrame(step);
-    });
-
-    btnReset.addEventListener("click", function () {
-      if (raf) cancelAnimationFrame(raf);
-      running = false;
-      ballY = 58;
-      featherY = 58;
-      var checked = document.querySelector('input[name="pisa-predict"]:checked');
-      if (checked) checked.checked = false;
-      setEnv(true);
-      drawStage(0, false);
-      feedback.className = "feedback-panel";
-      feedback.innerHTML = "Đã đặt lại buồng thí nghiệm. Hãy chọn giả thuyết và thử nghiệm lại.";
-    });
-  })();
-
-  /* ------------------------------------------------------------------------
-     4. TRẠM TƯƠNG TÁC 02: ĐĨA FARADAY & KIỂM TRA BIẾN THIÊN TỪ THÔNG
-     ------------------------------------------------------------------------ */
-  (function initFaradayStation() {
-    var cv = document.getElementById("faraday-study-canvas");
-    if (!cv) return;
-    var ctx = cv.getContext("2d");
-    var rpmSlider = document.getElementById("rpm-slider");
-    var turnsSlider = document.getElementById("turns-slider");
-    var rpmReadout = document.getElementById("rpm-readout");
-    var fluxReadout = document.getElementById("flux-readout");
-    var emfReadout = document.getElementById("faraday-emf-readout");
-    var inputEl = document.getElementById("faraday-input");
-    var btnCheck = document.getElementById("btn-check-faraday");
-    var fb = document.getElementById("faraday-feedback");
-
-    var rpm = 120;
-    var bField = 0.8;
-    var angle = 0;
-
-    function updateLabels() {
-      rpm = parseInt(rpmSlider.value, 10) || 0;
-      bField = (parseInt(turnsSlider.value, 10) || 0) / 10;
-      rpmReadout.textContent = rpm + " RPM";
-      fluxReadout.textContent = bField.toFixed(1) + " T";
-      var emf = (rpm * bField * 0.2).toFixed(1);
-      emfReadout.textContent = "e = +" + emf + " mV";
-    }
-
-    rpmSlider.addEventListener("input", updateLabels);
-    turnsSlider.addEventListener("input", updateLabels);
-    updateLabels();
-
-    function drawDisk() {
-      var W = cv.width, H = cv.height;
-      ctx.fillStyle = "#EAE4D7";
-      ctx.fillRect(0, 0, W, H);
-
-      angle += (rpm / 300) * 0.14;
-      var emf = rpm * bField * 0.2;
-
-      var dx = 195, dy = 180, r = 115;
-      ctx.save();
-      ctx.translate(dx, dy);
-      ctx.rotate(angle);
-      ctx.fillStyle = "rgba(212, 130, 70, 0.30)";
-      ctx.strokeStyle = "#121212";
-      ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      for (var i = 0; i < 8; i++) {
-        var a = (i / 8) * Math.PI * 2;
-        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); ctx.stroke();
-      }
-      ctx.restore();
-
-      ctx.strokeStyle = "#E63B2E";
-      ctx.fillStyle = "rgba(230,59,46,0.12)";
-      ctx.fillRect(dx + 35, dy - 55, 92, 110);
-      ctx.strokeRect(dx + 35, dy - 55, 92, 110);
-      ctx.fillStyle = "#E63B2E";
-      ctx.font = "700 11px 'JetBrains Mono', monospace";
-      ctx.fillText("NAM CHÂM B = " + bField.toFixed(1) + "T", dx + 22, dy - 64);
-
-      var gx = 465, gy = 180, gr = 68;
-      ctx.strokeStyle = "#121212";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(dx, dy); ctx.lineTo(dx, 44); ctx.lineTo(gx, 44); ctx.lineTo(gx, gy - gr);
-      ctx.moveTo(dx + r, dy); ctx.lineTo(dx + r, 316); ctx.lineTo(gx, 316); ctx.lineTo(gx, gy + gr);
-      ctx.stroke();
-
-      ctx.fillStyle = "#F2EFE9";
-      ctx.beginPath(); ctx.arc(gx, gy, gr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#121212";
-      ctx.textAlign = "center";
-      ctx.fillText("ĐIỆN KẾ G", gx, gy + 28);
-
-      ctx.save();
-      ctx.translate(gx, gy);
-      ctx.rotate(Math.min(1.1, emf / 45));
-      ctx.strokeStyle = "#E63B2E";
-      ctx.lineWidth = 2.6;
-      ctx.beginPath(); ctx.moveTo(0, 8); ctx.lineTo(0, -gr + 12); ctx.stroke();
-      ctx.restore();
-      ctx.textAlign = "left";
-
-      requestAnimationFrame(drawDisk);
-    }
-    requestAnimationFrame(drawDisk);
-
-    btnCheck.addEventListener("click", function () {
-      var raw = (inputEl.value || "").trim();
-      if (!raw) {
-        fb.className = "feedback-panel is-warn";
-        fb.innerHTML = "<strong>Ô trả lời đang trống:</strong> Hãy nhập một giá trị số (mV) trước khi bấm [KIỂM TRA].";
-        return;
-      }
-      var num = parseFloat(raw.replace(",", "."));
-      if (isNaN(num)) {
-        fb.className = "feedback-panel is-warn";
-        fb.innerHTML = "<strong>Định dạng chưa hợp lệ:</strong> Hãy nhập con số cụ thể (ví dụ: <code>0</code>).";
-        return;
-      }
-      if (Math.abs(num) < 1e-6) {
-        rpmSlider.value = "0";
-        updateLabels();
-        fb.className = "feedback-panel is-ok";
-        fb.innerHTML = "<strong>Chính xác (e = 0 mV)!</strong> Dù từ trường nam châm <code>B</code> mạnh đến đâu, nếu đĩa đứng yên (<code>ω = 0</code>) thì từ thông gửi qua mạch không biến thiên (<code>ΔΦ/Δt = 0</code>), nên không sinh ra dòng điện cảm ứng!";
-      } else {
-        fb.className = "feedback-panel is-warn";
-        fb.innerHTML = "<strong>Chưa chính xác:</strong> Bạn thử kéo thanh trượt <code>ω</code> về <code>0 RPM</code> ngay trên mô phỏng để quan sát kim điện kế G! Dòng điện cảm ứng chỉ sinh ra khi có sự <em>biến thiên</em> từ thông.";
-      }
-    });
-  })();
-
-  /* ------------------------------------------------------------------------
-     5. TRẠM TƯƠNG TÁC 03: BỨC XẠ VẬT ĐEN TUYỆT ĐỐI (CỔ ĐIỂN vs PLANCK 1900)
-     ------------------------------------------------------------------------ */
-  (function initPlanckStation() {
-    var cv = document.getElementById("planck-study-canvas");
-    if (!cv) return;
-    var ctx = cv.getContext("2d");
-    var slider = document.getElementById("temp-slider");
-    var tempOut = document.getElementById("temp-readout");
-    var peakOut = document.getElementById("wien-peak");
-
-    function renderCurve() {
-      var T = parseInt(slider.value, 10) || 5000;
-      tempOut.textContent = T + " K";
-      var lambdaMax = Math.round(2898000 / T);
-      peakOut.textContent = "λ_max ≈ " + lambdaMax + " nm";
-
-      var W = cv.width, H = cv.height;
-      ctx.fillStyle = "#121212";
-      ctx.fillRect(0, 0, W, H);
-
-      var ox = 56, oy = H - 44, gw = W - 84, gh = H - 76;
-
-      ctx.fillStyle = "rgba(255,77,42,0.14)";
-      ctx.fillRect(ox, 28, gw * 0.25, oy - 28);
-      ctx.fillStyle = "#FF4D2A";
-      ctx.font = "700 11px 'JetBrains Mono', monospace";
-      ctx.fillText("VÙNG TỬ NGOẠI (UV)", ox + 8, 48);
-
-      ctx.strokeStyle = "#F2EFE9";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(ox, 24); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy);
-      ctx.stroke();
-
-      ctx.save();
-      ctx.beginPath(); ctx.rect(ox, 24, gw, oy - 24); ctx.clip();
-      ctx.strokeStyle = "#FF4D2A";
-      ctx.lineWidth = 2.4;
-      ctx.setLineDash([7, 5]);
-      ctx.beginPath();
-      var tScale = T / 5000;
-      for (var i = 4; i <= 200; i++) {
-        var lam = (i / 200) * 2400;
-        var uClass = (tScale * 1.1e11) / Math.pow(lam, 3.6);
-        var px = ox + (i / 200) * gw;
-        var py = oy - Math.min(gh + 40, uClass * gh);
-        if (i === 4) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      }
-      ctx.stroke();
-
-      ctx.setLineDash([]);
-      ctx.strokeStyle = "#F2EFE9";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      var c2 = 1.4388e7;
-      var normPeak = 1 / (Math.pow(580, 5) * (Math.exp(c2 / (580 * 5500)) - 1));
-      for (var j = 4; j <= 200; j++) {
-        var lamP = (j / 200) * 2400;
-        var denom = Math.pow(lamP, 5) * (Math.exp(c2 / (lamP * T)) - 1);
-        var val = (1 / denom) / normPeak;
-        var qx = ox + (j / 200) * gw;
-        var qy = oy - Math.min(gh * 0.94, val * gh * 0.55);
-        if (j === 4) ctx.moveTo(qx, qy);
-        else ctx.lineTo(qx, qy);
-      }
-      ctx.stroke();
-      ctx.restore();
-
-      ctx.fillStyle = "rgba(242,239,233,0.75)";
-      ctx.fillText("--- CỔ ĐIỂN MAXWELL (PHÂN KÌ → ∞)", ox + gw * 0.34, 48);
-      ctx.fillStyle = "#F2EFE9";
-      ctx.fillText("─── LƯỢNG TỬ PLANCK 1900 (KHỚP THỰC NGHIỆM)", ox + gw * 0.34, 68);
-      ctx.fillText("BƯỚC SÓNG λ (100 nm → 2400 nm)", ox + gw * 0.32, H - 14);
-    }
-
-    slider.addEventListener("input", renderCurve);
-    renderCurve();
-  })();
-
-  /* ------------------------------------------------------------------------
-     6. PHIẾU TỰ KIỂM TRA 04 CÂU (XỬ LÝ TRỐNG / SAI CÓ GỢI Ý TỰ SỬA / ĐẶT LẠI)
-     ------------------------------------------------------------------------ */
-  (function initSelfTest() {
-    var form = document.getElementById("self-test-form");
-    var btnGrade = document.getElementById("btn-grade-test");
-    var btnReset = document.getElementById("btn-reset-test");
-    var summary = document.getElementById("test-summary");
-    if (!form) return;
-
-    var cards = form.querySelectorAll(".test-card");
-
-    btnGrade.addEventListener("click", function () {
-      var unanswered = [];
-      var correctCount = 0;
-
-      cards.forEach(function (card, idx) {
-        var qName = card.getAttribute("data-q");
-        var ans = card.getAttribute("data-ans");
-        var hint = card.getAttribute("data-hint");
-        var msg = card.querySelector(".test-msg");
-        var picked = form.querySelector('input[name="' + qName + '"]:checked');
-
-        card.classList.remove("is-correct", "is-wrong");
-
-        if (!picked) {
-          unanswered.push(idx + 1);
-          card.classList.add("is-wrong");
-          msg.style.color = "#E67700";
-          msg.textContent = "Bạn chưa chọn đáp án cho câu này — hãy chọn 1 phương án trước khi nộp!";
-        } else if (picked.value === ans) {
-          correctCount++;
-          card.classList.add("is-correct");
-          msg.style.color = "#2F9E44";
-          msg.textContent = "Chính xác! Kiến thức hoàn toàn khớp tài liệu giáo khoa.";
-        } else {
-          card.classList.add("is-wrong");
-          msg.style.color = "#FF4D2A";
-          msg.textContent = "Chưa chính xác. " + hint;
-        }
+          explain.classList.add('visible');
+        });
+        optsGrid.appendChild(btn);
       });
 
-      if (unanswered.length > 0) {
-        summary.textContent = "Còn " + unanswered.length + " câu bỏ trống (Câu " + unanswered.join(", ") + "). Các lựa chọn đã tích của bạn vẫn được giữ nguyên — hãy hoàn thành nốt rồi bấm chấm điểm lại!";
-      } else {
-        summary.textContent = "KẾT QUẢ: ĐẠT " + correctCount + " / " + cards.length + " CÂU ĐÚNG (" + Math.round((correctCount / cards.length) * 100) + "%). " +
-          (correctCount === cards.length
-            ? "Xuất sắc! Bạn đã nắm vững cả 3 mục tiêu học tập (MT1, MT2, MT3)."
-            : "Hãy đọc gợi ý tự sửa màu cam dưới câu chưa đúng để chọn lại và bấm chấm điểm lần nữa!");
-      }
+      card.appendChild(title);
+      card.appendChild(optsGrid);
+      card.appendChild(explain);
+      quizContainer.appendChild(card);
     });
+  }
 
-    btnReset.addEventListener("click", function () {
-      form.reset();
-      cards.forEach(function (card) {
-        card.classList.remove("is-correct", "is-wrong");
-        var msg = card.querySelector(".test-msg");
-        if (msg) msg.textContent = "";
-      });
-      summary.textContent = "Đã đặt lại phiếu tự kiểm tra về trạng thái ban đầu.";
-    });
-  })();
-})();
+  renderQuiz();
+  btnResetQuiz.addEventListener('click', () => {
+    renderQuiz();
+    playMechanicalTick(1000, 0.02);
+  });
+
+});
