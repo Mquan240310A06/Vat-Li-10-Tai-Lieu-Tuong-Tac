@@ -1,579 +1,622 @@
 /* ==========================================================================
-   FORMAT // VẬT LÍ 10 — INTERACTIVE STUDY ENGINE (NHÓM 1)
-   Features: Lenis Smooth Scroll, Hybrid [Enter] Navigation, Web Audio Click/Clack,
-             Notes Mode, ELI6 Mode, Matter.js Physics Lab, Quantum Spacetime Canvas
+   FORMAT // OBYS EDITORIAL ENGINE FOR VẬT LÍ 10 (NHÓM 1)
+   Includes: GSAP ScrollTrigger Kinetic Type & Pinned Horizontal Scroll,
+             Full-Screen Matter.js Typography Gravity Arena,
+             Rotating SVG Geocentric/Heliocentric Orbit,
+             Full-Viewport Spacetime Curvature Canvas
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
 
   /* --------------------------------------------------------------------------
-     1. WEB AUDIO SYNTHESIZER ("Click... Clack..." Obys tactile sound)
+     1. TACTILE WEB AUDIO ("Click... Clack...")
      -------------------------------------------------------------------------- */
-  let soundEnabled = false;
+  let soundOn = false;
   let audioCtx = null;
 
-  function playMechanicalTick(freq = 900, duration = 0.018) {
-    if (!soundEnabled) return;
+  function playClickClack(freq = 950, dur = 0.016) {
+    if (!soundOn) return;
     try {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      gain.gain.setValueAtTime(0.09, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start();
-      osc.stop(audioCtx.currentTime + duration);
-    } catch (e) {
-      // Ignore audio autoplay locks
-    }
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
   }
 
   /* --------------------------------------------------------------------------
-     2. PRELOADER
+     2. PRELOADER & LIVE CLOCK
      -------------------------------------------------------------------------- */
   const preloader = document.getElementById('preloader');
-  const preloaderCount = document.getElementById('preloaderCount');
-  let loadPct = 0;
-
-  const loadTimer = setInterval(() => {
-    loadPct += Math.floor(Math.random() * 18) + 9;
-    if (loadPct >= 100) {
-      loadPct = 100;
-      clearInterval(loadTimer);
-      setTimeout(() => {
-        preloader.classList.add('hidden');
-      }, 250);
+  const preCount = document.getElementById('preCount');
+  let pct = 0;
+  const preTimer = setInterval(() => {
+    pct += Math.floor(Math.random() * 22) + 11;
+    if (pct >= 100) {
+      pct = 100;
+      clearInterval(preTimer);
+      setTimeout(() => preloader.classList.add('done'), 220);
     }
-    preloaderCount.textContent = String(loadPct).padStart(3, '0') + '%';
-  }, 45);
+    preCount.textContent = String(pct).padStart(3, '0');
+  }, 40);
+
+  const liveClock = document.getElementById('liveClock');
+  setInterval(() => {
+    const now = new Date();
+    liveClock.textContent = now.toTimeString().split(' ')[0];
+  }, 1000);
 
   /* --------------------------------------------------------------------------
-     3. LENIS SMOOTH SCROLL & TELEMETRY HUD
+     3. LENIS SMOOTH SCROLL + GSAP SCROLLTRIGGER INTEGRATION
      -------------------------------------------------------------------------- */
-  const sections = Array.from(document.querySelectorAll('.format-section'));
-  const scrollVelocityEl = document.getElementById('scrollVelocity');
-  const sectionCounterEl = document.getElementById('sectionCounter');
-  const progressBar = document.getElementById('progressBar');
-  let currentSectionIndex = 0;
+  const hasGSAP = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+  if (hasGSAP) {
+    gsap.registerPlugin(ScrollTrigger);
+  }
 
   let lenis = null;
+  const velocityTag = document.getElementById('velocityTag');
+
   if (typeof Lenis !== 'undefined') {
     lenis = new Lenis({
       duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true
     });
 
-    function raf(time) {
-      lenis.raf(time);
+    if (hasGSAP) {
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
       requestAnimationFrame(raf);
     }
-    requestAnimationFrame(raf);
 
     lenis.on('scroll', (e) => {
-      const v = Math.abs(e.velocity * 60).toFixed(2);
-      scrollVelocityEl.textContent = `v = ${v} px/s`;
+      const v = Math.round(Math.abs(e.velocity * 55));
+      velocityTag.textContent = `v = ${v} px/s`;
     });
   }
 
-  function updateScrollHUD() {
-    const scrollTop = window.scrollY;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
-    progressBar.style.width = `${pct}%`;
-
-    // Detect active section
-    const midScreen = scrollTop + window.innerHeight * 0.4;
-    sections.forEach((sec, idx) => {
-      const top = sec.offsetTop;
-      const bottom = top + sec.offsetHeight;
-      if (midScreen >= top && midScreen < bottom) {
-        if (currentSectionIndex !== idx) {
-          currentSectionIndex = idx;
-          sectionCounterEl.textContent = `0${idx + 1} / 0${sections.length}`;
-          playMechanicalTick(720, 0.015);
+  /* --------------------------------------------------------------------------
+     4. GSAP SCROLLTRIGGER ANIMATIONS (KINETIC TYPE, ORBIT, HORIZONTAL PIN)
+     -------------------------------------------------------------------------- */
+  if (hasGSAP) {
+    // 4.1 Cover Kinetic Typography Parallax Split
+    document.querySelectorAll('.giant-word[data-speed]').forEach((word) => {
+      const speed = parseFloat(word.getAttribute('data-speed'));
+      gsap.to(word, {
+        x: speed,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#sec-intro',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true
         }
+      });
+    });
+
+    // 4.2 Format 01: Circle Orbit Rotation on Scroll
+    gsap.to('#rotatingRings', {
+      rotation: 360,
+      transformOrigin: '300px 300px',
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#sec-circle',
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: 1
       }
     });
-  }
 
-  window.addEventListener('scroll', updateScrollHUD, { passive: true });
-
-  function scrollToSection(index) {
-    const targetIdx = Math.max(0, Math.min(sections.length - 1, index));
-    const targetEl = sections[targetIdx];
-    if (!targetEl) return;
-    playMechanicalTick(1100, 0.025);
-    if (lenis) {
-      lenis.scrollTo(targetEl, { offset: -54 });
-    } else {
-      targetEl.scrollIntoView({ behavior: 'smooth' });
+    // 4.3 Format 03: Pinned Horizontal Scroll across 4 Industrial Revolutions
+    const hTrack = document.getElementById('hTrack');
+    const hSection = document.getElementById('sec-horizontal');
+    if (hTrack && hSection) {
+      gsap.to(hTrack, {
+        xPercent: -75, // Move 3 panels left out of 4 (400vw -> -300vw)
+        ease: 'none',
+        scrollTrigger: {
+          trigger: hSection,
+          pin: true,
+          scrub: 1,
+          end: () => '+=' + (window.innerWidth * 2.8)
+        }
+      });
     }
   }
 
   /* --------------------------------------------------------------------------
-     4. OBYS MODE TOGGLES ([N] Notes, [E] ELI6, [S] Sound, [G] Grid, [Enter])
+     5. SECTION TRACKING & HYBRID [ENTER] NAVIGATION
+     -------------------------------------------------------------------------- */
+  const mainSections = [
+    document.getElementById('sec-intro'),
+    document.getElementById('sec-circle'),
+    document.getElementById('sec-vertical'),
+    document.getElementById('sec-horizontal'),
+    document.getElementById('sec-quantum'),
+    document.getElementById('sec-quiz')
+  ].filter(Boolean);
+
+  let currentSecIdx = 0;
+  const activeFormatTag = document.getElementById('activeFormatTag');
+  const scrollFill = document.getElementById('scrollFill');
+
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    scrollFill.style.width = `${Math.min(100, (scrollTop / maxScroll) * 100)}%`;
+
+    const mid = scrollTop + window.innerHeight * 0.45;
+    mainSections.forEach((sec, idx) => {
+      const top = sec.offsetTop;
+      const bottom = top + sec.offsetHeight;
+      if (mid >= top && mid < bottom && currentSecIdx !== idx) {
+        currentSecIdx = idx;
+        activeFormatTag.textContent = sec.getAttribute('data-format') || `FMT // 0${idx}`;
+        playClickClack(780, 0.014);
+      }
+    });
+  }, { passive: true });
+
+  function goToSection(idx) {
+    const targetIdx = Math.max(0, Math.min(mainSections.length - 1, idx));
+    const el = mainSections[targetIdx];
+    if (!el) return;
+    playClickClack(1150, 0.02);
+    if (lenis) {
+      lenis.scrollTo(el, { offset: -48 });
+    } else {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  document.getElementById('btnPrevSec').addEventListener('click', () => goToSection(currentSecIdx - 1));
+  document.getElementById('btnNextSec').addEventListener('click', () => goToSection(currentSecIdx + 1));
+
+  /* --------------------------------------------------------------------------
+     6. OBYS MODE TOGGLES ([N] NOTES, [E] ELI6, [S] SOUND)
      -------------------------------------------------------------------------- */
   const btnNotes = document.getElementById('btnNotes');
   const btnEli6 = document.getElementById('btnEli6');
   const btnSound = document.getElementById('btnSound');
-  const btnGrid = document.getElementById('btnGrid');
-  const btnCloseDrawer = document.getElementById('btnCloseDrawer');
-  const drawerOverlay = document.getElementById('drawerOverlay');
-  const btnPrev = document.getElementById('btnPrev');
-  const btnNext = document.getElementById('btnNext');
 
   function toggleNotes() {
     const isOn = document.body.getAttribute('data-notes') === 'on';
     document.body.setAttribute('data-notes', isOn ? 'off' : 'on');
     btnNotes.classList.toggle('active', !isOn);
-    playMechanicalTick(950, 0.02);
+    playClickClack(980, 0.02);
   }
 
   function toggleEli6() {
     const isOn = document.body.getAttribute('data-eli6') === 'on';
     document.body.setAttribute('data-eli6', isOn ? 'off' : 'on');
     btnEli6.classList.toggle('active', !isOn);
-    playMechanicalTick(1200, 0.025);
+    playClickClack(1250, 0.022);
   }
 
   function toggleSound() {
-    soundEnabled = !soundEnabled;
-    btnSound.classList.toggle('active', soundEnabled);
-    btnSound.innerHTML = `<span class="indicator"></span> [S] SOUND: ${soundEnabled ? 'ON' : 'OFF'}`;
-    if (soundEnabled) playMechanicalTick(1300, 0.03);
-  }
-
-  function toggleDrawer(forceState) {
-    const willOpen = typeof forceState === 'boolean' ? forceState : !drawerOverlay.classList.contains('open');
-    drawerOverlay.classList.toggle('open', willOpen);
-    playMechanicalTick(800, 0.02);
+    soundOn = !soundOn;
+    btnSound.classList.toggle('active', soundOn);
+    btnSound.textContent = `[S] SOUND: ${soundOn ? 'ON' : 'OFF'}`;
+    if (soundOn) playClickClack(1350, 0.025);
   }
 
   btnNotes.addEventListener('click', toggleNotes);
   btnEli6.addEventListener('click', toggleEli6);
   btnSound.addEventListener('click', toggleSound);
-  btnGrid.addEventListener('click', () => toggleDrawer());
-  btnCloseDrawer.addEventListener('click', () => toggleDrawer(false));
 
-  document.querySelectorAll('.drawer-card').forEach((card) => {
-    card.addEventListener('click', (e) => {
-      e.preventDefault();
-      const idx = parseInt(card.getAttribute('data-sec'), 10);
-      toggleDrawer(false);
-      scrollToSection(idx);
-    });
-  });
-
-  btnPrev.addEventListener('click', () => scrollToSection(currentSectionIndex - 1));
-  btnNext.addEventListener('click', () => scrollToSection(currentSectionIndex + 1));
-
-  // Keyboard shortcuts (Hybrid Scroll + Presenter Enter)
   window.addEventListener('keydown', (e) => {
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-
     if (e.key === 'Enter' || e.key === 'ArrowRight') {
       e.preventDefault();
-      scrollToSection(currentSectionIndex + 1);
+      goToSection(currentSecIdx + 1);
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      scrollToSection(currentSectionIndex - 1);
-    } else if (e.key.toLowerCase() === 'n') {
-      toggleNotes();
-    } else if (e.key.toLowerCase() === 'e') {
-      toggleEli6();
-    } else if (e.key.toLowerCase() === 's') {
-      toggleSound();
-    } else if (e.key.toLowerCase() === 'g') {
-      toggleDrawer();
-    } else if (e.key === 'Escape') {
-      toggleDrawer(false);
-    }
+      goToSection(currentSecIdx - 1);
+    } else if (e.key.toLowerCase() === 'n') toggleNotes();
+    else if (e.key.toLowerCase() === 'e') toggleEli6();
+    else if (e.key.toLowerCase() === 's') toggleSound();
   });
 
   /* --------------------------------------------------------------------------
-     5. CUSTOM CURSOR
+     7. CUSTOM PILL CURSOR
      -------------------------------------------------------------------------- */
-  const cursorDot = document.getElementById('cursorDot');
-  const cursorRing = document.getElementById('cursorRing');
-  const cursorLabel = document.getElementById('cursorLabel');
+  const cDot = document.getElementById('cDot');
+  const cPill = document.getElementById('cPill');
+  const cText = document.getElementById('cText');
 
   window.addEventListener('mousemove', (e) => {
-    cursorDot.style.left = `${e.clientX}px`;
-    cursorDot.style.top = `${e.clientY}px`;
-    cursorRing.style.left = `${e.clientX}px`;
-    cursorRing.style.top = `${e.clientY}px`;
+    cDot.style.left = `${e.clientX}px`;
+    cDot.style.top = `${e.clientY}px`;
+    cPill.style.left = `${e.clientX}px`;
+    cPill.style.top = `${e.clientY}px`;
   });
 
   document.querySelectorAll('[data-cursor]').forEach((el) => {
     el.addEventListener('mouseenter', () => {
-      cursorRing.classList.add('expanded');
-      cursorLabel.textContent = el.getAttribute('data-cursor');
+      cPill.classList.add('active');
+      cText.textContent = el.getAttribute('data-cursor');
     });
     el.addEventListener('mouseleave', () => {
-      cursorRing.classList.remove('expanded');
-      cursorLabel.textContent = '';
+      cPill.classList.remove('active');
     });
   });
 
   /* --------------------------------------------------------------------------
-     6. INTERACTIVE 01: ARISTOTLE VS GALILEO COMPARISON
+     8. FORMAT 01: INTERACTIVE CIRCLE (GEOCENTRIC VS HELIOCENTRIC)
      -------------------------------------------------------------------------- */
-  const thinkData = {
-    aristotle: {
-      fallTitle: '"Vật nặng rơi nhanh hơn vật nhẹ"',
-      fallDesc: 'Aristotle cho rằng vật nặng gấp 10 lần sẽ rơi nhanh gấp 10 lần vì nó có khuynh hướng quay về tâm vũ trụ mạnh hơn.',
-      forceTitle: '"Phải có lực tác dụng vật mới chuyển động"',
-      forceDesc: 'Ngừng đẩy xe thì xe dừng lại — nên ông kết luận lực là nguyên nhân duy trì chuyển động (chưa biết đến ma sát và quán tính).',
-      cosmoTitle: '"Thuyết Địa Tâm (Trái Đất là trung tâm)"',
-      cosmoDesc: 'Ptolemy và Aristotle tin rằng Trái Đất đứng yên ở tâm vũ trụ, còn Mặt Trời và các hành tinh quay xung quanh.'
+  const cosmoModes = {
+    geocentric: {
+      title: 'TRÁI ĐẤT',
+      sub: '(ĐỊA TÂM)',
+      coreColor: '#111111',
+      f1: '<strong>Quan niệm cũ:</strong> Vật nặng rơi nhanh hơn vật nhẹ (Aristotle).',
+      f2: '<strong>Quan niệm cũ:</strong> Phải có lực tác dụng liên tục vật mới duy trì chuyển động.',
+      f3: '<strong>Mô hình:</strong> Trái Đất đứng yên ở tâm vũ trụ, Mặt Trời quay quanh Trái Đất.'
     },
-    galileo: {
-      fallTitle: '"Mọi vật rơi tự do với cùng gia tốc g"',
-      fallDesc: 'Galileo chứng minh bằng thực nghiệm: nếu loại bỏ sức cản không khí, viên đạn chì và chiếc lông vũ rơi chạm đất cùng một lúc!',
-      forceTitle: '"Chuyển động thẳng đều không cần lực duy trì"',
-      forceDesc: 'Theo quán tính (Định luật I Newton & Galileo), lực không phải để duy trì chuyển động mà là nguyên nhân làm biến đổi vận tốc (gây ra gia tốc).',
-      cosmoTitle: '"Thuyết Nhật Tâm (Mặt Trời là trung tâm Hệ)"',
-      cosmoDesc: 'Copernicus đề xuất và Galileo dùng kính thiên văn quan sát vệ tinh Sao Mộc để chứng minh Trái Đất quay quanh Mặt Trời.'
+    heliocentric: {
+      title: 'MẶT TRỜI',
+      sub: '(NHẬT TÂM)',
+      coreColor: '#ff3b00',
+      f1: '<strong>Thực nghiệm (Galileo):</strong> Mọi vật rơi tự do với cùng gia tốc g như nhau.',
+      f2: '<strong>Quán tính:</strong> Vật tự duy trì chuyển động thẳng đều khi không có lực tác dụng.',
+      f3: '<strong>Mô hình đúng:</strong> Trái Đất và các hành tinh quay quanh Mặt Trời.'
     }
   };
 
-  document.querySelectorAll('[data-think]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-think]').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const mode = btn.getAttribute('data-think');
-      const d = thinkData[mode];
-      document.getElementById('thFallTitle').textContent = d.fallTitle;
-      document.getElementById('thFallDesc').textContent = d.fallDesc;
-      document.getElementById('thForceTitle').textContent = d.forceTitle;
-      document.getElementById('thForceDesc').textContent = d.forceDesc;
-      document.getElementById('thCosmoTitle').textContent = d.cosmoTitle;
-      document.getElementById('thCosmoDesc').textContent = d.cosmoDesc;
-      playMechanicalTick(1050, 0.02);
+  let currentCosmo = 'geocentric';
+  function applyCosmo(mode) {
+    currentCosmo = mode;
+    const d = cosmoModes[mode];
+    document.querySelectorAll('[data-cosmo]').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-cosmo') === mode);
     });
+    document.getElementById('coreTitle').textContent = d.title;
+    document.getElementById('coreSub').textContent = d.sub;
+    document.getElementById('coreCircle').style.fill = d.coreColor;
+    document.getElementById('cosmoFact1').innerHTML = d.f1;
+    document.getElementById('cosmoFact2').innerHTML = d.f2;
+    document.getElementById('cosmoFact3').innerHTML = d.f3;
+    playClickClack(1080, 0.02);
+  }
+
+  document.querySelectorAll('[data-cosmo]').forEach((btn) => {
+    btn.addEventListener('click', () => applyCosmo(btn.getAttribute('data-cosmo')));
+  });
+
+  document.getElementById('orbitSvg').addEventListener('click', () => {
+    applyCosmo(currentCosmo === 'geocentric' ? 'heliocentric' : 'geocentric');
   });
 
   /* --------------------------------------------------------------------------
-     7. INTERACTIVE 02: MATTER.JS 2D PHYSICS SANDBOX (GALILEO & NEWTON LAB)
+     9. FORMAT 02: FULL-SCREEN MATTER.JS TYPOGRAPHIC GRAVITY ARENA
      -------------------------------------------------------------------------- */
-  const matterContainer = document.getElementById('matterContainer');
-  let airResistanceOn = false;
-
-  if (typeof Matter !== 'undefined' && matterContainer) {
-    const { Engine, Render, Runner, Bodies, Composite, Mouse, MouseConstraint, Body } = Matter;
+  const stageEl = document.getElementById('fullPhysicsStage');
+  if (typeof Matter !== 'undefined' && stageEl) {
+    const { Engine, Render, Runner, Bodies, Composite, Mouse, MouseConstraint, Body, Events } = Matter;
     const engine = Engine.create();
-    const width = matterContainer.clientWidth || 560;
-    const height = 340;
+    const w = stageEl.clientWidth || window.innerWidth;
+    const h = stageEl.clientHeight || 520;
 
     const render = Render.create({
-      element: matterContainer,
+      element: stageEl,
       engine: engine,
       options: {
-        width: width,
-        height: height,
+        width: w,
+        height: h,
         wireframes: false,
         background: 'transparent'
       }
     });
 
-    // Walls
-    const wallOpts = { isStatic: true, render: { fillStyle: '#262626' } };
-    const ground = Bodies.rectangle(width / 2, height - 10, width, 20, wallOpts);
-    const ceiling = Bodies.rectangle(width / 2, -10, width, 20, wallOpts);
-    const leftWall = Bodies.rectangle(-10, height / 2, 20, height, wallOpts);
-    const rightWall = Bodies.rectangle(width + 10, height / 2, 20, height, wallOpts);
+    // Arena Walls
+    const wallStyle = { isStatic: true, render: { fillStyle: '#111111' } };
+    const floor = Bodies.rectangle(w / 2, h + 20, w * 2, 60, wallStyle);
+    const ceil = Bodies.rectangle(w / 2, -40, w * 2, 60, wallStyle);
+    const leftW = Bodies.rectangle(-30, h / 2, 60, h * 2, wallStyle);
+    const rightW = Bodies.rectangle(w + 30, h / 2, 60, h * 2, wallStyle);
 
-    // Physics objects: Heavy Sphere (10kg) vs Light Sphere (1kg) & Geometric blocks
-    const heavyBall = Bodies.circle(width * 0.35, 60, 34, {
-      restitution: 0.65,
-      frictionAir: 0.001,
-      render: { fillStyle: '#ff3b00' }
-    });
+    // Create Custom Labeled Physics Blocks & Spheres
+    const labeledBodies = [];
 
-    const lightBall = Bodies.circle(width * 0.65, 60, 16, {
-      restitution: 0.65,
-      frictionAir: 0.001,
-      render: { fillStyle: '#f2efe9' }
-    });
-
-    const block1 = Bodies.rectangle(width * 0.5, 160, 80, 36, {
-      restitution: 0.5,
-      frictionAir: 0.001,
-      render: { fillStyle: '#333333', strokeStyle: '#f2efe9', lineWidth: 1 }
-    });
-
-    const triangle = Bodies.polygon(width * 0.25, 180, 3, 32, {
-      restitution: 0.6,
-      frictionAir: 0.001,
-      render: { fillStyle: '#525252' }
-    });
-
-    Composite.add(engine.world, [ground, ceiling, leftWall, rightWall, heavyBall, lightBall, block1, triangle]);
-
-    // Mouse drag interaction
-    const mouse = Mouse.create(render.canvas);
-    const mouseConstraint = MouseConstraint.create(engine, {
-      mouse: mouse,
-      constraint: {
-        stiffness: 0.2,
-        render: { visible: false }
-      }
-    });
-    Composite.add(engine.world, mouseConstraint);
-    render.mouse = mouse;
-
-    Render.run(render);
-    const runner = Runner.create();
-    Runner.run(runner, engine);
-
-    // Custom overlay labels on Matter canvas
-    Events_afterRender(render, heavyBall, lightBall);
-
-    function Events_afterRender(renderObj, heavy, light) {
-      Matter.Events.on(renderObj, 'afterRender', () => {
-        const ctx = renderObj.context;
-        ctx.font = '600 11px "JetBrains Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-
-        ctx.fillStyle = '#ffffff';
-        ctx.fillText('10 KG', heavy.position.x, heavy.position.y);
-
-        ctx.fillStyle = '#0c0c0c';
-        ctx.fillText('1KG', light.position.x, light.position.y);
+    function makeBlock(x, y, bw, bh, label, bg, fg) {
+      const b = Bodies.rectangle(x, y, bw, bh, {
+        restitution: 0.55,
+        frictionAir: 0.002,
+        chamfer: { radius: 4 },
+        render: { fillStyle: bg, strokeStyle: '#111111', lineWidth: 2 }
       });
+      b.customLabel = label;
+      b.customFg = fg;
+      b.customFont = '800 22px "Syne", sans-serif';
+      labeledBodies.push(b);
+      return b;
     }
 
-    // Gravity controls
-    const gravityReadout = document.getElementById('gravityReadout');
-    document.querySelectorAll('[data-gravity]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-gravity]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const gScale = parseFloat(btn.getAttribute('data-gravity'));
-        engine.gravity.y = gScale;
-        if (gScale === 1) gravityReadout.textContent = 'g = 9.8 m/s² (TRÁI ĐẤT)';
-        else if (gScale === 0.16) gravityReadout.textContent = 'g = 1.6 m/s² (MẶT TRĂNG)';
-        else gravityReadout.textContent = 'g = 0.0 m/s² (KHÔNG TRỌNG LỰC)';
-        playMechanicalTick(900, 0.02);
+    function makeBall(x, y, r, label, bg, fg) {
+      const b = Bodies.circle(x, y, r, {
+        restitution: 0.72,
+        frictionAir: 0.001,
+        render: { fillStyle: bg, strokeStyle: '#111111', lineWidth: 2 }
+      });
+      b.customLabel = label;
+      b.customFg = fg;
+      b.customFont = '700 15px "JetBrains Mono", monospace';
+      labeledBodies.push(b);
+      return b;
+    }
+
+    const bNewton = makeBlock(w * 0.25, 80, 210, 68, 'NEWTON', '#111111', '#e6e3dd');
+    const bGalileo = makeBlock(w * 0.5, 120, 220, 68, 'GALILEO', '#ff3b00', '#ffffff');
+    const bFormula = makeBlock(w * 0.72, 90, 190, 64, 'F = m · a', '#dcd8d0', '#111111');
+    const bGravity = makeBlock(w * 0.38, 190, 210, 58, 'g = 9.8 m/s²', '#111111', '#ff3b00');
+
+    const heavySphere = makeBall(w * 0.35, 50, 54, '10 KG', '#ff3b00', '#ffffff');
+    const lightSphere = makeBall(w * 0.65, 50, 28, '1 KG', '#111111', '#ffffff');
+
+    Composite.add(engine.world, [
+      floor, ceil, leftW, rightW,
+      bNewton, bGalileo, bFormula, bGravity,
+      heavySphere, lightSphere
+    ]);
+
+    // Mouse Drag (with Wheel Event Unbound so page scrolling NEVER gets stuck!)
+    const mouse = Mouse.create(render.canvas);
+    mouse.element.removeEventListener('mousewheel', mouse.mousewheel);
+    mouse.element.removeEventListener('DOMMouseScroll', mouse.mousewheel);
+    mouse.element.removeEventListener('wheel', mouse.mousewheel);
+
+    const mouseConstraint = MouseConstraint.create(engine, {
+      mouse: mouse,
+      constraint: { stiffness: 0.2, render: { visible: false } }
+    });
+    Composite.add(engine.world, mouseConstraint);
+
+    // Draw Typography directly onto Physics Bodies
+    Events.on(render, 'afterRender', () => {
+      const ctx = render.context;
+      labeledBodies.forEach((b) => {
+        ctx.save();
+        ctx.translate(b.position.x, b.position.y);
+        ctx.rotate(b.angle);
+        ctx.font = b.customFont;
+        ctx.fillStyle = b.customFg;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(b.customLabel, 0, 0);
+        ctx.restore();
       });
     });
 
-    // Drop pair simultaneously (Galileo's Pisa Tower demonstration)
-    document.getElementById('btnDropPair').addEventListener('click', () => {
-      Body.setPosition(heavyBall, { x: width * 0.35, y: 45 });
-      Body.setVelocity(heavyBall, { x: 0, y: 0 });
-      Body.setPosition(lightBall, { x: width * 0.65, y: 45 });
-      Body.setVelocity(lightBall, { x: 0, y: 0 });
-      playMechanicalTick(1250, 0.025);
+    Render.run(render);
+    Runner.run(Runner.create(), engine);
+
+    // Gravity Switch Buttons
+    document.querySelectorAll('[data-g]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-g]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        engine.gravity.y = parseFloat(btn.getAttribute('data-g'));
+        playClickClack(920, 0.02);
+      });
     });
 
-    // Toggle Air Resistance (Vacuum vs Atmosphere)
-    const btnAirToggle = document.getElementById('btnAirToggle');
-    btnAirToggle.addEventListener('click', () => {
-      airResistanceOn = !airResistanceOn;
-      heavyBall.frictionAir = airResistanceOn ? 0.004 : 0.0005;
-      lightBall.frictionAir = airResistanceOn ? 0.065 : 0.0005; // Light object slowed by air
-      btnAirToggle.textContent = `SỨC CẢN KHÍ: ${airResistanceOn ? 'BẬT (KHÍ QUYỂN)' : 'TẮT (CHÂN KHÔNG)'}`;
-      btnAirToggle.classList.toggle('active', airResistanceOn);
-      playMechanicalTick(1000, 0.02);
+    // Simultaneous Pisa Tower Drop
+    document.getElementById('btnPisaDrop').addEventListener('click', () => {
+      engine.gravity.y = 1;
+      Body.setPosition(heavySphere, { x: w * 0.4, y: 60 });
+      Body.setVelocity(heavySphere, { x: 0, y: 0 });
+      Body.setPosition(lightSphere, { x: w * 0.6, y: 60 });
+      Body.setVelocity(lightSphere, { x: 0, y: 0 });
+      playClickClack(1300, 0.025);
     });
   }
 
   /* --------------------------------------------------------------------------
-     8. INTERACTIVE 03: QUANTUM ENERGY & SPACETIME FIELD CANVAS
+     10. FORMAT 04: FULL-VIEWPORT SPACETIME & QUANTUM FIELD CANVAS
      -------------------------------------------------------------------------- */
-  const freqSlider = document.getElementById('freqSlider');
-  const freqVal = document.getElementById('freqVal');
-  const energyVal = document.getElementById('energyVal');
-  let photonFreqFactor = 1.0;
+  const qCanvas = document.getElementById('fullQuantumCanvas');
+  const qFreqRange = document.getElementById('qFreqRange');
+  const qFreqLabel = document.getElementById('qFreqLabel');
+  const qEnergyLabel = document.getElementById('qEnergyLabel');
+  let freqMultiplier = 1.2;
 
-  if (freqSlider) {
-    freqSlider.addEventListener('input', () => {
-      const f = parseInt(freqSlider.value, 10); // THz
-      freqVal.textContent = `${f} THz`;
-      // Planck constant h = 6.626e-34 J.s -> E = 6.626e-34 * f * 1e12
-      const E = (6.626 * f * 1e-3).toFixed(2);
-      energyVal.textContent = `${E} × 10⁻¹⁹ J`;
-      photonFreqFactor = f / 500;
+  if (qFreqRange) {
+    qFreqRange.addEventListener('input', () => {
+      const f = parseInt(qFreqRange.value, 10);
+      qFreqLabel.textContent = `${f} THz`;
+      const eVal = (6.626 * f * 1e-3).toFixed(2);
+      qEnergyLabel.textContent = `${eVal} × 10⁻¹⁹ J`;
+      freqMultiplier = f / 500;
     });
   }
 
-  const qCanvas = document.getElementById('quantumCanvas');
   if (qCanvas) {
     const ctx = qCanvas.getContext('2d');
-    let cw = (qCanvas.width = qCanvas.clientWidth || 640);
-    let ch = (qCanvas.height = qCanvas.clientHeight || 380);
-    let mousePos = { x: cw / 2, y: ch / 2, active: false };
-    let tick = 0;
+    let cw = (qCanvas.width = qCanvas.parentElement.clientWidth || window.innerWidth);
+    let ch = (qCanvas.height = qCanvas.parentElement.clientHeight || window.innerHeight);
+    let mPos = { x: cw / 2, y: ch / 2, active: false };
+    let phase = 0;
 
-    qCanvas.addEventListener('mousemove', (e) => {
-      const rect = qCanvas.getBoundingClientRect();
-      mousePos.x = e.clientX - rect.left;
-      mousePos.y = e.clientY - rect.top;
-      mousePos.active = true;
+    window.addEventListener('resize', () => {
+      cw = qCanvas.width = qCanvas.parentElement.clientWidth || window.innerWidth;
+      ch = qCanvas.height = qCanvas.parentElement.clientHeight || window.innerHeight;
     });
 
-    qCanvas.addEventListener('mouseleave', () => {
-      mousePos.active = false;
+    qCanvas.parentElement.addEventListener('mousemove', (e) => {
+      const r = qCanvas.getBoundingClientRect();
+      mPos.x = e.clientX - r.left;
+      mPos.y = e.clientY - r.top;
+      mPos.active = true;
     });
 
-    function drawSpacetime() {
+    function renderQuantumGrid() {
       ctx.clearRect(0, 0, cw, ch);
-      tick += 0.035 * photonFreqFactor;
+      phase += 0.04 * freqMultiplier;
 
-      const spacing = 28;
-      ctx.strokeStyle = 'rgba(242, 239, 233, 0.16)';
+      const step = 42;
+      ctx.strokeStyle = 'rgba(242, 239, 233, 0.14)';
       ctx.lineWidth = 1;
 
-      // Warped Spacetime Grid (General Relativity)
-      for (let x = 0; x <= cw; x += spacing) {
+      // Spacetime Curvature Grid
+      for (let x = 0; x <= cw; x += step) {
         ctx.beginPath();
-        for (let y = 0; y <= ch; y += 10) {
-          const dx = x - mousePos.x;
-          const dy = y - mousePos.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          const pull = mousePos.active ? Math.max(0, (130 - dist) / 130) : 0;
-          const wx = x - dx * pull * 0.42;
-          const wy = y - dy * pull * 0.42;
+        for (let y = 0; y <= ch; y += 16) {
+          const dx = x - mPos.x;
+          const dy = y - mPos.y;
+          const d = Math.sqrt(dx * dx + dy * dy);
+          const pull = mPos.active ? Math.max(0, (220 - d) / 220) : 0;
+          const wx = x - dx * pull * 0.48;
+          const wy = y - dy * pull * 0.48;
           if (y === 0) ctx.moveTo(wx, wy);
           else ctx.lineTo(wx, wy);
         }
         ctx.stroke();
       }
 
-      for (let y = 0; y <= ch; y += spacing) {
+      for (let y = 0; y <= ch; y += step) {
         ctx.beginPath();
-        for (let x = 0; x <= cw; x += 10) {
-          const dx = x - mousePos.x;
-          const dy = y - mousePos.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          const pull = mousePos.active ? Math.max(0, (130 - dist) / 130) : 0;
-          const wx = x - dx * pull * 0.42;
-          const wy = y - dy * pull * 0.42;
+        for (let x = 0; x <= cw; x += 16) {
+          const dx = x - mPos.x;
+          const dy = y - mPos.y;
+          const d = Math.sqrt(dx * dx + dy * dy);
+          const pull = mPos.active ? Math.max(0, (220 - d) / 220) : 0;
+          const wx = x - dx * pull * 0.48;
+          const wy = y - dy * pull * 0.48;
           if (x === 0) ctx.moveTo(wx, wy);
           else ctx.lineTo(wx, wy);
         }
         ctx.stroke();
       }
 
-      // Quantum Wave-Particle Packet (E = hf)
+      // Photon Wave Packet across center
       ctx.beginPath();
       ctx.strokeStyle = '#ff3b00';
-      ctx.lineWidth = 2;
-      for (let x = 0; x < cw; x += 3) {
-        const envelope = Math.exp(-Math.pow((x - cw / 2) / 140, 2));
-        const y = ch / 2 + Math.sin(x * 0.04 * photonFreqFactor - tick * 3) * 65 * envelope;
+      ctx.lineWidth = 2.5;
+      for (let x = 0; x < cw; x += 4) {
+        const env = Math.exp(-Math.pow((x - cw / 2) / (cw * 0.22), 2));
+        const y = ch * 0.45 + Math.sin(x * 0.03 * freqMultiplier - phase * 2.5) * 90 * env;
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
       ctx.stroke();
 
-      requestAnimationFrame(drawSpacetime);
+      requestAnimationFrame(renderQuantumGrid);
     }
 
-    drawSpacetime();
+    renderQuantumGrid();
   }
 
   /* --------------------------------------------------------------------------
-     9. INTERACTIVE QUIZ (SECTION 06)
+     11. FORMAT 05: SWISS SPECIFICATION TABLE QUIZ
      -------------------------------------------------------------------------- */
-  const quizQuestions = [
+  const specQuestions = [
     {
-      q: '01. Ai được mệnh danh là "Cha đẻ của phương pháp thực nghiệm" trong Vật lí học?',
-      options: ['Aristotle', 'Galileo Galilei', 'Isaac Newton', 'Albert Einstein'],
-      answer: 1,
-      explain: 'Galileo Galilei (1564–1642) là người tiên phong dùng thí nghiệm (như tại tháp nghiêng Pisa) để kiểm chứng giả thuyết thay vì chỉ suy luận triết học.'
+      q: '01 // Nhà bác học nào đã dùng thí nghiệm tại tháp nghiêng Pisa để bác bỏ quan niệm của Aristotle và khai sinh phương pháp thực nghiệm?',
+      opts: ['Archimedes', 'Galileo Galilei', 'Isaac Newton', 'Max Planck'],
+      ans: 1,
+      exp: 'Galileo Galilei (1564–1642) đã kiểm chứng bằng thực nghiệm rằng mọi vật rơi tự do với cùng gia tốc, mở đầu cho Vật lí thực nghiệm.'
     },
     {
-      q: '02. Cuộc Cách mạng Công nghiệp lần thứ hai (cuối thế kỷ XIX) gắn liền với thành tựu vật lí nào?',
-      options: ['Nhiệt động lực học & máy hơi nước', 'Cảm ứng điện từ & Điện từ học (Faraday, Maxwell)', 'Vật lí bán dẫn & tia Laser', 'Cơ học cổ điển của Newton'],
-      answer: 1,
-      explain: 'Khám phá về cảm ứng điện từ của Faraday và lý thuyết trường điện từ của Maxwell đã mở đường cho máy phát điện, động cơ điện và điện khí hóa (CMCN 2.0).'
+      q: '02 // Khám phá về hiện tượng Cảm ứng điện từ (Faraday) và trường điện từ (Maxwell) là nền tảng trực tiếp của cuộc Cách mạng Công nghiệp nào?',
+      opts: ['CMCN lần thứ nhất (1.0)', 'CMCN lần thứ hai (2.0)', 'CMCN lần thứ ba (3.0)', 'CMCN lần thứ tư (4.0)'],
+      ans: 1,
+      exp: 'CMCN 2.0 (cuối thế kỷ XIX) gắn liền với điện khí hóa, máy phát điện và động cơ điện dựa trên định luật Faraday & Maxwell.'
     },
     {
-      q: '03. Năm 1900, nhà bác học nào đã đề xuất thuyết lượng tử năng lượng (E = hf), mở đầu cho Vật lí hiện đại?',
-      options: ['Max Planck', 'James Watt', 'Michael Faraday', 'Niels Bohr'],
-      answer: 0,
-      explain: 'Max Planck đề xuất năng lượng bức xạ không liên tục mà phát ra theo từng lượng nhỏ rời rạc gọi là lượng tử năng lượng.'
-    },
-    {
-      q: '04. Hạn chế lớn nhất của các nhà triết học tự nhiên thời kỳ Tiền Vật lí (585 TCN – 1600) là gì?',
-      options: [
-        'Không quan sát các hiện tượng tự nhiên',
-        'Chưa biết sử dụng toán học cơ bản',
-        'Chỉ dựa vào quan sát trực quan và suy luận chủ quan, thiếu thí nghiệm kiểm chứng',
-        'Chỉ nghiên cứu về điện từ mà bỏ qua cơ học'
+      q: '03 // Năm 1900, Max Planck mở đầu cho Vật lí hiện đại khi đề xuất giả thuyết nào?',
+      opts: [
+        'Thuyết Địa tâm',
+        'Định luật vạn vật hấp dẫn',
+        'Năng lượng bức xạ phát ra theo từng lượng rời rạc (Lượng tử năng lượng E = h·f)',
+        'Động cơ hơi nước'
       ],
-      answer: 2,
-      explain: 'Thời kỳ Tiền Vật lí chưa có phương pháp thực nghiệm để kiểm tra lại các suy luận, dẫn đến những kết luận sai lầm kéo dài hàng thế kỷ.'
+      ans: 2,
+      exp: 'Thuyết lượng tử năng lượng (E = h·f) của Max Planck năm 1900 là cột mốc khai sinh Cơ học lượng tử và Vật lí hiện đại.'
+    },
+    {
+      q: '04 // Hai trụ cột lớn nhất của Vật lí hiện đại (từ thế kỷ XX đến nay) là gì?',
+      opts: [
+        'Tĩnh học và Quang hình học',
+        'Thuyết tương đối (Einstein) và Cơ học lượng tử (Planck, Bohr...)',
+        'Nhiệt học và Thủy tĩnh học',
+        'Triết học tự nhiên và Thuyết Địa tâm'
+      ],
+      ans: 1,
+      exp: 'Thuyết tương đối nghiên cứu vũ trụ vĩ mô & vận tốc gần tốc độ ánh sáng; Cơ học lượng tử nghiên cứu thế giới vi mô của nguyên tử và hạt hạ nguyên tử.'
     }
   ];
 
-  const quizContainer = document.getElementById('quizContainer');
-  const quizScoreEl = document.getElementById('quizScore');
-  const btnResetQuiz = document.getElementById('btnResetQuiz');
-  let score = 0;
+  const specQuizList = document.getElementById('specQuizList');
+  const scoreCounter = document.getElementById('scoreCounter');
+  let quizScore = 0;
 
-  function renderQuiz() {
-    score = 0;
-    quizScoreEl.textContent = `0 / ${quizQuestions.length}`;
-    quizContainer.innerHTML = '';
+  function buildSpecQuiz() {
+    quizScore = 0;
+    scoreCounter.textContent = `0 / ${specQuestions.length}`;
+    specQuizList.innerHTML = '';
 
-    quizQuestions.forEach((item, qIdx) => {
-      const card = document.createElement('div');
-      card.className = 'quiz-card';
+    specQuestions.forEach((item) => {
+      const row = document.createElement('div');
+      row.className = 'spec-q-row';
 
-      const title = document.createElement('div');
-      title.className = 'quiz-q';
-      title.textContent = item.q;
+      const qTitle = document.createElement('div');
+      qTitle.className = 'spec-q-title';
+      qTitle.textContent = item.q;
 
-      const optsGrid = document.createElement('div');
-      optsGrid.className = 'quiz-options';
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'spec-q-opts';
 
-      const explain = document.createElement('div');
-      explain.className = 'quiz-explain';
-      explain.textContent = `// GIẢI THÍCH: ${item.explain}`;
+      const expEl = document.createElement('div');
+      expEl.className = 'spec-q-explain';
+      expEl.textContent = `→ GIẢI THÍCH: ${item.exp}`;
 
-      item.options.forEach((optText, oIdx) => {
+      item.opts.forEach((optText, idx) => {
         const btn = document.createElement('button');
-        btn.className = 'quiz-opt';
+        btn.className = 'spec-opt-btn';
         btn.textContent = optText;
         btn.addEventListener('click', () => {
-          // Disable all buttons in this card
-          optsGrid.querySelectorAll('.quiz-opt').forEach(b => (b.disabled = true));
-          if (oIdx === item.answer) {
+          optsWrap.querySelectorAll('.spec-opt-btn').forEach(b => (b.disabled = true));
+          if (idx === item.ans) {
             btn.classList.add('correct');
-            score++;
-            quizScoreEl.textContent = `${score} / ${quizQuestions.length}`;
-            playMechanicalTick(1400, 0.03);
+            quizScore++;
+            scoreCounter.textContent = `${quizScore} / ${specQuestions.length}`;
+            playClickClack(1400, 0.025);
           } else {
             btn.classList.add('wrong');
-            optsGrid.children[item.answer].classList.add('correct');
-            playMechanicalTick(320, 0.04);
+            optsWrap.children[item.ans].classList.add('correct');
+            playClickClack(320, 0.04);
           }
-          explain.classList.add('visible');
+          expEl.classList.add('show');
         });
-        optsGrid.appendChild(btn);
+        optsWrap.appendChild(btn);
       });
 
-      card.appendChild(title);
-      card.appendChild(optsGrid);
-      card.appendChild(explain);
-      quizContainer.appendChild(card);
+      row.appendChild(qTitle);
+      row.appendChild(optsWrap);
+      row.appendChild(expEl);
+      specQuizList.appendChild(row);
     });
   }
 
-  renderQuiz();
-  btnResetQuiz.addEventListener('click', () => {
-    renderQuiz();
-    playMechanicalTick(1000, 0.02);
+  buildSpecQuiz();
+  document.getElementById('btnResetSpec').addEventListener('click', () => {
+    buildSpecQuiz();
+    playClickClack(1000, 0.02);
   });
 
 });
