@@ -3,432 +3,386 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FORMAT // VẬT LÍ 10 — NHÓM 1 (MINH QUÂN & TUẤN MINH)</title>
+  <title>FORMAT // VẬT LÍ 10 — MORPH EDITION (NHÓM 1)</title>
 
+  <!-- Font hỗ trợ 100% tiếng Việt: Be Vietnam Pro + Playfair Display + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;1,400&family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="study.css" />
 </head>
-<body data-notes="off" data-eli6="off">
+<body data-notes="off" data-eli6="off" data-theme="paper">
 
-  <!-- CUSTOM CURSOR -->
-  <div class="c-dot" id="cDot"></div>
-  <div class="c-pill" id="cPill"><span id="cText">FORMAT</span></div>
+  <!-- CUSTOM MORPH CURSOR -->
+  <div class="cursor-dot" id="cDot"></div>
+  <div class="cursor-pill" id="cPill"><span id="cText">MORPH</span></div>
 
-  <!-- PRELOADER -->
+  <!-- PRELOADER WITH MORPHING SVG -->
   <div class="preloader" id="preloader">
-    <div class="pre-row">
-      <span>OBYS × VẬT LÍ 10 SPECIAL EDITION</span>
-      <span>NHÓM 1 // MINH QUÂN &amp; TUẤN MINH</span>
+    <div class="pre-bar">
+      <span>OBYS-INSPIRED MORPH ENGINE // VẬT LÍ 10</span>
+      <span>NHÓM 1: MINH QUÂN &amp; TUẤN MINH</span>
     </div>
-    <div class="pre-giant" id="preCount">000</div>
-    <div class="pre-row">
-      <span>LOADING GEOMETRIC FORMATS...</span>
+    <div class="pre-center">
+      <div class="pre-num" id="preCount">000%</div>
+    </div>
+    <div class="pre-bar">
+      <span>MORPHING: ○ TRÒN → ▯ DỌC → ▭ NGANG → △ LƯỢNG TỬ</span>
       <span>585 TCN — HIỆN ĐẠI</span>
     </div>
   </div>
 
-  <!-- EXPOSED 12-COLUMN SWISS MICRO-GRID -->
-  <div class="swiss-grid" aria-hidden="true">
+  <!-- EXPOSED SWISS MICRO-GRID -->
+  <div class="micro-grid" aria-hidden="true">
     <div></div><div></div><div></div><div></div>
     <div></div><div></div><div></div><div></div>
     <div></div><div></div><div></div><div></div>
   </div>
 
-  <!-- FIXED TOP MICRO-HUD -->
-  <header class="top-bar">
-    <div class="bar-left">
-      <span class="rec-dot"></span>
+  <!-- FIXED TOP HUD -->
+  <header class="hud-top">
+    <div class="hud-brand">
+      <span class="live-dot"></span>
       <strong>FORMAT // VẬT LÍ 10</strong>
-      <span class="hide-sm">— NHÓM 1 (MINH QUÂN &amp; TUẤN MINH)</span>
+      <span class="hide-mobile">— MINH QUÂN &amp; TUẤN MINH</span>
     </div>
 
-    <div class="bar-center">
-      <button class="pill-btn" id="btnNotes" title="Phím [N]">[N] NOTES MODE</button>
-      <button class="pill-btn" id="btnEli6" title="Phím [E]">[E] BẢN 6 TUỔI</button>
-      <button class="pill-btn" id="btnSound" title="Phím [S]">[S] SOUND: OFF</button>
+    <div class="hud-modes">
+      <button class="hud-btn" id="btnNotes" title="Phím [N]">[N] NOTES MODE</button>
+      <button class="hud-btn" id="btnEli6" title="Phím [E]">[E] BẢN 6 TUỔI</button>
+      <button class="hud-btn" id="btnSound" title="Phím [S]">[S] SOUND: OFF</button>
     </div>
 
-    <div class="bar-right">
-      <span class="hide-sm" id="liveClock">00:00:00</span>
-      <span class="tag-format" id="activeFormatTag">FMT // INTRO</span>
+    <div class="hud-status">
+      <span class="hide-mobile" id="clockReadout">00:00:00</span>
+      <span class="badge-shape" id="activeShapeBadge">SHAPE // OCTAGON</span>
     </div>
   </header>
 
-  <!-- FIXED BOTTOM MICRO-HUD -->
-  <footer class="bottom-bar">
-    <div class="progress-track"><div class="progress-fill" id="scrollFill"></div></div>
-    <div class="bottom-inner">
-      <span>LĂN CHUỘT HOẶC BẤM <strong>[ENTER]</strong> ĐỂ CHUYỂN FORMAT</span>
-      <div class="bottom-actions">
-        <span id="velocityTag">v = 0 px/s</span>
-        <button class="pill-btn" id="btnPrevSec">←</button>
-        <button class="pill-btn accent" id="btnNextSec">TIẾP [ENTER] →</button>
+  <!-- FIXED BOTTOM HUD -->
+  <footer class="hud-bottom">
+    <div class="scroll-bar-track"><div class="scroll-bar-fill" id="scrollFill"></div></div>
+    <div class="hud-bottom-inner">
+      <span>CUỘN ĐỂ XEM BIẾN HÌNH (MORPH) HOẶC BẤM <strong>[ENTER]</strong></span>
+      <div class="hud-nav">
+        <span id="velReadout">v = 0 px/s</span>
+        <button class="hud-btn" id="btnPrev">←</button>
+        <button class="hud-btn accent" id="btnNext">TIẾP [ENTER] →</button>
       </div>
     </div>
   </footer>
 
   <!-- ========================================================================
-       00 // COVER POSTER (EDITORIAL KINETIC TYPOGRAPHY)
+       SPLIT-SCREEN ARCHITECTURE:
+       LEFT = STICKY LIVE MORPHING STAGE (NEVER CLIPPED OR EATEN!)
+       RIGHT = EDITORIAL STORYTELLING STREAM
   ========================================================================= -->
-  <section class="poster-section" id="sec-intro" data-format="FMT // 00 INTRO">
-    <div class="meta-strip">
-      <span>00 / 05 — BÀI MỞ ĐẦU VẬT LÍ 10</span>
-      <span>TỪ TRIẾT HỌC CỔ ĐẠI ĐẾN LƯỢNG TỬ</span>
-      <span>RATIO: FULL VIEWPORT</span>
-    </div>
+  <div class="split-master">
 
-    <div class="poster-hero">
-      <div class="giant-row"><span class="giant-word" data-speed="-120">VẬT LÍ</span></div>
-      <div class="giant-row split-row">
-        <span class="giant-sub">585 TCN<br>→ NAY</span>
-        <span class="giant-word outline-word" data-speed="140">FORMAT</span>
-      </div>
-      <div class="giant-row"><span class="giant-word accent-word" data-speed="-90">VŨ TRỤ.</span></div>
+    <!-- LEFT STICKY MORPHING ARTIFACT -->
+    <aside class="morph-stage-col">
+      <div class="morph-frame-box">
 
-      <!-- Blueprint Note Stamp (Visible in Notes Mode) -->
-      <div class="blueprint-note note-pos-1">
-        <span>[GHI CHÚ DIỄN GIẢ — MINH QUÂN]</span>
-        Mở đầu: Vật lí không phải là những công thức khô khan, mà là 4 "định dạng" (Format) mà nhân loại dùng để giải mã tự nhiên: Hình Tròn (Cổ đại) → Trục Dọc (Newton) → Trục Ngang (Điện từ) → Lưới Không-Thời gian (Lượng tử).
-      </div>
-    </div>
-
-    <div class="editorial-cols">
-      <div class="ed-col-4">
-        <span class="ed-num">(01) ĐỐI TƯỢNG NGHIÊN CỨU</span>
-        <p class="std-copy">
-          Vật lí học khám phá các dạng vận động tổng quát nhất của vật chất và năng lượng — từ quy mô hạt hạ nguyên tử (10<sup>−15</sup> m) đến quy mô vũ trụ khả kiến (10<sup>26</sup> m).
-        </p>
-        <p class="eli6-copy">
-          👶 <strong>Bản 6 tuổi:</strong> Vật lí là cuốn "luật chơi" của cả vũ trụ! Nó giải thích từ hạt bụi nhỏ xíu đến những ngôi sao khổng lồ trên trời hoạt động ra sao.
-        </p>
-      </div>
-      <div class="ed-col-4">
-        <span class="ed-num">(02) BỐN ĐỊNH DẠNG LỊCH SỬ</span>
-        <p class="std-copy">
-          Cuộn trang xuống để trực tiếp tương tác với 4 cuộc chuyển dịch tư duy: <strong>Hình Tròn</strong> (585 TCN) → <strong>Trục Dọc</strong> (1600) → <strong>Trục Ngang</strong> (1800) → <strong>Lưới Lượng Tử</strong> (1900–Nay).
-        </p>
-        <p class="eli6-copy">
-          👶 <strong>Bản 6 tuổi:</strong> Mỗi khi bạn kéo chuột xuống, cả trang web sẽ tự biến hình thành một trò chơi mới: xoay vòng tròn, ném chữ rơi tự do, trượt ngang và bẻ cong không gian!
-        </p>
-      </div>
-      <div class="ed-col-4 ed-right-stamp">
-        <div class="stamp-circle">CUỘN XUỐNG<br>↓</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       01 // FORMAT: CIRCLE (HÌNH TRÒN — TIỀN VẬT LÍ 585 TCN – 1600)
-  ========================================================================= -->
-  <section class="poster-section" id="sec-circle" data-format="FMT // 01 HÌNH TRÒN">
-    <div class="meta-strip">
-      <span>01 / 05 — FORMAT: CIRCLE (HÌNH TRÒN)</span>
-      <span>585 TCN — 1600 (TIỀN VẬT LÍ)</span>
-      <span>THALES · ARISTOTLE · PTOLEMY</span>
-    </div>
-
-    <div class="circle-stage">
-      <!-- Giant Background Typography -->
-      <div class="bg-watermark">CIRCLE</div>
-
-      <div class="circle-layout">
-        <div class="circle-info-left">
-          <span class="ed-num">// GIAI ĐOẠN I: TRIẾT HỌC TỰ NHIÊN</span>
-          <h2 class="editorial-h2">ẢM ẢNH VỀ<br>VÒNG TRÒN<br><span class="accent-word">HOÀN HẢO.</span></h2>
-          <p class="std-copy">
-            Suốt 2000 năm từ thời Hy Lạp cổ đại, các nhà triết học như <strong>Aristotle</strong> và <strong>Ptolemy</strong> tin rằng hình tròn là hình dạng thần thánh. Họ đứng trên mặt đất quan sát bằng mắt thường rồi suy luận rằng Trái Đất đứng yên ở tâm vũ trụ, còn mọi vật nặng rơi nhanh hơn vật nhẹ.
-          </p>
-          <p class="eli6-copy">
-            👶 <strong>Bản 6 tuổi:</strong> Ngày xưa các cụ thấy Mặt Trời mọc rồi lặn nên tưởng Trái Đất là cái rốn của vũ trụ, cái gì cũng phải quay tròn quanh mình. Các cụ chỉ đoán bằng mắt chứ chưa làm thí nghiệm!
-          </p>
-
-          <div class="format-switch-group">
-            <button class="pill-btn active" data-cosmo="geocentric">01. ĐỊA TÂM (ARISTOTLE)</button>
-            <button class="pill-btn" data-cosmo="heliocentric">02. NHẬT TÂM (COPERNICUS &amp; GALILEO)</button>
-          </div>
-
-          <div class="blueprint-note">
-            <span>[CÂU HỎI THI TRỌNG TÂM]</span>
-            Sai lầm cốt tử của thời kỳ Tiền Vật lí là gì? → Chỉ dựa vào quan sát trực quan và suy luận chủ quan, thiếu thí nghiệm kiểm chứng!
-          </div>
+        <!-- Top Telemetry inside Morph Box -->
+        <div class="morph-telemetry">
+          <span id="morphCoord">VERTEX: 64 PTS // 60 FPS</span>
+          <span id="morphRatio">RATIO: 1 : 1</span>
         </div>
 
-        <!-- Giant Interactive SVG Orbit Poster -->
-        <div class="circle-svg-wrap" data-cursor="BẤM ĐỔI TÂM">
-          <svg viewBox="0 0 600 600" class="orbit-svg" id="orbitSvg">
-            <!-- Outer Ring with TextPath -->
-            <defs>
-              <path id="textCircleOuter" d="M 300, 300 m -245, 0 a 245,245 0 1,1 490,0 a 245,245 0 1,1 -490,0" />
-              <path id="textCircleInner" d="M 300, 300 m -155, 0 a 155,155 0 1,1 310,0 a 155,155 0 1,1 -310,0" />
-            </defs>
+        <!-- THE LIVING MORPH CANVAS + SVG OVERLAY -->
+        <div class="morph-canvas-holder" id="morphInteractiveArea" data-cursor="BẤM TƯƠNG TÁC">
+          <canvas id="morphPhysicsCanvas"></canvas>
 
-            <circle cx="300" cy="300" r="275" class="ring-line" />
-            <circle cx="300" cy="300" r="210" class="ring-line dashed" />
-            <circle cx="300" cy="300" r="130" class="ring-line" />
+          <svg viewBox="0 0 600 600" class="morph-svg-layer" id="morphSvg">
+            <!-- Technical Crosshairs & Blueprint Dimensions -->
+            <line x1="40" y1="300" x2="560" y2="300" class="tech-axis" />
+            <line x1="300" y1="40" x2="300" y2="560" class="tech-axis" />
+            <circle cx="300" cy="300" r="245" class="tech-guide-circle" />
 
-            <!-- Crosshairs -->
-            <line x1="0" y1="300" x2="600" y2="300" class="ring-axis" />
-            <line x1="300" y1="0" x2="300" y2="600" class="ring-axis" />
+            <!-- Outer Ghost Morph Path -->
+            <path id="morphGhostPath" d="" class="morph-ghost-stroke" />
 
-            <g id="rotatingRings">
-              <text class="svg-orbit-text">
-                <textPath href="#textCircleOuter">
-                  585 TCN • THALES • ARISTOTLE • ARCHIMEDES • PTOLEMY • TRIẾT HỌC TỰ NHIÊN •
-                </textPath>
-              </text>
-              <circle cx="300" cy="55" r="14" class="orbit-planet" id="orbitBody1" />
-              <circle cx="455" cy="300" r="10" class="orbit-planet-sec" />
+            <!-- Primary Morphing Geometric Frame -->
+            <path id="morphMainPath" d="" class="morph-main-stroke" />
+
+            <!-- Inner Core Morphing Shape -->
+            <path id="morphCorePath" d="" class="morph-core-fill" />
+
+            <!-- Dynamic Corner Dimension Markers (Visible especially in Notes Mode) -->
+            <g class="dimension-guides" id="dimGuides">
+              <text x="300" y="32" text-anchor="middle" id="topDimText">FMT // GEOMETRY</text>
+              <text x="300" y="582" text-anchor="middle" id="botDimText">CLICK TO IMPULSE</text>
             </g>
-
-            <!-- Center Core -->
-            <circle cx="300" cy="300" r="68" class="core-circle" id="coreCircle" />
-            <text x="300" y="295" text-anchor="middle" class="core-label" id="coreTitle">TRÁI ĐẤT</text>
-            <text x="300" y="316" text-anchor="middle" class="core-sub" id="coreSub">(ĐỊA TÂM)</text>
           </svg>
         </div>
 
-        <div class="circle-info-right">
-          <div class="spec-item">
-            <span class="ed-num">01 // SỰ RƠI CỦA VẬT</span>
-            <p id="cosmoFact1"><strong>Quan niệm cũ:</strong> Vật nặng rơi nhanh hơn vật nhẹ (Aristotle).</p>
-          </div>
-          <div class="spec-item">
-            <span class="ed-num">02 // LỰC &amp; CHUYỂN ĐỘNG</span>
-            <p id="cosmoFact2"><strong>Quan niệm cũ:</strong> Phải có lực tác dụng liên tục thì vật mới duy trì được chuyển động.</p>
-          </div>
-          <div class="spec-item">
-            <span class="ed-num">03 // THÀNH TỰU ĐÚNG ĐẮN</span>
-            <p id="cosmoFact3"><strong>Archimedes:</strong> Tìm ra định luật đòn bẩy và lực đẩy Archimedes trong chất lỏng.</p>
-          </div>
+        <!-- Bottom Manual Morph Switcher Dock (Like format.obys.agency) -->
+        <div class="morph-dock">
+          <button class="dock-btn active" data-force-shape="octagon" title="Khởi nguyên">00 ⬡ KHỞI NGUYÊN</button>
+          <button class="dock-btn" data-force-shape="circle" title="Tiền Vật Lí">01 ○ TRÒN</button>
+          <button class="dock-btn" data-force-shape="vertical" title="Cơ học Newton">02 ▯ DỌC</button>
+          <button class="dock-btn" data-force-shape="horizontal" title="Điện từ & CMCN">03 ▭ NGANG</button>
+          <button class="dock-btn" data-force-shape="quantum" title="Lượng tử & Tương đối">04 △ LƯỢNG TỬ</button>
         </div>
       </div>
-    </div>
-  </section>
+    </aside>
 
-  <!-- ========================================================================
-       02 // FORMAT: VERTICAL (TRỤC DỌC — FULL-SCREEN MATTER.JS GRAVITY ARENA)
-  ========================================================================= -->
-  <section class="poster-section vertical-arena-section" id="sec-vertical" data-format="FMT // 02 TRỤC DỌC">
-    <div class="meta-strip">
-      <span>02 / 05 — FORMAT: VERTICAL (TRỤC RƠI TỰ DO)</span>
-      <span>1600 — 1900 (CÁCH MẠNG THỰC NGHIỆM)</span>
-      <span>GALILEO GALILEI · ISAAC NEWTON</span>
-    </div>
+    <!-- RIGHT SCROLLABLE EDITORIAL STREAM -->
+    <main class="editorial-stream-col">
 
-    <!-- Floating Editorial Header Over Full-Screen Physics Arena -->
-    <div class="vertical-overlay-ui">
-      <div class="v-left">
-        <span class="ed-num">// GIAI ĐOẠN II: VẬT LÍ CỔ ĐIỂN</span>
-        <h2 class="editorial-h2">TRỌNG LỰC<br>&amp; TRỤC <span class="accent-word">DỌC.</span></h2>
-        <p class="std-copy">
-          <strong>Galileo</strong> thả hai quả cầu từ tháp nghiêng Pisa, chứng minh mọi vật rơi tự do cùng gia tốc <strong>g = 9.8 m/s²</strong>. <strong>Isaac Newton</strong> phát biểu 3 định luật cơ học (<strong>F⃗ = m·a⃗</strong>) và Định luật Vạn vật hấp dẫn.
+      <!-- ====================================================================
+           CHAPTER 00: MANIFESTO (SHAPE: CHAMFERED OCTAGON)
+      ===================================================================== -->
+      <section class="stream-section" id="ch-00" data-shape="octagon" data-theme="paper">
+        <div class="ch-header">
+          <span>CHƯƠNG 00 // MANIFESTO</span>
+          <span>585 TCN → TK XXI</span>
+        </div>
+
+        <h1 class="velocity-title">
+          VẬT LÍ<br>
+          <span class="serif-em">là sự biến hình</span><br>
+          <span class="accent-txt">CỦA TƯ DUY.</span>
+        </h1>
+
+        <p class="lead-copy std-copy">
+          Nhân loại không nhìn vũ trụ bằng một hình dạng cố định. Qua 26 thế kỷ, "khung hình" (Format) của Vật lí học đã liên tục <strong>biến hình (Morph)</strong>: từ <strong>Vòng Tròn</strong> triết học cổ đại, kéo thành <strong>Trục Dọc</strong> của trọng lực, mở rộng thành <strong>Sóng Ngang</strong> điện từ, rồi bẻ cong thành <strong>Lăng Kính Lượng Tử</strong>.
         </p>
-        <p class="eli6-copy">
-          👶 <strong>Bản 6 tuổi:</strong> Hãy dùng chuột nắm các khối chữ khổng lồ bên dưới rồi ném thử xem! Trong chân không, cục sắt 10KG và cục 1KG rơi chạm đất cùng một lúc đấy!
+        <p class="lead-copy eli6-copy">
+          👶 <strong>Bản 6 tuổi:</strong> Hãy nhìn khối hình bên trái kìa! Khi bạn cuộn chuột xuống, nó sẽ tự biến hình như robot Transformer: từ hình tròn biến thành cái tháp cao, rồi dẹt ngang ra thành sóng điện, rồi biến thành ngôi sao lượng tử!
         </p>
-      </div>
 
-      <div class="v-controls">
-        <div class="v-control-label">ĐIỀU KHIỂN TRƯỜNG HẤP DẪN TRỰC TIẾP TRÊN MÀN HÌNH:</div>
-        <div class="v-btn-row">
-          <button class="pill-btn active" data-g="1">TRÁI ĐẤT (g = 9.8)</button>
-          <button class="pill-btn" data-g="0.16">MẶT TRĂNG (g = 1.6)</button>
-          <button class="pill-btn" data-g="0">ZERO-G (g = 0)</button>
-          <button class="pill-btn" data-g="-0.8">ĐẢO NGƯỢC TRỌNG LỰC ↑</button>
-          <button class="pill-btn accent" id="btnPisaDrop">THẢ THÁP PISA (10KG vs 1KG)</button>
-        </div>
-        <div class="blueprint-note">
-          <span>[THUYẾT TRÌNH — TUẤN MINH]</span>
-          Bấm nút "THẢ THÁP PISA" trên màn hình lớn để cả lớp thấy khối 10KG và 1KG rơi chạm đáy màn hình cùng lúc!
-        </div>
-      </div>
-    </div>
-
-    <!-- FULL-BLEED MATTER.JS CANVAS (100vw x 85vh) -->
-    <div class="full-physics-stage" id="fullPhysicsStage" data-cursor="NẮM & NÉM"></div>
-  </section>
-
-  <!-- ========================================================================
-       03 // FORMAT: HORIZONTAL (GSAP PINNED HORIZONTAL SCROLL — 4 CMCN)
-  ========================================================================= -->
-  <section class="horizontal-pin-section" id="sec-horizontal" data-format="FMT // 03 TRỤC NGANG">
-    <div class="horizontal-viewport" id="hViewport">
-      <div class="meta-strip h-meta">
-        <span>03 / 05 — FORMAT: HORIZONTAL (CUỘN DỌC ĐỂ TRƯỢT NGANG →)</span>
-        <span>TK XVIII — TK XXI</span>
-        <span>VẬT LÍ &amp; 4 CUỘC CÁCH MẠNG CÔNG NGHIỆP</span>
-      </div>
-
-      <div class="horizontal-track" id="hTrack">
-
-        <!-- PANEL 1.0 -->
-        <article class="h-poster-panel">
-          <div class="h-giant-bg">1.0</div>
-          <div class="h-panel-content">
-            <span class="ed-num">CMCN LẦN THỨ NHẤT // THẾ KỶ XVIII</span>
-            <h3>NHIỆT ĐỘNG<br>LỰC HỌC &amp;<br><span class="accent-word">HƠI NƯỚC.</span></h3>
-            <p class="std-copy">
-              Nghiên cứu sự biến đổi giữa nhiệt năng và cơ năng (<strong>James Watt, Sadi Carnot</strong>) đã khai sinh ra <strong>động cơ hơi nước</strong> — thay thế sức lao động thủ công bằng máy móc cơ khí, mở đầu thời đại tàu hỏa và nhà máy dệt.
-            </p>
-            <p class="eli6-copy">
-              👶 <strong>Bản 6 tuổi:</strong> Đun nước sôi tạo ra hơi đẩy pít-tông chạy xình xịch! Thế là con người có tàu hỏa và máy móc làm việc thay cho sức ngựa!
-            </p>
-            <div class="h-formula-tag">ΔU = Q + A // ĐỊNH LUẬT I NHIỆT ĐỘNG LỰC HỌC</div>
+        <div class="editorial-specs">
+          <div class="spec-col">
+            <span class="mono-tag">// QUY MÔ NGHIÊN CỨU</span>
+            <strong>10<sup>−15</sup> m → 10<sup>26</sup> m</strong>
+            <p>Từ hạt quark, nguyên tử đến các cụm thiên hà và hố đen vũ trụ.</p>
           </div>
-        </article>
-
-        <!-- PANEL 2.0 -->
-        <article class="h-poster-panel">
-          <div class="h-giant-bg">2.0</div>
-          <div class="h-panel-content">
-            <span class="ed-num">CMCN LẦN THỨ HAI // CUỐI THẾ KỶ XIX</span>
-            <h3>CẢM ỨNG<br>ĐIỆN TỪ &amp;<br><span class="accent-word">ĐIỆN KHÍ HÓA.</span></h3>
-            <p class="std-copy">
-              Khám phá hiện tượng cảm ứng điện từ của <strong>Michael Faraday</strong> và hệ phương trình trường điện từ của <strong>James Clerk Maxwell</strong> đã tạo ra máy phát điện, động cơ điện, lưới điện và sóng vô tuyến.
-            </p>
-            <p class="eli6-copy">
-              👶 <strong>Bản 6 tuổi:</strong> Quay nam châm quanh cuộn dây đồng là tạo ra dòng điện! Nhờ vậy mà cả thế giới mới có đèn điện sáng rực vào ban đêm!
-            </p>
-            <div class="h-formula-tag">e = −dΦ/dt // ĐỊNH LUẬT CẢM ỨNG FARADAY</div>
+          <div class="spec-col">
+            <span class="mono-tag">// TƯƠNG TÁC TRỰC TIẾP</span>
+            <strong>BẤM VÀO KHỐI HÌNH BÊN TRÁI</strong>
+            <p>Mỗi hình dạng đều chứa mô phỏng vật lí sống bên trong: bấm để đổi tâm vũ trụ, thả vật rơi tự do hoặc bắn hạt photon!</p>
           </div>
-        </article>
-
-        <!-- PANEL 3.0 -->
-        <article class="h-poster-panel">
-          <div class="h-giant-bg">3.0</div>
-          <div class="h-panel-content">
-            <span class="ed-num">CMCN LẦN THỨ BA // NỬA SAU THẾ KỶ XX</span>
-            <h3>BÁN DẪN,<br>VI MẠCH &amp;<br><span class="accent-word">TIA LASER.</span></h3>
-            <p class="std-copy">
-              Vật lí chất rắn và cơ học lượng tử giúp chế tạo thành công <strong>Transistor (linh kiện bán dẫn)</strong>, vi mạch tích hợp (IC) và tia Laser — đặt nền móng cho máy tính điện tử, Internet và tự động hóa.
-            </p>
-            <p class="eli6-copy">
-              👶 <strong>Bản 6 tuổi:</strong> Các nhà vật lí làm ra những con chip siêu nhỏ bằng cát (silic) để tạo nên máy tính, điện thoại và mạng Internet mà bạn đang dùng!
-            </p>
-            <div class="h-formula-tag">TRANSISTOR (1947) → VI XỬ LÝ &amp; MÁY TÍNH</div>
-          </div>
-        </article>
-
-        <!-- PANEL 4.0 -->
-        <article class="h-poster-panel">
-          <div class="h-giant-bg">4.0</div>
-          <div class="h-panel-content">
-            <span class="ed-num">CMCN LẦN THỨ TƯ // THẾ KỶ XXI</span>
-            <h3>VẬT LÍ NANO,<br>LƯỢNG TỬ &amp;<br><span class="accent-word">TRÍ TUỆ NHÂN TẠO.</span></h3>
-            <p class="std-copy">
-              Ứng dụng vật lí nano, quang học lượng tử, vật liệu siêu dẫn và <strong>máy tính lượng tử (Qubit)</strong> kết hợp AI, IoT và công nghệ vũ trụ hiện đại (kính viễn vọng James Webb, sóng hấp dẫn LIGO).
-            </p>
-            <p class="eli6-copy">
-              👶 <strong>Bản 6 tuổi:</strong> Máy tính lượng tử có thể tính toán nhanh gấp hàng triệu lần máy thường, giúp tạo ra trí tuệ nhân tạo (AI) và khám phá hố đen vũ trụ!
-            </p>
-            <div class="h-formula-tag">|ψ⟩ = α|0⟩ + β|1⟩ // CHỒNG CHẬP LƯỢNG TỬ</div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       04 // FORMAT: QUANTUM GRID (DARK MODE INVERSION — FULL-SCREEN SPACETIME)
-  ========================================================================= -->
-  <section class="poster-section dark-quantum-section" id="sec-quantum" data-format="FMT // 04 LƯỢNG TỬ">
-    <!-- Fullscreen Interactive Spacetime Canvas in Background -->
-    <canvas id="fullQuantumCanvas"></canvas>
-
-    <div class="quantum-foreground">
-      <div class="meta-strip dark-strip">
-        <span>04 / 05 — FORMAT: SPACETIME &amp; QUANTUM GRID</span>
-        <span>1900 — HIỆN ĐẠI (VẬT LÍ HIỆN ĐẠI)</span>
-        <span>MAX PLANCK · ALBERT EINSTEIN · NIELS BOHR</span>
-      </div>
-
-      <div class="q-poster-center" data-cursor="UỐN CONG KHÔNG GIAN">
-        <div class="q-giant-formula">E = mc²</div>
-        <div class="q-giant-sub">E = h · f</div>
-      </div>
-
-      <div class="editorial-cols q-bottom-panel">
-        <div class="ed-col-4">
-          <span class="ed-num">// 1900: THUYẾT LƯỢNG TỬ (MAX PLANCK)</span>
-          <p class="std-copy">
-            Năng lượng bức xạ điện từ không phát ra liên tục mà thành từng lượng rời rạc gọi là <strong>lượng tử năng lượng (ε = h·f)</strong>, mở ra Cơ học lượng tử nghiên cứu thế giới vi mô.
-          </p>
-          <p class="eli6-copy">
-            👶 <strong>Bản 6 tuổi:</strong> Ánh sáng không chảy như dòng nước mà bắn ra từng "viên đạn ánh sáng" tí hon gọi là hạt Photon!
-          </p>
         </div>
 
-        <div class="ed-col-4">
-          <span class="ed-num">// 1905 &amp; 1915: THUYẾT TƯƠNG ĐỐI (EINSTEIN)</span>
-          <p class="std-copy">
-            Không gian và thời gian không tuyệt đối mà co giãn theo vận tốc và bị <strong>uốn cong bởi khối lượng</strong>. Di chuyển chuột trên màn hình này để thấy lưới không-thời gian bị bẻ cong!
-          </p>
-          <p class="eli6-copy">
-            👶 <strong>Bản 6 tuổi:</strong> Di chuột thử xem! Con trỏ chuột của bạn nặng như một ngôi sao đang làm tấm lưới không gian xung quanh lún xuống đấy!
-          </p>
+        <div class="note-stamp">
+          <span>[GHI CHÚ DIỄN GIẢ — MINH QUÂN]</span>
+          Khi mở bài, hãy bấm lần lượt 4 nút ở thanh MORPH DOCK dưới khối hình bên trái để cả lớp thấy hình khối biến đổi mượt mà, giới thiệu cấu trúc 4 giai đoạn lịch sử.
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 01: TIỀN VẬT LÍ (SHAPE MORPHS TO: PERFECT CIRCLE)
+      ===================================================================== -->
+      <section class="stream-section" id="ch-01" data-shape="circle" data-theme="parchment">
+        <div class="ch-header">
+          <span>CHƯƠNG 01 // FORMAT: ○ HÌNH TRÒN</span>
+          <span>585 TCN — 1600</span>
         </div>
 
-        <div class="ed-col-4">
-          <div class="q-slider-box">
-            <label for="qFreqRange">TẦN SỐ PHOTON (f): <strong id="qFreqLabel">600 THz</strong></label>
-            <input type="range" id="qFreqRange" min="150" max="1200" value="600" />
-            <div class="q-readout">
-              <span>Năng lượng E = h·f:</span>
-              <strong id="qEnergyLabel">3.98 × 10⁻¹⁹ J</strong>
+        <h2 class="velocity-title">
+          VÒNG TRÒN<br>
+          <span class="serif-em">Triết Học</span><br>
+          <span class="accent-txt">CỔ ĐẠI.</span>
+        </h2>
+
+        <p class="lead-copy std-copy">
+          Khi bạn cuộn tới đây, khối hình bên trái đã <strong>bo tròn thành quỹ đạo hoàn hảo</strong>. Các nhà triết học Hy Lạp (<strong>Thales, Aristotle, Ptolemy</strong>) tin rằng mọi thiên thể đều chuyển động tròn đều quanh Trái Đất đứng yên (Thuyết Địa tâm). Vì chỉ quan sát bằng mắt và suy luận chủ quan, họ tin rằng <em>"vật nặng rơi nhanh hơn vật nhẹ"</em>.
+        </p>
+        <p class="lead-copy eli6-copy">
+          👶 <strong>Bản 6 tuổi:</strong> Khối hình bên trái đã biến thành Hình Tròn rồi! Ngày xưa các cụ tưởng Trái Đất nằm im ở giữa, còn Mặt Trời chạy vòng quanh. Bấm vào vòng tròn bên trái để đổi Mặt Trời vào giữa nhé!
+        </p>
+
+        <div class="interactive-card">
+          <div class="ic-head">
+            <span>TƯƠNG TÁC 01 // LẬT MÔ HÌNH VŨ TRỤ TRONG KHỐI TRÒN</span>
+          </div>
+          <div class="ic-btns">
+            <button class="hud-btn active" id="btnGeo">ĐỊA TÂM (ARISTOTLE — 350 TCN)</button>
+            <button class="hud-btn" id="btnHelio">NHẬT TÂM (COPERNICUS &amp; GALILEO)</button>
+          </div>
+          <div class="ic-body" id="cosmoCompareBox">
+            <p><strong>Trạng thái hiện tại: ĐỊA TÂM.</strong> Trái Đất đứng yên ở tâm khối tròn. Nhược điểm: Thiếu thí nghiệm kiểm chứng, chỉ dựa vào trực giác chủ quan.</p>
+          </div>
+        </div>
+
+        <div class="note-stamp">
+          <span>[MẸO TRẮC NGHIỆM]</span>
+          Thành tựu đúng đắn hiếm hoi của thời kỳ này thuộc về <strong>Archimedes</strong> (quy tắc đòn bẩy &amp; lực đẩy Archimedes). Còn hạn chế lớn nhất là chưa có phương pháp thực nghiệm!
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 02: CƠ HỌC CỔ ĐIỂN (SHAPE MORPHS TO: VERTICAL TOWER)
+      ===================================================================== -->
+      <section class="stream-section" id="ch-02" data-shape="vertical" data-theme="paper">
+        <div class="ch-header">
+          <span>CHƯƠNG 02 // FORMAT: ▯ TRỤC DỌC</span>
+          <span>1600 — 1900 (GALILEO &amp; NEWTON)</span>
+        </div>
+
+        <h2 class="velocity-title">
+          TRỤC DỌC<br>
+          <span class="serif-em">Thực Nghiệm &amp;</span><br>
+          <span class="accent-txt">TRỌNG LỰC.</span>
+        </h2>
+
+        <p class="lead-copy std-copy">
+          Vòng tròn cổ đại vừa <strong>ép ngang và vươn thẳng đứng thành Tháp Trục Dọc</strong>! Thế kỷ XVII, <strong>Galileo Galilei</strong> thả hai quả cầu nặng nhẹ khác nhau từ tháp nghiêng Pisa, chứng minh bằng thực nghiệm rằng mọi vật rơi tự do với cùng gia tốc <strong>g = 9.8 m/s²</strong>. Tiếp đó, <strong>Isaac Newton</strong> thiết lập 3 định luật cơ học (<strong>F⃗ = m·a⃗</strong>) và Định luật Vạn vật hấp dẫn.
+        </p>
+        <p class="lead-copy eli6-copy">
+          👶 <strong>Bản 6 tuổi:</strong> Nhìn bên trái kìa! Vòng tròn đã kéo dài thành cái Tháp Dọc, và hai quả cầu 10KG với 1KG đang rơi từ đỉnh tháp xuống chạm đất cùng một lúc đấy!
+        </p>
+
+        <div class="interactive-card">
+          <div class="ic-head">
+            <span>TƯƠNG TÁC 02 // ĐIỀU KHIỂN THÁP RƠI TỰ DO BÊN TRÁI</span>
+          </div>
+          <div class="ic-btns">
+            <button class="hud-btn accent" id="btnTriggerDrop">THẢ LẠI 2 QUẢ CẦU (10KG &amp; 1KG)</button>
+            <button class="hud-btn" id="btnToggleAir">SỨC CẢN KHÔNG KHÍ: TẮT (CHÂN KHÔNG)</button>
+          </div>
+          <div class="formula-grid">
+            <div class="f-item">
+              <span>ĐỊNH LUẬT II NEWTON</span>
+              <strong>F⃗ = m · a⃗</strong>
+            </div>
+            <div class="f-item">
+              <span>VẠN VẬT HẤP DẪN</span>
+              <strong>F = G · (m₁m₂) / r²</strong>
             </div>
           </div>
-          <div class="blueprint-note">
-            <span>[GHI CHÚ KIẾN THỨC]</span>
-            Vật lí cổ điển không bị "sai", mà là trường hợp riêng của Vật lí hiện đại khi vận tốc vật rất nhỏ so với tốc độ ánh sáng (v &lt;&lt; c) và kích thước vật ở tầm vĩ mô.
+        </div>
+
+        <div class="note-stamp">
+          <span>[GHI CHÚ DIỄN GIẢ — TUẤN MINH]</span>
+          Hãy bật nút "SỨC CẢN KHÔNG KHÍ: BẬT" để giải thích vì sao ngoài đời thườngAristotle lại thấy vật nặng rơi nhanh hơn (do lực cản không khí làm chậm vật nhẹ).
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 03: ĐIỆN TỪ & CMCN (SHAPE MORPHS TO: HORIZONTAL WAVEGUIDE)
+      ===================================================================== -->
+      <section class="stream-section" id="ch-03" data-shape="horizontal" data-theme="blueprint">
+        <div class="ch-header">
+          <span>CHƯƠNG 03 // FORMAT: ▭ TRỤC NGANG</span>
+          <span>TK XVIII — TK XX (4 CUỘC CMCN)</span>
+        </div>
+
+        <h2 class="velocity-title">
+          SÓNG NGANG<br>
+          <span class="serif-em">Điện Từ &amp;</span><br>
+          <span class="accent-txt">CÔNG NGHIỆP.</span>
+        </h2>
+
+        <p class="lead-copy std-copy">
+          Tháp dọc vừa <strong>xoay ngang và dãn rộng thành Ống Sóng Điện Từ</strong>! Từ nghiên cứu Nhiệt động lực học (<strong>James Watt, Carnot</strong>) đến Cảm ứng điện từ (<strong>Faraday</strong>) và Trường điện từ (<strong>Maxwell</strong>), Vật lí đã trực tiếp kích nổ các cuộc Cách mạng Công nghiệp lan tỏa khắp toàn cầu.
+        </p>
+        <p class="lead-copy eli6-copy">
+          👶 <strong>Bản 6 tuổi:</strong> Khối hình bên trái đã dẹt ngang ra và biến thành sóng điện chạy dập dờn! Nhờ hiểu về hơi nước và sóng điện mà con người chế tạo được tàu hỏa, bóng đèn và máy tính!
+        </p>
+
+        <div class="cmcn-accordion">
+          <div class="cmcn-item">
+            <div class="cmcn-badge">CMCN 1.0 // TK XVIII</div>
+            <h4>NHIỆT ĐỘNG LỰC HỌC → ĐỘNG CƠ HƠI NƯỚC</h4>
+            <p>Biến nhiệt năng thành cơ năng (ΔU = Q + A), cơ khí hóa sản xuất thay sức người.</p>
+          </div>
+          <div class="cmcn-item">
+            <div class="cmcn-badge">CMCN 2.0 // CUỐI TK XIX</div>
+            <h4>CẢM ỨNG ĐIỆN TỪ (FARADAY &amp; MAXWELL) → ĐIỆN KHÍ HÓA</h4>
+            <p>Máy phát điện, động cơ điện, truyền tải điện năng và sóng vô tuyến (e = −dΦ/dt).</p>
+          </div>
+          <div class="cmcn-item">
+            <div class="cmcn-badge">CMCN 3.0 // NỬA SAU TK XX</div>
+            <h4>BÁN DẪN &amp; CƠ HỌC LƯỢNG TỬ → MÁY TÍNH &amp; LASER</h4>
+            <p>Transistor, vi mạch tích hợp (IC), tia Laser, tự động hóa và mạng Internet.</p>
+          </div>
+          <div class="cmcn-item">
+            <div class="cmcn-badge">CMCN 4.0 // TK XXI</div>
+            <h4>VẬT LÍ NANO, SIÊU DẪN &amp; QUBIT → AI &amp; HỆ THỐNG THÔNG MINH</h4>
+            <p>Máy tính lượng tử, cảm biến nano, y học hạt nhân và trí tuệ nhân tạo.</p>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- ========================================================================
-       05 // FORMAT: VERIFICATION (SWISS SPECIFICATION TABLE QUIZ & COLOPHON)
-  ========================================================================= -->
-  <section class="poster-section" id="sec-quiz" data-format="FMT // 05 KIỂM TRA">
-    <div class="meta-strip">
-      <span>05 / 05 — FORMAT: SPECIFICATION &amp; VERIFICATION</span>
-      <span>BẢNG KIỂM TRA KIẾN THỨC TƯƠNG TÁC</span>
-      <span>ĐIỂM SỐ: <strong id="scoreCounter">0 / 4</strong></span>
-    </div>
+      <!-- ====================================================================
+           CHAPTER 04: VẬT LÍ HIỆN ĐẠI (SHAPE MORPHS TO: QUANTUM PRISM / STAR)
+      ===================================================================== -->
+      <section class="stream-section" id="ch-04" data-shape="quantum" data-theme="quantum">
+        <div class="ch-header">
+          <span>CHƯƠNG 04 // FORMAT: △ LĂNG KÍNH LƯỢNG TỬ</span>
+          <span>1900 — HIỆN ĐẠI (PLANCK &amp; EINSTEIN)</span>
+        </div>
 
-    <div class="quiz-header-row">
-      <h2 class="editorial-h2">BẢNG KIỂM CHỨNG<br><span class="accent-word">KIẾN THỨC.</span></h2>
-      <button class="pill-btn" id="btnResetSpec">LÀM LẠI BẢNG KIỂM TRA ↺</button>
-    </div>
+        <h2 class="velocity-title">
+          LĂNG KÍNH<br>
+          <span class="serif-em">Lượng Tử &amp;</span><br>
+          <span class="accent-txt">KHÔNG-THỜI GIAN.</span>
+        </h2>
 
-    <div class="swiss-spec-table" id="specQuizList">
-      <!-- Rendered dynamically by study.js -->
-    </div>
+        <p class="lead-copy std-copy">
+          Khối ngang vừa <strong>bóp nhọn các đỉnh thành Lăng Kính Lượng Tử đa chiều</strong>! Năm 1900, <strong>Max Planck</strong> khai sinh thuyết lượng tử năng lượng (<strong>ε = h·f</strong>). Năm 1905 &amp; 1915, <strong>Albert Einstein</strong> công bố Thuyết Tương đối (<strong>E = mc²</strong>), chứng minh không-thời gian bị uốn cong bởi khối lượng và vận tốc.
+        </p>
+        <p class="lead-copy eli6-copy">
+          👶 <strong>Bản 6 tuổi:</strong> Khối hình bên trái đã biến thành Ngôi Sao Lượng Tử phát sáng! Kéo thanh trượt bên dưới để đổi màu và tốc độ bắn của các hạt ánh sáng Photon nhé!
+        </p>
 
-    <!-- GIANT OBYS-STYLE COLOPHON FOOTER -->
-    <div class="colophon-poster">
-      <div class="colophon-meta">
-        <span>VẬT LÍ 10 — CHỦ ĐỀ MỞ ĐẦU</span>
-        <span>INSPIRED BY OBYS AGENCY (FORMAT)</span>
-        <a href="https://mquan240310a06.github.io/Vat-Li-10-Nhom-1/" target="_blank" rel="noopener" class="pill-btn accent">MỞ SLIDE SHOWREEL 22 CẢNH ↗</a>
-      </div>
-      <div class="colophon-giant">NHÓM 01.</div>
-      <div class="colophon-authors">
-        <span>DIỄN GIẢ &amp; PHÁT TRIỂN: <strong>MINH QUÂN &amp; TUẤN MINH</strong></span>
-        <span>GITHUB PAGES // INTERACTIVE EDITION</span>
-      </div>
-    </div>
-  </section>
+        <div class="interactive-card">
+          <div class="ic-head">
+            <span>TƯƠNG TÁC 03 // BỘ ĐIỀU BIẾN LƯỢNG TỬ PLANCK (ε = h · f)</span>
+          </div>
+          <div class="slider-wrap">
+            <label for="photonSlider">TẦN SỐ BỨC XẠ (f): <strong id="freqOut">650 THz</strong></label>
+            <input type="range" id="photonSlider" min="200" max="1200" value="650" />
+            <div class="energy-out">
+              <span>Năng lượng 1 photon (ε):</span>
+              <strong id="energyOut">4.31 × 10⁻¹⁹ J</strong>
+            </div>
+          </div>
+        </div>
 
-  <!-- LIBRARIES: Lenis, GSAP + ScrollTrigger, Matter.js -->
+        <div class="note-stamp">
+          <span>[HAI TRỤ CỘT VẬT LÍ HIỆN ĐẠI]</span>
+          1. Thuyết tương đối (Einstein): Thế giới vĩ mô, trường hấp dẫn mạnh &amp; vận tốc gần tốc độ ánh sáng c.<br>
+          2. Cơ học lượng tử (Planck, Bohr, Heisenberg): Thế giới vi mô của nguyên tử và hạt hạ nguyên tử.
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 05: KIỂM CHỨNG KIẾN THỨC (QUIZ & COLOPHON)
+      ===================================================================== -->
+      <section class="stream-section" id="ch-05" data-shape="octagon" data-theme="paper">
+        <div class="ch-header">
+          <span>CHƯƠNG 05 // KIỂM CHỨNG KIẾN THỨC</span>
+          <span>ĐIỂM SỐ: <strong id="quizScoreText">0 / 4</strong></span>
+        </div>
+
+        <div class="quiz-top-row">
+          <h2 class="velocity-title">KIỂM CHỨNG<br><span class="serif-em accent-txt">Nhanh.</span></h2>
+          <button class="hud-btn" id="btnResetQuiz">LÀM LẠI ↺</button>
+        </div>
+
+        <div class="quiz-stack" id="quizList"></div>
+
+        <div class="colophon-box">
+          <div class="colo-meta">
+            <span>VẬT LÍ 10 — TÀI LIỆU TƯƠNG TÁC</span>
+            <a href="https://mquan240310a06.github.io/Vat-Li-10-Nhom-1/" target="_blank" rel="noopener" class="hud-btn accent">MỞ SLIDE SHOWREEL 22 CẢNH ↗</a>
+          </div>
+          <div class="colo-big">NHÓM 01.</div>
+          <div class="colo-sub">MINH QUÂN &amp; TUẤN MINH // OBYS-INSPIRED MORPH ENGINE</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- LIBRARIES: Lenis Smooth Scroll & GSAP + ScrollTrigger -->
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
   <script src="study.js"></script>
 </body>
 </html>
