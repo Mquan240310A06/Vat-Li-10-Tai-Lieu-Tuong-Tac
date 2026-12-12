@@ -2674,3 +2674,61 @@ html.is-sketch img {
     display: flex;
   }
 }
+
+
+/* ==========================================================================
+   PATCH FIXES — ALIGNING index.html & styles.css + INTERACTION FIXES
+   ========================================================================== */
+.nav,
+#nav {
+  z-index: 42 !important;
+}
+
+.back-nav {
+  z-index: 50 !important;
+}
+
+.block-one__media,
+.roster-box,
+.pip__inner {
+  position: relative;
+  overflow: hidden;
+}
+
+.block-one__media img,
+.drift-img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  object-fit: cover !important;
+  display: block;
+}
+
+.clock {
+  width: calc(513 * var(--s)) !important;
+  height: calc(513 * var(--s)) !important;
+  aspect-ratio: 1 / 1;
+}
+
+.gauge__guide,
+.gauge__guide--dashed,
+circle.gauge__guide {
+  pointer-events: none !important;
+}
+
+#sec-check .quiz-choice,
+#sec-check .quiz-option,
+#sec-check .quiz-choice span,
+#sec-check .quiz-option span,
+#sec-check .quiz-feedback,
+#sec-check [class*="feedback"],
+#sec-check [class*="alert"] {
+  color: #000000 !important;
+}
+
+.field {
+  min-height: calc(560 * var(--s)) !important;
+  height: calc(680 * var(--s)) !important;
+  position: relative;
+  overflow: hidden;
+}
