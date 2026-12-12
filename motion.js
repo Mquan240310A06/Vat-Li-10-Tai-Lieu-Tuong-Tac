@@ -1962,8 +1962,8 @@ function stepParticles() {
 window.requestAnimationFrame(stepParticles);
 }
 function initMechanism10NotesAndSketch() {
-var noteBtns = document.querySelectorAll("[data-toggle="notes"]");
-var sketchBtns = document.querySelectorAll("[data-toggle="sketch"]");
+var noteBtns = document.querySelectorAll('[data-toggle="notes"]');
+var sketchBtns = document.querySelectorAll('[data-toggle="sketch"]');
 for (var i = 0; i < noteBtns.length; i++) {
   noteBtns[i].addEventListener("click", function (ev) {
     ev.preventDefault();
