@@ -3,1033 +3,913 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VẬT LÍ 10 // Sơ lược về sự phát triển của Vật lí học — Nhóm 1</title>
+  <title>VẬT LÍ 10 — Sơ Lược Về Sự Phát Triển Của Vật Lí Học // Nhóm 1</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="is-loading">
 
   <!-- ====================================================================
-       CƠ CHẾ 01: PRELOADER — CURTAIN WIPE & MICRO-LAYOUT ZOOM-IN (.strip)
+       CƠ CHẾ 01: PRELOADER (.curtain + .strip-view MICRO-LAYOUT ZOOM-IN)
        ==================================================================== -->
-  <div class="curtain" id="curtain" aria-hidden="true"></div>
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <button type="button" class="curtain__skip" id="skipPreloader">[BỎ QUA INTRO →]</button>
+  </div>
 
   <div class="strip-view" id="stripView" aria-hidden="true">
-    <button type="button" class="strip-skip" id="skipPreloader">[BỎ QUA INTRO →]</button>
     <div class="strip" id="strip">
       <div class="strip__plate strip__plate--hero"></div>
-      <div class="strip__plate strip__plate--wide"></div>
       <div class="strip__plate strip__plate--ground"></div>
+      <div class="strip__plate strip__plate--wide"></div>
       <div class="strip__plate strip__plate--clock"></div>
-      <div class="strip__plate strip__plate--row"></div>
+      <div class="strip__plate strip__plate--trio"></div>
       <div class="strip__plate strip__plate--dials"></div>
       <div class="strip__plate strip__plate--tri"></div>
       <div class="strip__plate strip__plate--newton"></div>
       <div class="strip__plate strip__plate--fan"></div>
+      <div class="strip__plate strip__plate--win"></div>
+      <div class="strip__plate strip__plate--vee"></div>
       <div class="strip__plate strip__plate--gauge"></div>
       <div class="strip__plate strip__plate--poster"></div>
     </div>
   </div>
 
   <!-- ====================================================================
-       CƠ CHẾ 02: FIXED HEADER PASS-OVER (.logo-fixed & .nav) + SMART .back-nav
+       CƠ CHẾ 02: FIXED HEADER PASS-OVER (.logo-fixed & .nav) + .back-nav
        ==================================================================== -->
-  <header class="logo-fixed" id="logoFixed" aria-label="Biểu trưng triển lãm Vật lí">
-    <svg class="logo-svg" viewBox="0 0 1401 215" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      <g class="logo-svg__group" fill="#FFFFFF">
-        <!-- V -->
-        <g class="logo-letter"><path d="M8 12 H54 L118 164 L182 12 H226 L138 205 H96 Z" /></g>
-        <!-- Ậ -->
-        <g class="logo-letter">
-          <path d="M312 42 L232 205 H275 L293 167 H375 L393 205 H437 L357 42 Z M308 133 L334 77 L360 133 Z" />
-          <path d="M315 6 L334 -14 L353 6 H338 L334 -1 L330 6 Z" transform="translate(0, 22)" />
-          <circle cx="334" cy="211" r="7" />
-        </g>
-        <!-- T -->
-        <g class="logo-letter"><path d="M462 12 H638 V49 H572 V205 H528 V49 H462 Z" /></g>
-        <!-- Dấu gạch chéo Thụy Sĩ phân cách -->
-        <g class="logo-letter"><rect x="702" y="96" width="98" height="14" /></g>
-        <!-- L -->
-        <g class="logo-letter"><path d="M876 12 H922 V168 H1042 V205 H876 Z" /></g>
-        <!-- Í -->
-        <g class="logo-letter">
-          <rect x="1102" y="42" width="46" height="163" />
-          <path d="M1112 30 L1145 4 H1172 L1132 30 Z" />
-        </g>
-        <!-- 10 -->
-        <g class="logo-letter">
-          <path d="M1220 42 H1258 V205 H1220 Z" />
-          <path d="M1336 40 C1376 40 1396 72 1396 123 C1396 174 1376 207 1336 207 C1296 207 1276 174 1276 123 C1276 72 1296 40 1336 40 Z M1336 74 C1316 74 1310 92 1310 123 C1310 154 1316 173 1336 173 C1356 173 1362 154 1362 123 C1362 92 1356 74 1336 74 Z" />
-        </g>
-      </g>
+  <header class="logo-fixed" id="logoFixed" aria-label="Biểu trưng Vật Lí 10">
+    <svg class="logo-fixed__svg" viewBox="0 0 1401 215" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g class="logo-fixed__glyph"><text x="0" y="182" class="logo-fixed__svg-text">V</text></g>
+      <g class="logo-fixed__glyph"><text x="220" y="182" class="logo-fixed__svg-text">Ậ</text></g>
+      <g class="logo-fixed__glyph"><text x="455" y="182" class="logo-fixed__svg-text">T</text></g>
+      <g class="logo-fixed__glyph"><text x="725" y="182" class="logo-fixed__svg-text">L</text></g>
+      <g class="logo-fixed__glyph"><text x="935" y="182" class="logo-fixed__svg-text">Í</text></g>
+      <g class="logo-fixed__glyph"><text x="1080" y="182" class="logo-fixed__svg-text">10</text></g>
     </svg>
   </header>
 
-  <nav class="nav" id="mainNav" aria-label="Điều hướng triển lãm">
+  <nav class="nav" id="mainNav" aria-label="Điều hướng chính">
     <div class="nav__bar">
-      <div class="line"><span class="line__in">CHUYÊN ĐỀ VẬT LÍ 10 · BÀI 1</span></div>
-      <div class="line"><span class="line__in">NHÓM 1 · MINH QUÂN &amp; TUẤN MINH</span></div>
-      <div class="line nav__links">
-        <span class="line__in">
-          <a href="#stageIntro">01 KHỞI NGUỒN</a> ·
-          <a href="#stageClassical">02 THỰC NGHIỆM &amp; CỔ ĐIỂN</a> ·
-          <a href="#stageModernDawn">03 ĐIỆN TỪ &amp; LƯỢNG TỬ</a> ·
-          <a href="#stagePosterField">04 KIỂM TRA &amp; BUỒNG RƠI</a>
-        </span>
-      </div>
-      <div class="line nav__toggles">
-        <span class="line__in">
-          <button type="button" class="mode-btn" data-toggle="notes" aria-pressed="false">GHI CHÚ (NOTES): TẮT</button>
-          <button type="button" class="mode-btn" data-toggle="sketch" aria-pressed="false">SỔ TAY PHÁC THẢO (SKETCH): TẮT</button>
-        </span>
-      </div>
+      <span class="line"><span class="line__in">CHUYÊN ĐỀ VẬT LÍ 10 · BÀI 1</span></span>
+      <span class="line"><span class="line__in">NHÓM 1 — BIÊN NIÊN SỬ TƯƠNG TÁC</span></span>
+      <span class="line"><span class="line__in">585 TCN → THẾ KỈ XXI</span></span>
+      <span class="line"><span class="line__in">TỶ LỆ KIẾN TRÚC 1440PX</span></span>
     </div>
     <div class="nav__box">
-      <div class="line"><span class="line__in">585 TCN → KỈ NGUYÊN LƯỢNG TỬ &amp; VŨ TRỤ</span></div>
+      <button type="button" class="nav__mode-btn" id="btnNotesTop" aria-pressed="false">
+        <span class="line"><span class="line__in">[GHI CHÚ: TẮT]</span></span>
+      </button>
+      <button type="button" class="nav__mode-btn" id="btnSketchTop" aria-pressed="false">
+        <span class="line"><span class="line__in">[SỔ TAY PHÁC THẢO: TẮT]</span></span>
+      </button>
+    </div>
+    <div class="nav__chapters">
+      <a href="#sec-intro" class="nav__link"><span class="line"><span class="line__in">(01) Khởi nguồn</span></span></a>
+      <a href="#sec-pisa" class="nav__link"><span class="line"><span class="line__in">(02) Thực nghiệm</span></span></a>
+      <a href="#sec-classical" class="nav__link"><span class="line"><span class="line__in">(03) Cổ điển</span></span></a>
+      <a href="#sec-modern" class="nav__link"><span class="line"><span class="line__in">(04) Hiện đại</span></span></a>
+      <a href="#sec-check" class="nav__link"><span class="line"><span class="line__in">(05) Kiểm tra</span></span></a>
     </div>
   </nav>
 
-  <!-- Smart Scroll-Up Utility Bar -->
-  <div class="back-nav" id="backNav" aria-label="Thanh điều hướng nhanh khi cuộn ngược">
-    <div class="back-nav__inner">
+  <!-- SMART SCROLL-UP BAR (.back-nav) -->
+  <div class="back-nav" id="backNav" aria-label="Thanh điều hướng thông minh">
+    <div class="back-nav__left">
       <span class="back-nav__brand">VẬT LÍ 10 // NHÓM 1</span>
       <span class="back-nav__progress" id="scrollPct">000%</span>
-      <div class="back-nav__jumps">
-        <a href="#stageIntro">01 Khởi nguồn</a>
-        <a href="#stageClock">02 Đồng hồ Lịch sử</a>
-        <a href="#stageClassical">03 Thực nghiệm &amp; Cổ điển</a>
-        <a href="#stageModernDawn">04 Hiện đại</a>
-        <a href="#stagePosterField">05 Tự kiểm tra &amp; Matter.js</a>
-      </div>
-      <div class="back-nav__modes">
-        <button type="button" class="mode-btn mode-btn--compact" data-toggle="notes" aria-pressed="false">Notes</button>
-        <button type="button" class="mode-btn mode-btn--compact" data-toggle="sketch" aria-pressed="false">Sketch</button>
-      </div>
+    </div>
+    <div class="back-nav__links">
+      <a href="#sec-intro">01 Khởi nguồn</a>
+      <span>·</span>
+      <a href="#sec-pisa">02 Thực nghiệm</a>
+      <span>·</span>
+      <a href="#sec-classical">03 Cổ điển</a>
+      <span>·</span>
+      <a href="#sec-modern">04 Hiện đại</a>
+      <span>·</span>
+      <a href="#sec-check">05 Kiểm tra</a>
+    </div>
+    <div class="back-nav__modes">
+      <button type="button" class="back-nav__btn" id="btnNotesFloating" aria-pressed="false">Ghi chú (Notes)</button>
+      <button type="button" class="back-nav__btn" id="btnSketchFloating" aria-pressed="false">Sổ tay Phác thảo (Sketch)</button>
     </div>
   </div>
 
-  <!-- Vòng nổ đồng tâm chuyển cảnh từ .clock sang Chương Cổ điển -->
+  <!-- ====================================================================
+       CƠ CHẾ 04 OVERLAY: 3-LAYER CONCENTRIC BURST (.clock__burst)
+       ==================================================================== -->
   <div class="clock__burst" id="clockBurst" aria-hidden="true">
-    <div class="clock__burst-ring clock__burst--dot" id="burstDot"></div>
-    <div class="clock__burst-ring clock__burst--light" id="burstLight"></div>
-    <div class="clock__burst-ring clock__burst--dark" id="burstDark"></div>
+    <div class="clock__burst-layer clock__burst--dot" id="burstDot"></div>
+    <div class="clock__burst-layer clock__burst--light" id="burstLight"></div>
+    <div class="clock__burst-layer clock__burst--dark" id="burstDark"></div>
   </div>
 
   <!-- ====================================================================
-       MAIN EXHIBITION CHRONICLE (0 FILLER BRIDGES)
+       MAIN EXHIBITION CHRONICLE (10 CƠ CHẾ LIÊN HOÀN - 0 FILLER BRIDGES)
        ==================================================================== -->
   <main class="chronicle" id="chronicle">
 
     <!-- ==================================================================
-         CHƯƠNG 1: KHỞI NGUỒN (.block-one, .wide, .tag, .side, .ground)
+         CHƯƠNG 01: KHỞI NGUỒN, ĐỒNG HỒ BI QUỸ ĐẠO & 3 GIAI ĐOẠN LỊCH SỬ
          ================================================================== -->
-    <section class="stage stage-intro" id="stageIntro" aria-label="Chương 1: Khởi nguồn Vật lí học">
+    <section class="stage stage--one" id="sec-intro">
 
-      <!-- .block-one (left: 553*s, top: 436*s, 409 x 426*s) -->
+      <!-- Khối bản in trung tâm .block-one (left: 553*s, top: 436*s, 409x426*s) -->
       <div class="block-one" id="blockOne">
-        <article class="block-one__card">
-          <div class="block-one__photo-col">
-            <div class="parallax-frame">
-              <img
-                src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Galileo_Galilei_%281564-1642%29_RMG_BHC2700.tiff/lossy-page1-1280px-Galileo_Galilei_%281564-1642%29_RMG_BHC2700.tiff.jpg"
-                alt="Chân dung Galileo Galilei (1564–1642)"
-                class="parallax-img"
-                data-drift="0.07"
-              />
-            </div>
-            <span class="micro-caption">FIG 1.0 // GALILEO GALILEI (1564–1642)</span>
+        <article class="block-one__card" id="anchor-intro-card">
+          <div class="block-one__photo-wrap">
+            <img
+              class="block-one__photo parallax-img"
+              data-drift="0.07"
+              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Galileo_Galilei_%281564-1642%29_RMG_BHC2700.tiff/lossy-page1-1280px-Galileo_Galilei_%281564-1642%29_RMG_BHC2700.tiff.jpg"
+              alt="Chân dung Galileo Galilei (1564–1642)"
+            />
+            <svg class="sketch-overlay" viewBox="0 0 131 406" aria-hidden="true">
+              <line x1="12" y1="20" x2="119" y2="386" />
+              <circle cx="65" cy="145" r="44" />
+              <text x="14" y="370">g = 9.81 m/s²</text>
+            </svg>
           </div>
-
-          <div class="block-one__text-col">
-            <div class="micro-kicker">1 · (KHỞI NGUỒN) VẬT LÍ HỌC</div>
-            <h1 class="card-title">SƠ LƯỢC VỀ SỰ PHÁT TRIỂN CỦA VẬT LÍ HỌC</h1>
-            <p class="card-greeting">
+          <div class="block-one__meta">
+            <div class="micro-index">1 · (KHỞI NGUỒN) VẬT LÍ HỌC</div>
+            <h1 class="block-one__title">SƠ LƯỢC VỀ SỰ PHÁT TRIỂN CỦA VẬT LÍ HỌC</h1>
+            <p class="block-one__greeting">
               “Chào các bạn và cô giáo! Sau đây là bài thuyết trình của nhóm mình.”
             </p>
-
-            <div class="team-spec">
-              <div class="team-spec__row">
-                <span class="team-spec__label">(ĐẠI DIỆN THUYẾT TRÌNH)</span>
-                <span class="team-spec__val">Phan Nguyễn Minh Quân · Vũ Nguyễn Tuấn Minh</span>
+            <div class="block-one__team">
+              <div class="block-one__team-row">
+                <span class="muted">Đại diện thuyết trình:</span>
+                <span>Phan Nguyễn Minh Quân &amp; Vũ Nguyễn Tuấn Minh</span>
               </div>
-              <div class="team-spec__row">
-                <span class="team-spec__label">(EDITOR + TEAM LEADER)</span>
-                <span class="team-spec__val">Nguyễn Trần Đăng Quang</span>
+              <div class="block-one__team-row">
+                <span class="muted">Editor + Team leader:</span>
+                <span>Nguyễn Trần Đăng Quang</span>
               </div>
-              <div class="team-spec__row">
-                <span class="team-spec__label">(DATA COLLECTORS)</span>
-                <span class="team-spec__val">Phan Nguyễn Minh Quân · Nguyễn Phú Quang · Vũ Nguyễn Tuấn Minh</span>
+              <div class="block-one__team-row">
+                <span class="muted">Data collectors:</span>
+                <span>Phan Nguyễn Minh Quân · Nguyễn Phú Quang · Vũ Nguyễn Tuấn Minh</span>
               </div>
             </div>
-
-            <ol class="axis-list">
+            <ul class="block-one__toc">
               <li><span>1.1</span> Triết học tự nhiên (585 TCN – TK XVI)</li>
-              <li><span>1.2</span> Bình minh Vật lí Thực nghiệm (Galilei)</li>
-              <li><span>1.3</span> Hệ thống Vật lí Cổ điển (Newton · Watt · Faraday · Maxwell)</li>
-              <li><span>1.4</span> Khủng hoảng Tử ngoại &amp; Vật lí Hiện đại (Planck · Einstein)</li>
-            </ol>
+              <li><span>1.2</span> Phương pháp thực nghiệm (TK XVII – XIX)</li>
+              <li><span>1.3</span> Hệ thống Vật lí Cổ điển &amp; Điện từ</li>
+              <li><span>1.4</span> Khủng hoảng tử ngoại &amp; Vật lí Hiện đại</li>
+            </ul>
           </div>
         </article>
 
-        <!-- Đồng hồ Bi Quỹ Đạo Thời Gian Thực (.block-one__round, 68x68*s) -->
-        <div class="block-one__round" id="liveBallClock" title="Đồng hồ quỹ đạo thời gian thực (Asia/Ho_Chi_Minh) có tránh va chạm hướng tâm">
-          <svg viewBox="0 0 68 68" class="orbital-svg" aria-label="Đồng hồ quỹ đạo 3 hạt">
-            <circle cx="34" cy="34" r="33" fill="#FFFFFF" />
-            <circle cx="34" cy="34" r="25" fill="none" stroke="#E9E9E9" stroke-width="0.75" />
-            <circle cx="34" cy="34" r="1.2" fill="#939393" />
-            <circle id="ballHour" cx="34" cy="12" r="5" fill="#000000" />
-            <circle id="ballMin" cx="56" cy="34" r="3" fill="#000000" />
-            <circle id="ballSec" cx="34" cy="59" r="2" fill="#000000" />
+        <!-- Phải trên: Đồng hồ Bi Quỹ Đạo Thời Gian Thực (.block-one__round, 68x68*s) -->
+        <div class="block-one__round" id="anchor-ball-clock" title="Đồng hồ quỹ đạo thời gian thực (Asia/Ho_Chi_Minh) có tránh va chạm hướng tâm">
+          <svg class="orbital-clock-svg" id="heroBallClock" viewBox="0 0 68 68" aria-label="Đồng hồ quỹ đạo 3 hạt">
+            <circle cx="34" cy="34" r="33" class="orbital-clock__face" />
+            <circle cx="34" cy="34" r="22" class="orbital-clock__guide" />
+            <circle cx="34" cy="34" r="1.2" class="orbital-clock__pivot" />
+            <circle class="orbital-ball orbital-ball--hour" cx="34" cy="12" r="5" />
+            <circle class="orbital-ball orbital-ball--min" cx="34" cy="10" r="3" />
+            <circle class="orbital-ball orbital-ball--sec" cx="34" cy="9" r="2" />
           </svg>
         </div>
 
-        <!-- Ô vuông phụ (.block-one__square, 68x68*s) -->
-        <div class="block-one__square" id="blockOneSquare">
-          <div class="parallax-frame">
-            <img
-              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Italy_-_Pisa_-_Leaning_Tower.jpg/1280px-Italy_-_Pisa_-_Leaning_Tower.jpg"
-              alt="Tháp nghiêng Pisa"
-              class="parallax-img"
-              data-drift="0.09"
-            />
-          </div>
+        <!-- Phải dưới: Ô vuông Tháp nghiêng Pisa (.block-one__square, 68x68*s) -->
+        <div class="block-one__square">
+          <img
+            class="parallax-img"
+            data-drift="0.09"
+            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Italy_-_Pisa_-_Leaning_Tower.jpg/1280px-Italy_-_Pisa_-_Leaning_Tower.jpg"
+            alt="Tháp nghiêng Pisa thu nhỏ"
+          />
         </div>
       </div>
 
-      <!-- Hai thẻ vệ tinh 2 bên (.tag & .side) -->
-      <div class="tag" id="heroTag">
-        <div class="tag__meta"><span>(MỐC MỞ ĐẦU)</span><span>1.1</span></div>
+      <!-- Hai thẻ vệ tinh Flanking (.tag bên trái & .side bên phải) -->
+      <div class="tag" id="anchor-flank-left">
+        <div class="tag__texture"></div>
+        <div class="micro-index">(KỈ NGUYÊN I · KHỞI ĐẦU)</div>
         <div class="tag__word">585 TCN</div>
-        <div class="tag__sub">TRIẾT HỌC TỰ NHIÊN · QUAN SÁT &amp; SUY LUẬN</div>
+        <div class="tag__sub">Triết học tự nhiên Hy Lạp</div>
       </div>
 
-      <div class="side" id="heroSide">
-        <div class="side__rot">
-          <span class="side__year">1564—1642</span>
-          <span class="side__name">GALILEI · PISA</span>
+      <div class="side" id="anchor-flank-right">
+        <div class="side__texture"></div>
+        <div class="side__rotated">
+          <span class="micro-index">1564–1642</span>
+          <span class="side__word">GALILEI</span>
         </div>
       </div>
 
-      <!-- Khối ngang .wide (left: 198*s, top: 868*s, 1045 x 448*s) -->
-      <div class="wide" id="wideBlock">
-        <div class="wide__photo">
-          <div class="parallax-frame">
-            <img
-              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Aristotle_Altemps_Inv8575.jpg/1280px-Aristotle_Altemps_Inv8575.jpg"
-              alt="Tượng bán thân Aristotle"
-              class="parallax-img"
-              data-drift="0.08"
-            />
+      <!-- Khối ngang .wide (left: 198*s, top: 868*s, 1045x448*s) -->
+      <article class="wide" id="anchor-wide-stages">
+        <div class="wide__photo-col">
+          <img
+            class="wide__photo parallax-img"
+            data-drift="0.08"
+            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Aristotle_Altemps_Inv8575.jpg/1280px-Aristotle_Altemps_Inv8575.jpg"
+            alt="Tượng bán thân Aristotle (384–322 TCN)"
+          />
+          <div class="wide__photo-caption">
+            <span>ARISTOTLE (384–322 TCN)</span>
+            <span>Quan sát trực quan &amp; suy luận chủ quan</span>
           </div>
-          <div class="wide__photo-tag">ARISTOTLE (384–322 TCN) · SUY LUẬN CHỦ QUAN</div>
         </div>
 
-        <div class="wide__body">
-          <div class="micro-kicker">(MỤC TIÊU BÀI HỌC &amp; 3 GIAI ĐOẠN LỊCH SỬ)</div>
-          <div class="objectives-grid">
-            <div class="obj-item">
-              <strong>MT1 · Lịch sử &amp; Thực nghiệm:</strong> Nêu được 3 giai đoạn phát triển chính và vai trò quyết định của phương pháp thực nghiệm (Galilei).
-            </div>
-            <div class="obj-item">
-              <strong>MT2 · Cổ điển &amp; Công nghiệp:</strong> Trình bày thành tựu Cơ học Newton, Nhiệt học (James Watt 1765), Điện từ học (Faraday, Volta, Ørsted, Ampère, Maxwell) &amp; Quang học (Grimaldi).
-            </div>
-            <div class="obj-item">
-              <strong>MT3 · Hiện đại &amp; Vũ trụ:</strong> Giải thích khủng hoảng tử ngoại cuối TK XIX, sự ra đời thuyết lượng tử Planck (1900), thuyết tương đối Einstein (1905, 1916) và 3 lĩnh vực hiện đại.
-            </div>
+        <div class="wide__content-col">
+          <div class="micro-index">1.1 · BA GIAI ĐOẠN PHÁT TRIỂN CHÍNH &amp; MỤC TIÊU BÀI HỌC</div>
+          <div class="wide__objectives">
+            <div class="wide__obj"><strong>MT1:</strong> Nêu được sơ lược sự ra đời và những thành tựu ban đầu của phương pháp thực nghiệm.</div>
+            <div class="wide__obj"><strong>MT2:</strong> Nêu được sơ lược vai trò của cơ học Newton và các nhánh Vật lí cổ điển cơ bản.</div>
+            <div class="wide__obj"><strong>MT3:</strong> Nêu được sự khủng hoảng của Vật lí cuối thế kỉ XIX – tiền đề cho sự ra đời của Vật lí hiện đại.</div>
           </div>
 
-          <div class="stages-table">
-            <div class="stages-table__row">
-              <span class="stages-table__era">GĐ 01 · 585 TCN – TK XVI</span>
-              <span class="stages-table__mode">Quan sát &amp; Suy luận</span>
-              <p class="stages-table__desc">Các nhà triết học tự nhiên giải thích thế giới dựa trên quan sát trực quan và suy luận chủ quan (Pythagoras, Aristotle) chưa qua thực nghiệm kiểm chứng.</p>
+          <div class="wide__timeline">
+            <div class="wide__stage-item">
+              <div class="wide__stage-year">585 TCN – Thế kỉ XVI · (Quan sát &amp; Suy luận)</div>
+              <p>Các nhà triết học tự nhiên giải thích thế giới dựa trên quan sát trực quan và suy luận chủ quan (Aristotle, Pythagoras). Chưa có phép đo kiểm chứng nên tồn tại nhiều nhận định sai lầm kéo dài hàng thiên niên kỉ.</p>
             </div>
-            <div class="stages-table__row">
-              <span class="stages-table__era">GĐ 02 · TK XVII – TK XIX</span>
-              <span class="stages-table__mode">Vật lí Thực nghiệm</span>
-              <p class="stages-table__desc">Dùng thí nghiệm có kiểm soát để tìm quy luật tự nhiên; mở đầu bởi Galileo Galilei và đạt đỉnh cao với hệ thống Vật lí Cổ điển (Newton, Watt, Faraday, Maxwell).</p>
+            <div class="wide__stage-item">
+              <div class="wide__stage-year">Thế kỉ XVII – Thế kỉ XIX · (Vật lí Thực nghiệm)</div>
+              <p>Sử dụng phương pháp thực nghiệm có kiểm soát để kiểm chứng lí thuyết, mở đầu bởi Galileo Galilei, đạt đỉnh cao với Cơ học Newton, Nhiệt động lực học và Điện từ học.</p>
             </div>
-            <div class="stages-table__row">
-              <span class="stages-table__era">GĐ 03 · CUỐI TK XIX – NAY</span>
-              <span class="stages-table__mode">Lí thuyết &amp; Thực nghiệm</span>
-              <p class="stages-table__desc">Vật lí hiện đại kết hợp chặt chẽ mô hình toán học trừu tượng (Lượng tử Planck, Tương đối Einstein) với hệ thống thực nghiệm công nghệ tối tân (vi mô &amp; vĩ mô).</p>
+            <div class="wide__stage-item">
+              <div class="wide__stage-year">Cuối Thế kỉ XIX – Nay · (Lí thuyết &amp; Thực nghiệm)</div>
+              <p>Vật lí hiện đại kết hợp chặt chẽ mô hình toán học tiên tiến với hệ thống thực nghiệm tối tân (Thuyết lượng tử Planck 1900, Thuyết tương đối Einstein 1905–1916).</p>
             </div>
           </div>
         </div>
 
-        <!-- Băng chuyền dọc ghép tốc độ cuộn Lenis -->
-        <div class="wide__reel" aria-label="Băng chuyền các nhánh Vật lí">
+        <!-- Băng chuyền dọc ghép tốc độ cuộn Lenis (.wide__reel) -->
+        <div class="wide__reel" aria-hidden="true">
           <div class="wide__reel-track" id="wideReelTrack">
-            <span>CƠ HỌC · 1687</span>
-            <span>NHIỆT HỌC · 1765</span>
-            <span>ĐIỆN TỪ · 1831</span>
-            <span>QUANG HỌC · 1665</span>
-            <span>LƯỢNG TỬ · 1900</span>
-            <span>TƯƠNG ĐỐI · 1905</span>
-            <span>CƠ HỌC · 1687</span>
-            <span>NHIỆT HỌC · 1765</span>
-            <span>ĐIỆN TỪ · 1831</span>
-            <span>QUANG HỌC · 1665</span>
-            <span>LƯỢNG TỬ · 1900</span>
-            <span>TƯƠNG ĐỐI · 1905</span>
+            <span>CƠ HỌC · NHIỆT HỌC · ĐIỆN TỪ · QUANG HỌC · LƯỢNG TỬ · TƯƠNG ĐỐI · </span>
+            <span>CƠ HỌC · NHIỆT HỌC · ĐIỆN TỪ · QUANG HỌC · LƯỢNG TỬ · TƯƠNG ĐỐI · </span>
           </div>
         </div>
-      </div>
+      </article>
 
-      <!-- Ảnh nền kiến trúc .ground (left: -26*s, top: 1074*s, 1497 x 999*s) -->
-      <div class="ground" id="introGround">
+      <!-- Ảnh kiến trúc nền lớn .ground (Tháp nghiêng Pisa) -->
+      <div class="ground" id="groundPhotoWrap">
         <img
+          class="ground__img parallax-img"
+          data-drift="0.12"
           src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Italy_-_Pisa_-_Leaning_Tower.jpg/1280px-Italy_-_Pisa_-_Leaning_Tower.jpg"
-          alt="Kiến trúc Tháp nghiêng Pisa — Biểu tượng bình minh Vật lí thực nghiệm"
-          class="ground__img"
-          id="introGroundImg"
+          alt="Kiến trúc Tháp nghiêng Pisa - Biểu tượng bình minh thực nghiệm"
         />
-        <div class="ground__overlay-caption">
-          <span>PISA, ITALY // H = 56M · g ≈ 9.81 M/S²</span>
-          <span>BÌNH MINH PHƯƠNG PHÁP THỰC NGHIỆM</span>
+        <div class="ground__overlay-tag">
+          <span class="micro-index">ĐỊA ĐIỂM LỊCH SỬ // PISA, ITALY (1589)</span>
+          <span>NƠI THỰC NGHIỆM ĐÁNH BẠI GIÁO ĐIỀU 2000 NĂM</span>
         </div>
       </div>
-    </section>
 
-    <!-- ==================================================================
-         CHƯƠNG 2: ĐỒNG HỒ LỊCH SỬ 12 MỐC (.clock) & 3-LAYER BURST
-         ================================================================== -->
-    <section class="stage stage-clock" id="stageClock" aria-label="Chương 2: Mặt số 12 mốc lịch sử Vật lí">
-      <div class="clock-layout">
-        <div class="clock-side-info clock-side-info--left">
-          <div class="micro-kicker">2 · (CHRONOLOGY) 12 MỐC XOAY CHUYỂN NHẬN THỨC</div>
-          <h2 class="section-heading">ĐỒNG HỒ LỊCH SỬ VẬT LÍ HỌC</h2>
-          <p class="body-copy">
-            Cuộn chuột để kim lịch sử quét qua 12 cột mốc từ Triết học tự nhiên 585 TCN tới Vật lí Hiện đại, hoặc bấm trực tiếp vào từng mốc trên mặt số để tra cứu hồ sơ. Khi kim chạm mốc 12, cú nổ lượng tử 3 lớp đồng tâm sẽ mở ra Kỉ nguyên Thực nghiệm &amp; Cổ điển.
-          </p>
-        </div>
-
+      <!-- CƠ CHẾ 04: Mặt số lịch sử .clock (513x513*s) -->
+      <div class="clock-stage" id="clockStage">
         <div class="clock" id="historyClock">
-          <div class="clock__face">
-            <div class="clock__center-dot"></div>
-            <div class="clock__hand" id="clockHand"></div>
-            <div class="clock__ticks" id="clockTicks">
-              <!-- 12 mốc được render từ data.js và gắn tương tác -->
-            </div>
+          <div class="clock__center-label">
+            <span class="micro-index">(12 MỐC BIÊN NIÊN SỬ)</span>
+            <strong id="clockActiveTitle">585 TCN — TRIẾT HỌC TỰ NHIÊN</strong>
           </div>
-        </div>
-
-        <div class="clock-side-info clock-side-info--right" id="clockInspector">
-          <div class="micro-kicker">(HỒ SƠ CỘT MỐC ĐANG QUÉT)</div>
-          <div class="clock-inspector__year" id="clockActiveYear">585 TCN</div>
-          <div class="clock-inspector__title" id="clockActiveTitle">Khởi nguồn Triết học Tự nhiên</div>
-          <p class="clock-inspector__desc" id="clockActiveDesc">
-            Các nhà triết học Hy Lạp cổ đại (Thales, Pythagoras, Aristotle) bắt đầu tìm kiếm quy luật tự nhiên không dựa vào thần thoại, nhưng vẫn dừng ở quan sát trực quan và suy luận chủ quan.
-          </p>
+          <div class="clock__marks" id="clockMarks"></div>
+          <div class="clock__hand" id="clockHand"></div>
+          <div class="clock__dot"></div>
         </div>
       </div>
     </section>
 
     <!-- ==================================================================
-         CHƯƠNG 3: KỈ NGUYÊN CỔ ĐIỂN & THỰC NGHIỆM
-         (.tile + .bar <-> .pill morph, .dial + .side-a Faraday Lab, .tri Pisa Lab)
+         CHƯƠNG 02 & 03: THỰC NGHIỆM PISA, CƠ HỌC NEWTON, NHIỆT HỌC & FARADAY
          ================================================================== -->
-    <section class="stage stage-classical" id="stageClassical" aria-label="Chương 3: Thực nghiệm và Vật lí Cổ điển">
+    <section class="stage stage--two" id="sec-pisa">
 
-      <!-- HÀNG 1: CẶP MORPH BO GÓC ĐỐI NGHỊCH (.tile + .bar + .pill) -->
-      <div class="morph-row" id="reciprocalRow">
-        <div class="tile">
-          <div class="tile__top"><span>(1.3)</span><span>TK XVII–XIX</span></div>
-          <div class="tile__mid">KỈ NGUYÊN<br/>CỔ ĐIỂN</div>
-          <div class="tile__bot">NEWTON · WATT · FARADAY</div>
+      <!-- CƠ CHẾ 05A: Hàng 3 khối Reciprocal Border-Radius Morph (.tile + .bar + .pill) -->
+      <div class="trio-row" id="trioRow">
+        <div class="tile" id="anchor-trio-tile">
+          <div class="micro-index">(KỈ NGUYÊN II)</div>
+          <div class="tile__big">TK XVII–XIX</div>
+          <div class="tile__sub">Định hình Vật lí Cổ điển</div>
         </div>
 
-        <div class="bar" id="morphBar">
+        <article class="bar" id="morphBar">
           <div class="bar__plate" id="barPlate">
-            <div class="plate-head">
-              <span>01 // CƠ HỌC NEWTON (1687)</span>
-              <span>border-radius: 79*s → 0px</span>
+            <div class="bar__header">
+              <span class="micro-index">2.1 · CƠ HỌC NEWTON (1687)</span>
+              <span class="micro-index">PRINCIPIA MATHEMATICA</span>
             </div>
-            <p class="plate-text">
-              <strong>Định luật vạn vật hấp dẫn &amp; 3 định luật chuyển động Newton</strong> giải thích sự vận động từ các vật thể trên mặt đất đến các hành tinh trong vũ trụ — đặt cơ sở lí thuyết trực tiếp để chế tạo máy móc, tàu thủy, ô tô, máy bay.
+            <h2 class="bar__title">BA ĐỊNH LUẬT CHUYỂN ĐỘNG &amp; VẠN VẬT HẤP DẪN</h2>
+            <p class="bar__desc">
+              Giải thích thống nhất sự vận động từ quả táo rơi trên mặt đất đến quỹ đạo các hành tinh trong vũ trụ; đặt cơ sở trực tiếp cho việc chế tạo máy móc, tàu thủy, ô tô và máy bay.
             </p>
           </div>
-        </div>
+        </article>
 
-        <div class="pill" id="morphPill">
+        <article class="pill" id="morphPill">
           <div class="pill__wire" aria-hidden="true"></div>
           <div class="pill__plate" id="pillPlate">
-            <div class="plate-head">
-              <span>02 // NHIỆT ĐỘNG LỰC HỌC (1765) &amp; ĐIỆN TỪ HỌC (TK XIX)</span>
-              <span>border-radius: 0px → 79*s</span>
-            </div>
-            <p class="plate-text">
-              Nghiên cứu nhiệt lượng mở đường cho Cách mạng công nghiệp (<strong>James Watt hoàn thiện máy hơi nước năm 1765</strong>). Sang TK XIX, bùng nổ khám phá dòng điện và từ trường dẫn tới sự ra đời của <strong>pin, động cơ điện và máy phát điện</strong>.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- HÀNG 2: CẶP ĐĨA LỚN 697x697*s (.dial & .side-a Đĩa đồng Faraday + Trạm thực hành 2) -->
-      <div class="dials-row" id="dialsRow">
-
-        <!-- Trái: .dial (697 x 697*s) — Gương sáng Michael Faraday & 3 hạt quỹ đạo ghép tốc độ cuộn -->
-        <div class="dial" id="classicalDial">
-          <svg class="dial__svg" viewBox="0 0 697 697" aria-label="Đĩa quỹ đạo cổ điển">
-            <circle cx="348.5" cy="348.5" r="347" fill="#FFFFFF" />
-            <circle cx="348.5" cy="348.5" r="308" fill="none" stroke="#D9D9D9" stroke-width="1" />
-            <circle cx="348.5" cy="348.5" r="245" fill="none" stroke="#E9E9E9" stroke-width="1" stroke-dasharray="4 6" />
-            <circle id="dialBall1" cx="348.5" cy="40.5" r="8" fill="#000000" />
-            <circle id="dialBall2" cx="656.5" cy="348.5" r="11" fill="#000000" />
-            <circle id="dialBall3" cx="348.5" cy="656.5" r="15" fill="#000000" />
-          </svg>
-
-          <div class="dial__ring-labels" id="dialRingLabels" aria-hidden="true"></div>
-
-          <div class="dial__dossier">
-            <div class="micro-kicker">GƯƠNG SÁNG KHOA HỌC // MICHAEL FARADAY (1791–1867)</div>
-            <div class="dial__portrait-row">
+            <div class="pill__photo">
               <img
-                src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Michael_Faraday_sitting_crop.jpg"
-                alt="Chân dung Michael Faraday (1791–1867)"
-                class="dial__portrait"
-              />
-              <img
-                src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Faraday_disk_generator.jpg/1280px-Faraday_disk_generator.jpg"
-                alt="Đĩa Faraday — Máy phát điện đầu tiên (1831–1832)"
-                class="dial__portrait"
+                src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Watt_James_von_Breda.jpg/1280px-Watt_James_von_Breda.jpg"
+                alt="James Watt (1736–1819)"
               />
             </div>
-            <h3 class="dial__title">NGHỊ LỰC TỰ HỌC &amp; ĐĨA PHÁT ĐIỆN ĐẦU TIÊN (1831)</h3>
-            <p class="dial__copy">
-              <strong>Michael Faraday (1791–1867)</strong> là nhà hóa học và vật lí học người Anh lỗi lạc. Xuất thân trong một gia đình nghèo khó, ông phải sớm nghỉ học đi làm thợ đóng sách để phụ giúp gia đình. Bằng nghị lực phi thường và tinh thần tự học không ngừng nghỉ qua từng trang sách, ông đã trở thành một trong những nhà bác học vĩ đại nhất lịch sử.
-            </p>
-            <p class="dial__copy">
-              Năm <strong>1831</strong>, ông khám phá ra <strong>hiện tượng cảm ứng điện từ</strong> và chế tạo <strong>Đĩa Faraday (1831–1832)</strong> — máy phát điện đầu tiên của nhân loại. <em>Định luật cảm ứng Faraday</em> chỉ rõ: <strong>Suất điện động cảm ứng được sinh ra trong mạch kín khi từ thông bao quanh mạch đó biến thiên theo thời gian.</strong>
-            </p>
-          </div>
-        </div>
-
-        <!-- Phải: .side-a (697 x 697*s) — Đĩa Đồng Faraday Quay & TRẠM THỰC HÀNH 2 -->
-        <div class="side-a" id="faradaySideA">
-          <div class="side-a__disc" id="faradayDiscVisual">
-            <div class="side-a__groove side-a__groove--1"></div>
-            <div class="side-a__groove side-a__groove--2"></div>
-            <div class="side-a__groove side-a__groove--3"></div>
-            <div class="side-a__radials">
-              <span>1831 · FARADAY DISK GENERATOR</span>
-              <span>e_c = -dΦ/dt · E = ½ B·ω·R²</span>
-            </div>
-          </div>
-
-          <!-- Lõi kính mờ có lỗ trục chuẩn Obys -->
-          <div class="side-a__core"></div>
-
-          <!-- TRẠM THỰC HÀNH 2: ĐĨA ĐỒNG FARADAY -->
-          <div class="side-a__lab" id="labFaraday">
-            <div class="lab-badge">TRẠM THỰC HÀNH 02 // ĐĨA ĐỒNG FARADAY (1831)</div>
-            <canvas id="faradayCanvas" width="260" height="118" aria-label="Mô phỏng đường sức từ và đĩa đồng Faraday"></canvas>
-
-            <div class="lab-controls">
-              <label class="lab-slider-label" for="faradayRpm">
-                <span>Tốc độ quay đĩa đồng (ω): <strong id="faradayRpmVal">0 RPM</strong></span>
-                <span>B = 0.85 T · R = 0.25 m</span>
-              </label>
-              <input type="range" id="faradayRpm" min="0" max="600" step="10" value="0" class="swiss-range" />
-
-              <div class="lab-readout">
-                <div><span>Từ thông biến thiên |ΔΦ/Δt|:</span> <strong id="faradayFluxOut">0.000 Wb/s</strong></div>
-                <div><span>Suất điện động cảm ứng E_c:</span> <strong id="faradayEmfOut">0.000 V</strong></div>
-              </div>
-
-              <fieldset class="lab-question">
-                <legend>Câu hỏi kiểm chứng: Khi nào kim điện kế ghi nhận dòng điện cảm ứng trong Đĩa Faraday?</legend>
-                <label class="lab-radio"><input type="radio" name="faradayHyp" value="static" /> A. Chỉ cần đặt đĩa đồng đứng yên (0 RPM) trong từ trường mạnh.</label>
-                <label class="lab-radio"><input type="radio" name="faradayHyp" value="flux" /> B. Khi đĩa đồng quay cắt các đường sức từ làm từ thông qua mạch kín biến thiên.</label>
-                <label class="lab-radio"><input type="radio" name="faradayHyp" value="heat" /> C. Chỉ khi nung nóng đĩa đồng bằng hơi nước mà không cần nam châm.</label>
-              </fieldset>
-
-              <div class="lab-actions">
-                <button type="button" class="swiss-btn swiss-btn--primary" id="btnCheckFaraday">[KIỂM CHỨNG ĐỊNH LUẬT]</button>
-                <button type="button" class="swiss-btn" id="btnResetFaraday">[ĐẶT LẠI]</button>
-              </div>
-              <div class="lab-feedback" id="faradayFeedback" role="status" aria-live="polite"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- HÀNG 3: KHỐI TAM GIÁC VÁT ĐỈNH .tri (Bình minh Thực nghiệm & TRẠM THỰC HÀNH 1: Tháp Nghiêng Pisa) -->
-      <div class="tri-row" id="triRow">
-
-        <!-- Bản in bên trái: Lý thuyết Thực nghiệm & Trạm Thực Hành 1 -->
-        <div class="tri-left-plate">
-          <div class="micro-kicker">1.2 · BÌNH MINH PHƯƠNG PHÁP THỰC NGHIỆM // THÁP NGHIÊNG PISA (h = 56 m)</div>
-          <h3 class="section-heading">ARISTOTLE vs GALILEO GALILEI</h3>
-          <p class="body-copy">
-            Trước thế kỉ XVII, quan niệm của <strong>Aristotle</strong> thống trị suốt gần 2000 năm: <em>“Vật nặng rơi nhanh hơn vật nhẹ”</em>. <strong>Galileo Galilei (1564–1642)</strong> — cha đẻ của phương pháp thực nghiệm — đã thực hiện thí nghiệm thả hai vật có khối lượng chênh lệch từ <strong>Tháp nghiêng Pisa</strong>, chứng minh rằng nếu loại bỏ sức cản không khí, mọi vật đều rơi với cùng một gia tốc <strong>g ≈ 9.81 m/s²</strong>, khẳng định thực nghiệm là tiêu chuẩn tối cao kiểm chứng chân lí vật lí.
-          </p>
-
-          <!-- TRẠM THỰC HÀNH 1: THÁP NGHIÊNG PISA -->
-          <div class="pisa-lab" id="labPisa">
-            <div class="lab-badge">TRẠM THỰC HÀNH 01 // THÍ NGHIỆM RƠI TỰ DO PISA (h = 56 m)</div>
-
-            <div class="pisa-lab__grid">
-              <div class="pisa-lab__canvas-wrap">
-                <canvas id="pisaCanvas" width="240" height="230" aria-label="Mô phỏng thả rơi 2 quả cầu từ độ cao 56m"></canvas>
-              </div>
-
-              <div class="pisa-lab__controls">
-                <fieldset class="lab-question">
-                  <legend>Bước 1 — Chọn giả thuyết trước khi thả vật (trong chân không lí tưởng):</legend>
-                  <label class="lab-radio"><input type="radio" name="pisaHyp" value="heavy" /> A. Quả cầu nặng chạm đất sớm hơn nhiều so với vật nhẹ (Aristotle).</label>
-                  <label class="lab-radio"><input type="radio" name="pisaHyp" value="equal" /> B. Cả hai chạm đất cùng một lúc tại t = √(2h/g) ≈ 3.38 s (Galilei).</label>
-                  <label class="lab-radio"><input type="radio" name="pisaHyp" value="light" /> C. Vật nhẹ luôn rơi nhanh hơn vật nặng trong chân không.</label>
-                </fieldset>
-
-                <label class="lab-slider-label" for="pisaMass">
-                  <span>Bước 2 — Khối lượng quả cầu 1 (m₁): <strong id="pisaMassVal">25 kg</strong></span>
-                  <span>Vật 2: Lông vũ / Cầu nhẹ 0.5 kg</span>
-                </label>
-                <input type="range" id="pisaMass" min="2" max="50" step="1" value="25" class="swiss-range" />
-
-                <div class="pisa-env-toggle" role="group" aria-label="Chọn môi trường thí nghiệm">
-                  <button type="button" class="swiss-btn is-selected" data-env="vacuum" id="envVacuum">[CHÂN KHÔNG (0 Pa)]</button>
-                  <button type="button" class="swiss-btn" data-env="air" id="envAir">[CÓ KHÔNG KHÍ (1 atm)]</button>
-                </div>
-
-                <div class="lab-readout">
-                  <div><span>Thời gian vật nặng t₁:</span> <strong id="pisaT1">0.00 s</strong></div>
-                  <div><span>Thời gian vật nhẹ t₂:</span> <strong id="pisaT2">0.00 s</strong></div>
-                </div>
-
-                <div class="lab-actions">
-                  <button type="button" class="swiss-btn swiss-btn--primary" id="btnRunPisa">[THẢ VẬT &amp; KIỂM CHỨNG]</button>
-                  <button type="button" class="swiss-btn" id="btnResetPisa">[ĐẶT LẠI]</button>
-                </div>
-              </div>
-            </div>
-            <div class="lab-feedback" id="pisaFeedback" role="status" aria-live="polite"></div>
-          </div>
-        </div>
-
-        <!-- Khối tam giác vát đỉnh .tri (704 x 608.664*s) với clip-path nửa phải -->
-        <div class="tri" id="pisaTri">
-          <div class="tri__white">
-            <div class="tri__meta">
-              <span>(THỰC NGHIỆM KIỂM CHỨNG)</span>
-              <span>h = ½ g·t²</span>
-            </div>
-            <div class="tri__formula">g = 9.81 m/s²</div>
-            <p class="tri__note">
-              Trong không khí (1 atm), lực cản F_d = ½ ρ·C_d·A·v² làm lông vũ rơi chậm hơn nên trực giác của Aristotle dễ đánh lừa con người. Khi loại bỏ sức cản không khí, gia tốc rơi hoàn toàn độc lập với khối lượng m.
-            </p>
-          </div>
-          <div class="tri__clipped">
-            <img
-              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Italy_-_Pisa_-_Leaning_Tower.jpg/1280px-Italy_-_Pisa_-_Leaning_Tower.jpg"
-              alt="Tháp nghiêng Pisa cắt chéo theo cạnh tam giác"
-              class="tri__img"
-            />
-          </div>
-          <div class="tri__inverted-title" aria-hidden="true">ARISTOTLE vs GALILEI</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         CHƯƠNG 4: ISAAC NEWTON & HỆ THỐNG VẬT LÍ CỔ ĐIỂN
-         (CƠ CHẾ 06: .seven__ground 1440x1701*s thu nhỏ lọt thẳng vào ô --i:3 của .deck)
-         ================================================================== -->
-    <section class="stage stage-newton" id="stageNewton" aria-label="Chương 4: Isaac Newton và Hệ thống Vật lí Cổ điển">
-
-      <!-- Tấm ảnh toàn bề rộng .seven__ground sẽ morph thu nhỏ khớp vào .deck__reel slot 3 -->
-      <div class="seven__ground" id="sevenGround">
-        <img
-          src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Portrait_of_Sir_Isaac_Newton%2C_1689_%28brightened%29.jpg/1280px-Portrait_of_Sir_Isaac_Newton%2C_1689_%28brightened%29.jpg"
-          alt="Chân dung Sir Isaac Newton (1643–1727)"
-          class="seven__ground-img"
-        />
-        <div class="seven__ground-badge">SIR ISAAC NEWTON (1643–1727) · PRINCIPIA MATHEMATICA</div>
-      </div>
-
-      <div class="newton-deck-zone" id="newtonDeckZone">
-        <!-- Cánh trái: Tiểu sử Isaac Newton & Câu chuyện quả táo Voltaire (1727) -->
-        <article class="deck-wing deck-wing--left">
-          <div class="micro-kicker">HỒ SƠ DANH NHÂN // SIR ISAAC NEWTON (1643–1727)</div>
-          <h3 class="section-heading">NHÀ TRIẾT HỌC TỰ NHIÊN VĨ ĐẠI &amp; CÂU CHUYỆN QUẢ TÁO</h3>
-          <p class="body-copy">
-            <strong>Sir Isaac Newton (1643–1727)</strong> là nhà toán học, nhà vật lí, nhà thiên văn học, nhà thần học và “nhà triết học tự nhiên” người Anh có tầm ảnh hưởng bậc nhất mọi thời đại. Trong chương trình phổ thông Việt Nam, học sinh gắn bó trực tiếp với hai di sản lớn của ông: <strong>3 định luật Newton</strong> (trong môn Vật lí) và <strong>Nhị thức Newton</strong> (trong môn Toán).
-          </p>
-          <blockquote class="voltaire-quote">
-            <div class="voltaire-quote__kicker">NGUỒN GỐC LỊCH SỬ // CATHERINE BARTON → VOLTAIRE (1727)</div>
-            <p>
-              Câu chuyện quả táo rơi truyền vào đại chúng qua lời kể của người cháu gái <strong>Catherine Barton</strong> cho triết gia Pháp <strong>Voltaire</strong>, được Voltaire ghi chép lại trong cuốn <em>Essay on Epic Poetry</em> (<strong>1727</strong>):
-            </p>
-            <p class="voltaire-quote__verbatim">
-              “Sir Isaac Newton đang đi dạo trong khu vườn của mình, đã có ý nghĩ đầu tiên về hệ thống hấp dẫn của mình, khi thấy 1 quả táo rơi từ trên cây xuống...”
-            </p>
-          </blockquote>
-        </article>
-
-        <!-- Trung tâm: Tấm bản in .deck (335 x 426*s) chứa dải 7 thẻ ảnh .deck__reel (78.91 x 99.59*s) -->
-        <div class="deck" id="newtonDeck">
-          <div class="deck__text">
-            <div class="micro-kicker">(1.3 · ARCHIVE DECK)</div>
-            <h4 class="deck__title">7 MẢNH GHÉP CỔ ĐIỂN</h4>
-            <p class="deck__fade-copy">
-              Khi cuộn chuột, bức chân dung toàn màn hình của Sir Isaac Newton thu nhỏ tỷ lệ chính xác xuống <strong>78.91 × 99.59*s</strong> và khóa khít vào ô thẻ số 3 của dải lưu trữ này.
-            </p>
-            <div class="deck__formula-list">
-              <div><strong>Định luật I:</strong> Quán tính (ΣF = 0 ⇒ v = const)</div>
-              <div><strong>Định luật II:</strong> F = m·a</div>
-              <div><strong>Định luật III:</strong> F₁₂ = -F₂₁</div>
-              <div><strong>Hấp dẫn:</strong> F_hd = G·(m₁m₂)/r²</div>
-              <div><strong>Nhị thức:</strong> (a + b)ⁿ = Σ C(n,k) aⁿ⁻ᵏ bᵏ</div>
-            </div>
-          </div>
-
-          <div class="deck__reel" id="deckReel">
-            <div class="deck__card" style="--i: 1">
-              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Aristotle_Altemps_Inv8575.jpg/1280px-Aristotle_Altemps_Inv8575.jpg" alt="Aristotle" />
-            </div>
-            <div class="deck__card" style="--i: 2">
-              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Galileo_Galilei_%281564-1642%29_RMG_BHC2700.tiff/lossy-page1-1280px-Galileo_Galilei_%281564-1642%29_RMG_BHC2700.tiff.jpg" alt="Galilei" />
-            </div>
-            <!-- Ô số 3 (--i: 3): Đích đáp của .seven__ground -->
-            <div class="deck__card deck__card--target" id="deckTargetSlot" style="--i: 3">
-              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Portrait_of_Sir_Isaac_Newton%2C_1689_%28brightened%29.jpg/1280px-Portrait_of_Sir_Isaac_Newton%2C_1689_%28brightened%29.jpg" alt="Isaac Newton" />
-            </div>
-            <div class="deck__card" style="--i: 4">
-              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Watt_James_von_Breda.jpg/1280px-Watt_James_von_Breda.jpg" alt="James Watt" />
-            </div>
-            <div class="deck__card" style="--i: 5">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Michael_Faraday_sitting_crop.jpg" alt="Michael Faraday" />
-            </div>
-            <div class="deck__card" style="--i: 6">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/b/b0/James-Clerk-Maxwell-1831-1879.jpg" alt="James Clerk Maxwell" />
-            </div>
-            <div class="deck__card" style="--i: 7">
-              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Max_Planck_%281858-1947%29.jpg/1280px-Max_Planck_%281858-1947%29.jpg" alt="Max Planck" />
-            </div>
-          </div>
-        </div>
-
-        <!-- Cánh phải: Hệ thống 4 nhánh Vật lí Cổ điển -->
-        <article class="deck-wing deck-wing--right">
-          <div class="micro-kicker">HỆ THỐNG HÓA // 4 NHÁNH CHÍNH CỦA VẬT LÍ CỔ ĐIỂN</div>
-          <h3 class="section-heading">CẤU TRÚC VẬT LÍ CỔ ĐIỂN (v ≪ c)</h3>
-          <p class="body-copy">
-            <strong>Vật lí cổ điển</strong> nghiên cứu các vật thể vĩ mô chuyển động với vận tốc nhỏ hơn rất nhiều so với tốc độ ánh sáng (v ≪ c), bao gồm 4 trụ cột hoàn chỉnh:
-          </p>
-          <div class="branches-list">
-            <div class="branch-item">
-              <span class="branch-item__num">01 · CƠ HỌC</span>
-              <p>Nghiên cứu chuyển động và tương tác lực thông qua 3 phân ngành: <strong>Động học</strong>, <strong>Tĩnh học</strong> và <strong>Động lực học</strong>.</p>
-            </div>
-            <div class="branch-item">
-              <span class="branch-item__num">02 · ÂM HỌC</span>
-              <p>Nghiên cứu bản chất dao động cơ học, sự hình thành và <strong>sự truyền âm thanh</strong> trong các môi trường rắn, lỏng, khí.</p>
-            </div>
-            <div class="branch-item">
-              <span class="branch-item__num">03 · QUANG HỌC</span>
-              <p>Nghiên cứu sự phản xạ, khúc xạ, nhiễu xạ và cuộc tranh luận lịch sử về <strong>tính chất hạt và tính chất sóng của ánh sáng</strong>.</p>
-            </div>
-            <div class="branch-item">
-              <span class="branch-item__num">04 · NHIỆT ĐỘNG LỰC HỌC &amp; ĐIỆN TỪ HỌC</span>
-              <p>Nghiên cứu sự chuyển hóa nội năng, công cơ học, động cơ nhiệt và sự thống nhất giữa điện trường, từ trường và sóng điện từ.</p>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         CHƯƠNG 5: QUẠT 6 NHÀ BÁC HỌC (.fan) & CỬA SỔ ĐĨA ĐEN KHỦNG HOẢNG TỬ NGOẠI (.win)
-         ================================================================== -->
-    <section class="stage stage-modern-dawn" id="stageModernDawn" aria-label="Chương 5: Các nhà khoa học mở đường và sự ra đời Vật lí Hiện đại">
-
-      <!-- Cụm trên: Quạt 6 nhà bác học (.fan) + Bảng đọc hồ sơ chi tiết phẳng 2D -->
-      <div class="fan-zone" id="fanZone">
-        <div class="fan" id="scientistFan" style="--open: -0.5">
-          <!-- 6 thẻ xòe quạt quanh lõi kính mờ -->
-          <div class="fan__stack" id="fanStack">
-            <!-- Được sinh tự động từ data.js hoặc dựng sẵn 6 thẻ -->
-            <button type="button" class="fan__card is-selected" data-fan-idx="0" style="--base: -2.5; --carry: 0; --v: 2.5">
-              <span class="fan__card-num">01 // DÒNG ĐIỆN SƠ KHAI</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Luigi_Galvani%2C_oil-painting.jpg" alt="Luigi Galvani &amp; Humphry Davy" class="fan__card-img" />
-              <strong class="fan__card-name">Galvani &amp; Davy</strong>
-              <span class="fan__card-years">1737–1798 · 1778–1829</span>
-            </button>
-
-            <button type="button" class="fan__card" data-fan-idx="1" style="--base: -1.5; --carry: 0.2; --v: 1.8">
-              <span class="fan__card-num">02 // PIN ĐIỆN ĐẦU TIÊN (1800)</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/5/52/Alessandro_Volta.jpeg" alt="Alessandro Volta" class="fan__card-img" />
-              <strong class="fan__card-name">Alessandro Volta</strong>
-              <span class="fan__card-years">1745–1825 · Pin Volta</span>
-            </button>
-
-            <button type="button" class="fan__card" data-fan-idx="2" style="--base: -0.5; --carry: 0.35; --v: 1.1">
-              <span class="fan__card-num">03 // TÁC DỤNG TỪ CỦA DÒNG ĐIỆN</span>
-              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/C.A._Jensen_-_Portrait_of_the_Physicist_Hans_Christian_%C3%98rsted_-_KMS8176_-_Statens_Museum_for_Kunst.jpg/960px-C.A._Jensen_-_Portrait_of_the_Physicist_Hans_Christian_%C3%98rsted_-_KMS8176_-_Statens_Museum_for_Kunst.jpg" alt="Hans Christian Ørsted" class="fan__card-img" />
-              <strong class="fan__card-name">H. C. Ørsted</strong>
-              <span class="fan__card-years">1777–1851 · Đan Mạch</span>
-            </button>
-
-            <button type="button" class="fan__card" data-fan-idx="3" style="--base: 0.5; --carry: 0.5; --v: 0.6">
-              <span class="fan__card-num">04 // ĐỊNH LUẬT AMPÈRE</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/c/c0/Ampere_Andre_1825.jpg" alt="André-Marie Ampère" class="fan__card-img" />
-              <strong class="fan__card-name">A.-M. Ampère</strong>
-              <span class="fan__card-years">1775–1836 · Pháp</span>
-            </button>
-
-            <button type="button" class="fan__card" data-fan-idx="4" style="--base: 1.5; --carry: 0.65; --v: 1.4">
-              <span class="fan__card-num">05 // NHIỄU XẠ SÓNG ÁNH SÁNG (1665)</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/Francesco_Maria_Grimaldi.jpg" alt="Francesco Maria Grimaldi" class="fan__card-img" />
-              <strong class="fan__card-name">F. M. Grimaldi</strong>
-              <span class="fan__card-years">1618–1663 · Ý</span>
-            </button>
-
-            <button type="button" class="fan__card" data-fan-idx="5" style="--base: 2.5; --carry: 0.8; --v: 2.2">
-              <span class="fan__card-num">06 // THỐNG NHẤT ĐIỆN – TỪ – QUANG</span>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/b/b0/James-Clerk-Maxwell-1831-1879.jpg" alt="James Clerk Maxwell" class="fan__card-img" />
-              <strong class="fan__card-name">J. C. Maxwell</strong>
-              <span class="fan__card-years">1831–1879 · Scotland</span>
-            </button>
-          </div>
-
-          <!-- Lõi kính mờ trục quạt 115x115*s -->
-          <div class="fan__glass" aria-hidden="true"></div>
-        </div>
-
-        <!-- Bảng đọc hồ sơ phẳng 2D của cả 6 thẻ quạt (không bao giờ bị nghiêng hay xén chữ) -->
-        <div class="fan-reader" id="fanReader">
-          <div class="micro-kicker">CÁC NHÀ KHOA HỌC TIÊU BIỂU // BẤM VÀO QUẠT HOẶC TAB ĐỂ XEM CHI TIẾT</div>
-          <div class="fan-reader__tabs" id="fanReaderTabs">
-            <button type="button" class="swiss-btn is-selected" data-fan-idx="0">01 Galvani &amp; Davy</button>
-            <button type="button" class="swiss-btn" data-fan-idx="1">02 Volta (1800)</button>
-            <button type="button" class="swiss-btn" data-fan-idx="2">03 Ørsted</button>
-            <button type="button" class="swiss-btn" data-fan-idx="3">04 Ampère</button>
-            <button type="button" class="swiss-btn" data-fan-idx="4">05 Grimaldi (1665)</button>
-            <button type="button" class="swiss-btn" data-fan-idx="5">06 Maxwell</button>
-          </div>
-
-          <div class="fan-reader__active" id="fanActiveDossier">
-            <div class="fan-reader__portraits" id="fanActivePortraits">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Luigi_Galvani%2C_oil-painting.jpg" alt="Luigi Galvani" />
-              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Sir_Humphry_Davy%2C_Bt_by_Thomas_Phillips.jpg/1280px-Sir_Humphry_Davy%2C_Bt_by_Thomas_Phillips.jpg" alt="Sir Humphry Davy" />
-            </div>
-            <div class="fan-reader__content">
-              <h3 class="fan-reader__title" id="fanActiveTitle">Luigi Galvani (1737–1798, Ý) &amp; Sir Humphry Davy (1778–1829, Anh)</h3>
-              <p class="fan-reader__desc" id="fanActiveDesc">
-                Hai nhà khoa học đầu tiên đặc biệt chú ý nghiên cứu về bản chất dòng điện sinh học và điện hóa học, đặt nền tảng trực tiếp để Alessandro Volta chế tạo thành công viên pin điện đầu tiên.
+            <div class="pill__text">
+              <div class="micro-index">2.2 · NHIỆT ĐỘNG LỰC HỌC (1765)</div>
+              <h2 class="pill__title">JAMES WATT &amp; CÁCH MẠNG CÔNG NGHIỆP</h2>
+              <p class="pill__desc">
+                Nghiên cứu về sự truyền nhiệt và sinh công giúp James Watt hoàn thiện máy hơi nước năm <strong>1765</strong>, châm ngòi cho cuộc Cách mạng công nghiệp lần thứ nhất.
               </p>
             </div>
           </div>
-
-          <!-- Tóm tắt đầy đủ cả 6 cụm để ôn bài nhanh trên 1 khung nhìn -->
-          <div class="fan-reader__all-summary">
-            <div><strong>1. Galvani (1737–1798, Ý) &amp; Davy (1778–1829, Anh):</strong> 2 người đầu tiên để ý đến dòng điện, đặt nền tảng cho Volta.</div>
-            <div><strong>2. Alessandro Volta (1745–1825):</strong> Năm <strong>1800</strong> chế tạo cục pin đầu tiên trên thế giới (<strong>pin Volta</strong>: 1 tấm kẽm + 1 tấm đồng nhúng trong dung dịch acid sulfuric).</div>
-            <div><strong>3. H. C. Ørsted (1777–1851, Đan Mạch) &amp; 4. A.-M. Ampère (1775–1836, Pháp):</strong> Công đầu tìm ra hiện tượng điện từ; Ampère phát biểu Định luật Ampère.</div>
-            <div><strong>5. Francesco Maria Grimaldi (1618–1663, Ý):</strong> Nhà toán học, thiên văn học, thầy tu. Trong sách <em>Physicomathesis de lumine, coloribus, et iride, aliisque annexis</em> (<strong>1665</strong>), ông mô tả sự nhiễu xạ ánh sáng trắng và kết luận ánh sáng chuyển động dạng sóng — xác nhận sớm nhất ánh sáng có dạng sóng.</div>
-            <div><strong>6. James Clerk Maxwell (1831–1879, Scotland):</strong> Thiết lập lí thuyết cổ điển về bức xạ điện từ, nối liền điện học, từ học và ánh sáng bằng 4 phương trình Maxwell — <em>“lần thống nhất vĩ đại thứ hai trong vật lí”</em> sau Isaac Newton.</div>
-          </div>
-        </div>
+        </article>
       </div>
 
-      <!-- Cụm dưới: CỬA SỔ ĐĨA ĐEN KHỦNG HOẢNG TỬ NGOẠI (.win) & TRẠM THỰC HÀNH 3 (PLANCK) -->
-      <div class="win-zone" id="winZone">
+      <!-- CƠ CHẾ 05B: Cặp Đĩa Lớn 697x697*s (.dial bên trái & .side-a Đĩa đồng Faraday bên phải) -->
+      <div class="dials-pair" id="sec-classical">
 
-        <!-- Khung cửa sổ cắt lỗ 5 mảng .win (1045 x 448*s) với đĩa đen 697x697*s xoay phía sau -->
-        <div class="win" id="ultravioletWin">
-          <div class="win__black-disc" id="winBlackDisc">
-            <span class="win__disc-mark win__disc-mark--1">ULTRAVIOLET CATASTROPHE · CUỐI TK XIX</span>
-            <span class="win__disc-mark win__disc-mark--2">1900 PLANCK · E = h·f</span>
-            <span class="win__disc-mark win__disc-mark--3">1905 / 1916 EINSTEIN · E = m·c²</span>
+        <!-- Trái: .dial (Gương sáng khoa học Michael Faraday & đồng hồ 3 hạt ghép vận tốc cuộn) -->
+        <article class="dial" id="anchor-faraday-bio">
+          <svg class="dial__rings" viewBox="0 0 697 697" aria-hidden="true">
+            <circle cx="348.5" cy="348.5" r="347" class="dial__outer-circle" />
+            <circle cx="348.5" cy="348.5" r="275" class="dial__track-circle" />
+            <circle cx="348.5" cy="348.5" r="196" class="dial__inner-circle" />
+            <circle class="dial__ball dial__ball--1" id="dialBall1" cx="348.5" cy="73.5" r="8" />
+            <circle class="dial__ball dial__ball--2" id="dialBall2" cx="348.5" cy="73.5" r="5.5" />
+            <circle class="dial__ball dial__ball--3" id="dialBall3" cx="348.5" cy="73.5" r="3.5" />
+          </svg>
+          <div class="dial__ticks" id="dialTicks"></div>
+
+          <div class="dial__core-content">
+            <div class="dial__portrait-row">
+              <img
+                class="dial__portrait"
+                src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Michael_Faraday_sitting_crop.jpg"
+                alt="Michael Faraday (1791–1867)"
+              />
+              <div>
+                <div class="micro-index">2.3 · GƯƠNG SÁNG KHOA HỌC</div>
+                <h3 class="dial__name">MICHAEL FARADAY (1791–1867)</h3>
+                <div class="dial__role">Nhà hóa học &amp; vật lí học người Anh lỗi lạc</div>
+              </div>
+            </div>
+            <p class="dial__bio">
+              Xuất thân từ một gia đình nghèo khó, Faraday phải sớm nghỉ học để đi làm đóng sách phụ giúp gia đình. Nhưng bằng <strong>nghị lực phi thường và tinh thần tự học không ngừng</strong>, ông đã vươn lên trở thành một trong những nhà bác học vĩ đại nhất lịch sử.
+            </p>
+            <p class="dial__bio">
+              <strong>Thành tựu lớn nhất (1831):</strong> Khám phá ra <em>hiện tượng cảm ứng điện từ</em> và chế tạo <strong>Đĩa Faraday (1831–1832)</strong> — máy phát điện đầu tiên của nhân loại, mở đường cho kỉ nguyên điện năng hiện đại.
+            </p>
+            <div class="dial__formula-tag">
+              <span>ĐỊNH LUẬT FARADAY:</span>
+              <strong>e<sub>c</sub> = − dΦ / dt</strong>
+            </div>
+          </div>
+        </article>
+
+        <!-- Phải: .side-a (Đĩa Đồng Faraday quay + TRẠM THỰC HÀNH VẬT LÍ SỐ 2) -->
+        <article class="side-a" id="anchor-faraday-lab">
+          <div class="side-a__disc" id="faradayDiscVisual">
+            <img
+              class="side-a__disc-img"
+              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Faraday_disk_generator.jpg/1280px-Faraday_disk_generator.jpg"
+              alt="Đĩa Faraday (1831–1832) - Máy phát điện đầu tiên"
+            />
+            <div class="side-a__grooves"></div>
+            <div class="side-a__label-rot side-a__label-rot--top">FARADAY DISK GENERATOR · 1831–1832</div>
+            <div class="side-a__label-rot side-a__label-rot--bottom">B = 0.85 T · R = 0.15 m · CẢM ỨNG ĐIỆN TỪ</div>
           </div>
 
-          <div class="win__columns">
-            <div class="win__col win__col--left" id="winColLeft">
-              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Max_Planck_%281858-1947%29.jpg/1280px-Max_Planck_%281858-1947%29.jpg" alt="Max Planck (1858–1947)" />
-              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Albert_Einstein_Head_cleaned.jpg/1280px-Albert_Einstein_Head_cleaned.jpg" alt="Albert Einstein (1879–1955)" />
+          <!-- Lõi kính mờ trục quay -->
+          <div class="side-a__core" aria-hidden="true"></div>
+
+          <!-- Bảng Điều Khiển Trạm Thực Hành 2 ngay trên mặt bản in đĩa -->
+          <div class="side-a__lab" id="labFaraday">
+            <div class="micro-index">TRẠM THỰC HÀNH 02 // ĐĨA ĐỒNG FARADAY (1831)</div>
+            <p class="side-a__lab-rule">
+              <strong>Nguyên lí:</strong> Suất điện động cảm ứng được tạo ra trong mạch kín khi có từ thông biến thiên bao quanh nó: <code>E<sub>c</sub> = ½ · B · ω · R²</code>.
+            </p>
+
+            <canvas class="lab-canvas" id="faradayCanvas" width="320" height="110"></canvas>
+
+            <div class="lab-control-row">
+              <label for="faradayRpm">Tốc độ quay đĩa đồng (RPM): <strong id="faradayRpmVal">0 RPM</strong></label>
+              <input type="range" id="faradayRpm" min="0" max="600" step="10" value="0" />
             </div>
-            <div class="win__col win__col--right" id="winColRight">
-              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Albert_Einstein_Head_cleaned.jpg/1280px-Albert_Einstein_Head_cleaned.jpg" alt="Albert Einstein (1879–1955)" />
-              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Max_Planck_%281858-1947%29.jpg/1280px-Max_Planck_%281858-1947%29.jpg" alt="Max Planck (1858–1947)" />
+
+            <div class="lab-readout-grid">
+              <div><span>Tần số góc ω:</span> <strong id="faradayOmegaVal">0.00 rad/s</strong></div>
+              <div><span>Suất điện động E<sub>c</sub>:</span> <strong id="faradayEmfVal">0.000 V</strong></div>
+            </div>
+
+            <div class="lab-question">
+              <div class="lab-question__title">Câu hỏi kiểm chứng: Khi đĩa đồng ngừng quay (0 RPM) trong từ trường đều B không đổi, dòng điện cảm ứng sẽ như thế nào?</div>
+              <div class="lab-options" id="faradayOptions">
+                <label><input type="radio" name="faradayQ" value="wrong1" /> Vẫn duy trì cực đại vì từ trường B rất mạnh.</label>
+                <label><input type="radio" name="faradayQ" value="correct" /> Bằng 0 V vì không có sự biến thiên từ thông qua mạch kín.</label>
+                <label><input type="radio" name="faradayQ" value="wrong2" /> Tăng gấp đôi do điện trở đĩa đồng giảm.</label>
+              </div>
+              <div class="lab-actions">
+                <button type="button" class="btn-swiss" id="btnCheckFaraday">[KIỂM CHỨNG ĐỊNH LUẬT]</button>
+                <button type="button" class="btn-swiss btn-swiss--ghost" id="btnResetFaraday">[ĐẶT LẠI]</button>
+              </div>
+              <div class="lab-feedback" id="faradayFeedback" aria-live="polite"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CƠ CHẾ 05C: Khối Tam Giác Vát Đỉnh .tri (Bình minh thực nghiệm & Trạm Thực Hành 01: Tháp Pisa) -->
+      <div class="tri-stage">
+        <article class="tri" id="anchor-pisa-lab">
+          <div class="tri__left-panel">
+            <div class="micro-index">1.2 · BÌNH MINH PHƯƠNG PHÁP THỰC NGHIỆM (1589)</div>
+            <h2 class="tri__title">ARISTOTLE vs. GALILEO GALILEI</h2>
+            <p class="tri__text">
+              Trước thế kỉ XVII, quan niệm của <strong>Aristotle</strong> thống trị suốt gần 2000 năm: <em>“Vật nặng rơi nhanh hơn vật nhẹ”</em>.
+            </p>
+            <p class="tri__text">
+              <strong>Galileo Galilei (1564–1642)</strong> — cha đẻ của phương pháp thực nghiệm — đã tiến hành thí nghiệm thả các quả cầu có khối lượng khác nhau từ <strong>Tháp nghiêng Pisa (h = 56 m)</strong>, chứng minh rằng nếu loại bỏ sức cản không khí, mọi vật đều rơi với cùng gia tốc trọng trường <strong>g ≈ 9.81 m/s²</strong>, khẳng định vai trò quyết định của thực nghiệm.
+            </p>
+
+            <!-- TRẠM THỰC HÀNH 01: PISA FREE-FALL LAB -->
+            <div class="tri__lab" id="labPisa">
+              <div class="micro-index">TRẠM THỰC HÀNH 01 // THÍ NGHIỆM RƠI TỰ DO THÁP PISA (h = 56 m)</div>
+
+              <div class="lab-step">
+                <span class="lab-step__label">Bước 1 — Chọn giả thuyết của bạn trước khi thả vật:</span>
+                <div class="lab-options" id="pisaHypothesisGroup">
+                  <label><input type="radio" name="pisaHyp" value="aristotle" /> Quả cầu đại bác nặng sẽ chạm đất sớm hơn nhiều so với vật nhẹ (kể cả trong chân không).</label>
+                  <label><input type="radio" name="pisaHyp" value="galileo" /> Trong chân không (loại bỏ cản không khí), hai vật chạm đất cùng lúc (t ≈ 3.38 s).</label>
+                  <label><input type="radio" name="pisaHyp" value="feather" /> Vật nhẹ luôn rơi nhanh hơn vật nặng do quán tính nhỏ.</label>
+                </div>
+              </div>
+
+              <div class="lab-control-row">
+                <label for="pisaMass">Bước 2 — Khối lượng quả cầu 1 (m<sub>1</sub>): <strong id="pisaMassVal">20 kg</strong> (Vật 2 cố định m<sub>2</sub> = 0.5 kg)</label>
+                <input type="range" id="pisaMass" min="2" max="50" step="1" value="20" />
+              </div>
+
+              <div class="lab-env-toggle">
+                <span>Môi trường buồng thả:</span>
+                <button type="button" class="btn-swiss is-active" id="btnEnvVacuum" data-env="vacuum">[CHÂN KHÔNG (0 Pa)]</button>
+                <button type="button" class="btn-swiss btn-swiss--ghost" id="btnEnvAir" data-env="air">[KHÔNG KHÍ (1 atm — có lực cản F<sub>d</sub>)]</button>
+              </div>
+
+              <canvas class="lab-canvas" id="pisaCanvas" width="460" height="150"></canvas>
+
+              <div class="lab-actions">
+                <button type="button" class="btn-swiss" id="btnRunPisa">[THẢ VẬT &amp; KIỂM CHỨNG]</button>
+                <button type="button" class="btn-swiss btn-swiss--ghost" id="btnResetPisa">[ĐẶT LẠI]</button>
+              </div>
+              <div class="lab-feedback" id="pisaFeedback" aria-live="polite"></div>
             </div>
           </div>
 
-          <!-- 5 tấm bản in trắng ghép khung cửa sổ chuẩn kiến trúc Obys -->
-          <div class="win__plate win__plate--head">
-            <span>1.4 · KHỦNG HOẢNG VẬT LÍ CỔ ĐIỂN (CUỐI TK XIX) → VẬT LÍ HIỆN ĐẠI</span>
-            <span>MAX PLANCK (1900) · ALBERT EINSTEIN (1905–1919)</span>
+          <!-- Nửa phải cắt chéo dọc cạnh tam giác -->
+          <div class="tri__Diagonal-slice">
+            <img
+              class="tri__slice-img"
+              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Italy_-_Pisa_-_Leaning_Tower.jpg/1280px-Italy_-_Pisa_-_Leaning_Tower.jpg"
+              alt="Cắt chéo kiến trúc Tháp nghiêng Pisa"
+            />
+            <div class="tri__upside-title" aria-hidden="true">ARISTOTLE vs GALILEI</div>
           </div>
-          <div class="win__plate win__plate--west">
-            <div class="win__side-text">
-              <strong>Tai biến cực tím (Khủng hoảng vùng tử ngoại):</strong> Cuối TK XIX, cơ học Newton và điện từ học Maxwell bị tuyệt đối hóa nhưng hoàn toàn bất lực ở cấp độ vi mô (nguyên tử, phân tử). Lí thuyết cổ điển dự đoán năng lượng bức xạ của vật đen tuyệt đối tiến tới vô cùng ở vùng tử ngoại — trái ngược hoàn toàn với thực nghiệm!
-            </div>
-          </div>
-          <div class="win__plate win__plate--waist">
-            <span>E = h · f (h = 6.626×10⁻³⁴ J·s)</span>
-            <span>E = m · c²</span>
-          </div>
-          <div class="win__plate win__plate--east">
-            <div class="win__side-text">
-              <strong>Max Planck (1858–1947):</strong> Năm <strong>1900</strong>, đề xuất <strong>thuyết lượng tử năng lượng</strong> (năng lượng bức xạ chỉ phát ra hay hấp thụ thành từng lượng gián đoạn E = hf), giải thích trọn vẹn bức xạ vật đen và khai sinh Cơ học lượng tử.
-            </div>
-          </div>
-          <div class="win__plate win__plate--foot">
-            <span>THUYẾT TƯƠNG ĐỐI HẸP (1905) · THUYẾT TƯƠNG ĐỐI RỘNG (1916, CÔNG BỐ 1919)</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         CHƯƠNG 04: CƠ CHẾ 06 — ẢNH TOÀN MÀN HÌNH (.seven__ground) THU NHỎ
+         LỌT THẲNG VÀO Ô SỐ 3 CỦA .deck__reel (ISAAC NEWTON & QUẢ TÁO)
+         ================================================================== -->
+    <section class="stage stage--seven" id="sec-newton">
+      <div class="seven__pin-wrap" id="sevenPinWrap">
+
+        <!-- Tấm ảnh 1440px sẽ thu nhỏ trực tiếp về 78.91 x 99.59*s lọt vào ô --i:3 của .deck -->
+        <div class="seven__ground" id="sevenGround">
+          <img
+            class="seven__ground-img"
+            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Portrait_of_Sir_Isaac_Newton%2C_1689_%28brightened%29.jpg/1280px-Portrait_of_Sir_Isaac_Newton%2C_1689_%28brightened%29.jpg"
+            alt="Chân dung Sir Isaac Newton (1643–1727)"
+          />
+          <div class="seven__hero-caption" id="sevenHeroCaption">
+            <span class="micro-index">SIR ISAAC NEWTON (1643–1727) // WOOLSTHORPE MANOR</span>
+            <h2>HỆ THỐNG VẬT LÍ CỔ ĐIỂN &amp; CÂU CHUYỆN QUẢ TÁO</h2>
           </div>
         </div>
 
-        <!-- Hồ sơ Albert Einstein & 2 sự thật "Bạn có biết?" + TRẠM THỰC HÀNH 3 (Bức xạ Vật đen Planck) -->
-        <div class="modern-dossier-row">
-          <article class="einstein-card">
-            <div class="micro-kicker">TRỤ CỘT VẬT LÍ HIỆN ĐẠI // ALBERT EINSTEIN (1879–1955)</div>
-            <h3 class="section-heading">THUYẾT TƯƠNG ĐỐI &amp; 2 SỰ THẬT “BẠN CÓ BIẾT?”</h3>
-            <p class="body-copy">
-              <strong>Albert Einstein (1879–1955)</strong> đã làm thay đổi tận gốc rễ quan niệm về không gian, thời gian, khối lượng và năng lượng thông qua:
-              <strong>Thuyết tương đối hẹp (1905)</strong>, hệ thức năng lượng – khối lượng <strong>E = mc²</strong>, và <strong>Thuyết tương đối rộng (hoàn thành năm 1916, được công bố kiểm chứng thực nghiệm năm 1919)</strong>.
-            </p>
-            <div class="did-you-know">
-              <div class="did-you-know__head">BẠN CÓ BIẾT? // 2 SỰ THẬT LỊCH SỬ VỀ EINSTEIN</div>
-              <ol class="did-you-know__list">
-                <li>
-                  <strong>Kiên cường trước sự truy bức của Đức Quốc xã:</strong> Bất chấp sự truy đuổi ráo riết của Đảng Quốc xã Đức, ông vẫn kiên trì nghiên cứu và hoàn thành công trình Thuyết tương đối làm rạng danh trí tuệ nhân loại.
-                </li>
-                <li>
-                  <strong>Phản đối sử dụng bom nguyên tử cho chiến tranh:</strong> Dù chính ông là cha đẻ của hệ thức <strong>E = mc²</strong> và nguyên lí giải phóng năng lượng hạt nhân, nhưng khi biết Mỹ định sử dụng bom nguyên tử cho mục đích chiến tranh hủy diệt, Einstein đã kịch liệt phản đối.
-                </li>
-              </ol>
+        <!-- Bố cục .deck + thông tin đầy đủ về Isaac Newton & 4 nhánh Vật lí cổ điển -->
+        <div class="deck-layout" id="deckLayout">
+
+          <article class="deck" id="deckCard">
+            <div class="deck__header">
+              <span class="micro-index">3.1 · SIR ISAAC NEWTON (1643–1727)</span>
+              <span class="micro-index">SLOT #03 MORPH</span>
+            </div>
+
+            <div class="deck__body">
+              <!-- Dải 7 thẻ ảnh thu nhỏ (.deck__reel) -->
+              <div class="deck__reel" id="deckReel">
+                <div class="deck__slot" style="--i:1">
+                  <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Aristotle_Altemps_Inv8575.jpg/1280px-Aristotle_Altemps_Inv8575.jpg" alt="Aristotle" />
+                </div>
+                <div class="deck__slot" style="--i:2">
+                  <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Galileo_Galilei_%281564-1642%29_RMG_BHC2700.tiff/lossy-page1-1280px-Galileo_Galilei_%281564-1642%29_RMG_BHC2700.tiff.jpg" alt="Galileo" />
+                </div>
+                <!-- Ô SỐ 3: Điểm đáp chính xác của .seven__ground -->
+                <div class="deck__slot deck__slot--target" id="deckTargetSlot" style="--i:3">
+                  <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Portrait_of_Sir_Isaac_Newton%2C_1689_%28brightened%29.jpg/1280px-Portrait_of_Sir_Isaac_Newton%2C_1689_%28brightened%29.jpg" alt="Isaac Newton" />
+                </div>
+                <div class="deck__slot" style="--i:4">
+                  <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Watt_James_von_Breda.jpg/1280px-Watt_James_von_Breda.jpg" alt="James Watt" />
+                </div>
+                <div class="deck__slot" style="--i:5">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Michael_Faraday_sitting_crop.jpg" alt="Faraday" />
+                </div>
+                <div class="deck__slot" style="--i:6">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/b/b0/James-Clerk-Maxwell-1831-1879.jpg" alt="Maxwell" />
+                </div>
+                <div class="deck__slot" style="--i:7">
+                  <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Albert_Einstein_Head_cleaned.jpg/1280px-Albert_Einstein_Head_cleaned.jpg" alt="Einstein" />
+                </div>
+              </div>
+
+              <div class="deck__copy">
+                <h3 class="deck__title">NHÀ TRIẾT HỌC TỰ NHIÊN VĨ ĐẠI</h3>
+                <p class="deck__fade-text">
+                  Nhà toán học, vật lí học, thiên văn học, thần học người Anh có ảnh hưởng bậc nhất mọi thời đại.
+                </p>
+                <p class="deck__fade-text">
+                  <strong>Trong chương trình THPT Việt Nam:</strong> Học sinh được học <strong>3 định luật Newton</strong> (môn Vật lí) và <strong>Nhị thức Newton</strong> (môn Toán).
+                </p>
+              </div>
             </div>
           </article>
 
-          <!-- TRẠM THỰC HÀNH 3: BỨC XẠ VẬT ĐEN MAX PLANCK (1900) -->
-          <div class="planck-lab" id="labPlanck">
-            <div class="lab-badge">TRẠM THỰC HÀNH 03 // BỨC XẠ VẬT ĐEN &amp; KHỦNG HOẢNG TỬ NGOẠI (1900)</div>
-            <div class="planck-lab__body">
-              <canvas id="planckCanvas" width="380" height="175" aria-label="Đồ thị so sánh đường cổ điển Rayleigh-Jeans và đường lượng tử Planck"></canvas>
+          <!-- Khối bên phải .deck: Câu chuyện quả táo Voltaire (1727) & 4 nhánh Vật lí cổ điển -->
+          <article class="newton-chronicle" id="anchor-newton-apple">
+            <div class="micro-index">3.2 · HỆ THỐNG VẬT LÍ CỔ ĐIỂN (VẬT THỂ VĨ MÔ, v ≪ c)</div>
+            <h2 class="newton-chronicle__heading">4 NHÁNH TRỤ CỘT &amp; GHI CHÉP CỦA VOLTAIRE (1727)</h2>
 
-              <div class="planck-lab__controls">
-                <label class="lab-slider-label" for="planckTemp">
-                  <span>Nhiệt độ tuyệt đối vật đen (T): <strong id="planckTempVal">5000 K</strong></span>
-                  <span>Định luật Wien: λ_max = b / T (với b ≈ 2.8978×10⁶ nm·K)</span>
-                </label>
-                <input type="range" id="planckTemp" min="3000" max="7000" step="100" value="5000" class="swiss-range" />
-
-                <div class="lab-readout">
-                  <div><span>Bước sóng đỉnh bức xạ λ_max:</span> <strong id="planckLambdaOut">579.6 nm</strong></div>
-                  <div><span>Vùng quang phổ đỉnh:</span> <strong id="planckRegionOut">Ánh sáng khả kiến (Vàng-Lục)</strong></div>
-                </div>
-
-                <fieldset class="lab-question">
-                  <legend>Câu hỏi kiểm chứng: Vì sao thuyết lượng tử của Max Planck (1900) giải quyết được “tai biến cực tím”?</legend>
-                  <label class="lab-radio"><input type="radio" name="planckHyp" value="continuous" /> A. Vì Planck giả sử năng lượng bức xạ biến thiên liên tục tới vô hạn ở tần số cao.</label>
-                  <label class="lab-radio"><input type="radio" name="planckHyp" value="quantum" /> B. Vì năng lượng chỉ phát xạ/hấp thụ theo từng lượng tử gián đoạn ε = h·f, triệt tiêu sự phân kì ở vùng tử ngoại.</label>
-                  <label class="lab-radio"><input type="radio" name="planckHyp" value="newton" /> C. Vì Planck chỉ dùng định luật II Newton F = ma cho các hạt ánh sáng cổ điển.</label>
-                </fieldset>
-
-                <div class="lab-actions">
-                  <button type="button" class="swiss-btn swiss-btn--primary" id="btnCheckPlanck">[KIỂM CHỨNG LƯỢNG TỬ]</button>
-                  <button type="button" class="swiss-btn" id="btnResetPlanck">[ĐẶT LẠI]</button>
-                </div>
-                <div class="lab-feedback" id="planckFeedback" role="status" aria-live="polite"></div>
+            <div class="newton-branches">
+              <div class="newton-branch">
+                <span class="micro-index">01 // CƠ HỌC</span>
+                <p>Nghiên cứu chuyển động và lực: động học, tĩnh học và động lực học của các vật thể vĩ mô.</p>
+              </div>
+              <div class="newton-branch">
+                <span class="micro-index">02 // ÂM HỌC</span>
+                <p>Nghiên cứu sự phát sinh, lan truyền và thu nhận sóng âm thanh trong các môi trường vật chất.</p>
+              </div>
+              <div class="newton-branch">
+                <span class="micro-index">03 // QUANG HỌC</span>
+                <p>Nghiên cứu tính chất hạt và tính chất sóng của ánh sáng, hiện tượng khúc xạ, phản xạ, nhiễu xạ.</p>
+              </div>
+              <div class="newton-branch">
+                <span class="micro-index">04 // NHIỆT ĐỘNG LỰC &amp; ĐIỆN TỪ HỌC</span>
+                <p>Nghiên cứu biến đổi nhiệt năng – cơ năng, dòng điện, từ trường và bức xạ điện từ trường.</p>
               </div>
             </div>
-          </div>
+
+            <blockquote class="newton-quote">
+              <div class="micro-index">TRÍCH DẪN LỊCH SỬ // VOLTAIRE — ESSAY ON EPIC POETRY (1727)</div>
+              <p>
+                Câu chuyện quả táo rơi truyền vào đại chúng qua lời kể của cháu gái ông là <strong>Catherine Barton</strong> cho triết gia <strong>Voltaire</strong>, được Voltaire ghi lại trong tác phẩm <em>Essay on Epic Poetry (1727)</em>:
+              </p>
+              <p class="newton-quote__verbatim">
+                “Sir Isaac Newton đang đi dạo trong khu vườn của mình, đã có ý nghĩ đầu tiên về hệ thống hấp dẫn của mình, khi thấy 1 quả táo rơi từ trên cây xuống...”
+              </p>
+            </blockquote>
+          </article>
+
         </div>
       </div>
     </section>
 
     <!-- ==================================================================
-         CHƯƠNG 6: TAM GIÁC HIỆN ĐẠI (.vee) → HẠT LƯỢNG TỬ (.pip) → MẶT SỐ 72-ĐỈNH (.gauge)
+         CHƯƠNG 05: CƠ CHẾ 07 — QUẠT 6 NHÀ BÁC HỌC (.fan) & CỬA SỔ ĐĨA ĐEN
+         KHỦNG HOẢNG TỬ NGOẠI (.win + TRẠM THỰC HÀNH 03 PLANCK)
          ================================================================== -->
-    <section class="stage stage-quantum-gauge" id="stageQuantumGauge" aria-label="Chương 6: Các lĩnh vực nghiên cứu hiện đại và biến hình đa giác 72 đỉnh">
+    <section class="stage stage--fan-win" id="sec-modern">
 
-      <!-- .vee (840.664*s): 2 băng ngang + tam giác vát đỉnh 3 lĩnh vực nghiên cứu hiện đại -->
-      <div class="vee" id="modernVee">
-        <div class="vee__bands">
-          <div class="vee__band">
-            <div class="micro-kicker">LĨNH VỰC HIỆN ĐẠI 01 // THẾ GIỚI VI MÔ</div>
-            <h3 class="vee__band-title">VẬT LÍ HẠT · HẠT NHÂN · VẬT LÍ NANO</h3>
-            <p class="body-copy">
-              Đi sâu khám phá cấu trúc nguyên tử, hạt nhân nguyên tử và các hạt cơ bản cấu tạo nên vật chất (Vật lí hạt nhân, Vật lí năng lượng cao, Vật lí nano...).
-            </p>
-          </div>
-          <div class="vee__band">
-            <div class="micro-kicker">LĨNH VỰC HIỆN ĐẠI 02 // ỨNG DỤNG CÔNG NGHỆ CAO</div>
-            <h3 class="vee__band-title">PLASMA · LASER · BÁN DẪN · QUANG LƯỢNG TỬ</h3>
-            <p class="body-copy">
-              Nghiên cứu và làm chủ các trạng thái vật chất đặc biệt cùng công nghệ mũi nhọn: Vật lí plasma, Vật lí laser, Vật liệu bán dẫn (vi mạch, máy tính) và Quang học lượng tử.
+      <div class="fan-section">
+        <div class="fan-intro">
+          <div class="micro-index">3.3 · CÁC NHÀ KHOA HỌC TIÊU BIỂU MỞ ĐƯỜNG (ĐIỆN TỪ &amp; QUANG HỌC)</div>
+          <h2 class="fan-intro__title">6 CỘT MỐC TỪ DÒNG ĐIỆN ĐẾN THỐNG NHẤT ĐIỆN – TỪ – ÁNH SÁNG</h2>
+          <p class="fan-intro__hint">Cuộn chuột để xòe quạt 6 bản in quanh trục kính mờ · Bấm vào bất kỳ thẻ nào để đọc chi tiết hồ sơ khoa học:</p>
+          <div class="fan-detail-panel" id="fanDetailPanel" aria-live="polite">
+            <div class="micro-index" id="fanDetailYear">CHỌN HOẶC CUỘN QUẠT</div>
+            <h3 class="fan-detail-panel__name" id="fanDetailName">James Clerk Maxwell (1831–1879, Scotland)</h3>
+            <p class="fan-detail-panel__desc" id="fanDetailDesc">
+              Thiết lập lí thuyết cổ điển về bức xạ điện từ, nối liền điện học, từ học và ánh sáng. Hệ 4 phương trình Maxwell được xem là “lần thống nhất vĩ đại thứ hai trong vật lí” sau Isaac Newton.
             </p>
           </div>
         </div>
 
-        <div class="vee__triangle-wrap">
-          <div class="vee__triangle">
-            <div class="micro-kicker">LĨNH VỰC HIỆN ĐẠI 03 // THẾ GIỚI VĨ MÔ &amp; VẬT LÍ THIÊN VĂN</div>
-            <h3 class="section-heading">HÀNH TINH · THIÊN HÀ · HỐ ĐEN · NGUỒN GỐC VŨ TRỤ</h3>
-            <p class="body-copy">
-              Khám phá các hành tinh, hệ Mặt Trời, các thiên hà xa xôi, hố đen siêu khối lượng (như hố đen tại tâm thiên hà Messier 87) cũng như nguồn gốc và sự tiến hóa của toàn bộ vũ trụ.
-            </p>
-            <div class="vee__tip-label">↓ HẠT LƯỢNG TỬ (.pip) TÁCH KHỎI ĐỈNH TAM GIÁC ↓</div>
-          </div>
+        <!-- .fan (706x697*s) với 6 thẻ xoay phẳng 2D (0 rotateY) và lõi kính mờ .fan__glass -->
+        <div class="fan" id="scientistFan">
+          <div class="fan__cards" id="fanCardsContainer"></div>
+          <div class="fan__glass" aria-hidden="true"></div>
         </div>
       </div>
 
-      <!-- Hạt lượng tử .pip du hành theo Spline 20 điểm từ đỉnh .vee xuống ổ .poster__seat -->
-      <div class="pip" id="quantumPip" aria-hidden="true"></div>
-
-      <!-- .gauge (2050*s cao): Cặp mặt số quang học 26 thuật ngữ + Morph đa giác 72 đỉnh -->
-      <div class="gauge" id="physicsGauge">
-        <div class="gauge__sticky">
-          <!-- Mặt số bán nguyệt Trái -->
-          <div class="gauge__dial gauge__dial--left" id="gaugeLeft">
-            <div class="gauge__ring gauge__ring--glass"></div>
-            <div class="gauge__needle" id="gaugeNeedleLeft"></div>
-            <div class="gauge__words" id="gaugeWordsLeft"></div>
+      <!-- .win (1045x448*s) — Khủng hoảng Vật lí Cổ điển, Max Planck, Albert Einstein & Trạm 03 -->
+      <div class="win-wrapper" id="anchor-crisis-win">
+        <article class="win" id="crisisWindow">
+          <!-- Đĩa đen 697x697*s xoay phía sau cửa sổ -->
+          <div class="win__black-disc" id="winBlackDisc" aria-hidden="true">
+            <div class="win__disc-ring"></div>
+            <span class="win__disc-text win__disc-text--1">ULTRAVIOLET CATASTROPHE · 1900 · E = h·f</span>
+            <span class="win__disc-text win__disc-text--2">RELATIVITY · 1905 / 1916 · E = m·c²</span>
           </div>
 
-          <!-- Hình đa giác 72 đỉnh ở tâm (.gauge__shape) -->
-          <div class="gauge__center">
-            <div class="gauge__shape" id="gaugeShape"></div>
-            <div class="gauge__shape-caption" id="gaugeShapeCaption">01 // MÔ HÌNH NGUYÊN TỬ TRÒN</div>
+          <!-- 2 cột ảnh cuộn dọc đối xứng qua khe cửa sổ -->
+          <div class="win__cols">
+            <div class="win__col win__col--left" id="winColLeft">
+              <div class="win__photo-card">
+                <img
+                  src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Max_Planck_%281858-1947%29.jpg/1280px-Max_Planck_%281858-1947%29.jpg"
+                  alt="Max Planck (1858–1947)"
+                />
+                <span>MAX PLANCK (1858–1947) · THUYẾT LƯỢNG TỬ 1900</span>
+              </div>
+              <div class="win__photo-card">
+                <img
+                  src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Black_hole_-_Messier_87_crop_max_res.jpg/1280px-Black_hole_-_Messier_87_crop_max_res.jpg"
+                  alt="Bức xạ vật đen & Hố đen M87"
+                />
+                <span>BỨC XẠ VẬT ĐEN TUYỆT ĐỐI · E = hf</span>
+              </div>
+            </div>
+
+            <div class="win__col win__col--right" id="winColRight">
+              <div class="win__photo-card">
+                <img
+                  src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Albert_Einstein_Head_cleaned.jpg/1280px-Albert_Einstein_Head_cleaned.jpg"
+                  alt="Albert Einstein (1879–1955)"
+                />
+                <span>ALBERT EINSTEIN (1879–1955) · THUYẾT TƯƠNG ĐỐI</span>
+              </div>
+              <div class="win__photo-card">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/b/b0/James-Clerk-Maxwell-1831-1879.jpg"
+                  alt="James Clerk Maxwell"
+                />
+                <span>GIỚI HẠN LÍ THUYẾT CỔ ĐIỂN CUỐI THẾ KỈ XIX</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 mảng bản in trắng ghép thành cửa sổ cắt lỗ -->
+          <div class="win__plate win__plate--head">
+            <span class="micro-index">4.1 · KHỦNG HOẢNG VẬT LÍ CỔ ĐIỂN (CUỐI TK XIX) — “TAI BIẾN CỰC TÍM”</span>
+            <span class="micro-index">1900 — MAX PLANCK // 1905 — ALBERT EINSTEIN</span>
+          </div>
+          <div class="win__plate win__plate--west">
+            <div class="win__side-copy">
+              <h3>SỰ BẤT LỰC CỦA CƠ HỌC CỔ ĐIỂN Ở VI MÔ</h3>
+              <p>
+                Cuối thế kỉ XIX, cơ học Newton bị tuyệt đối hóa nhưng tỏ ra bất lực khi giải thích các hiện tượng ở cấp độ nguyên tử, phân tử. Điển hình là <strong>“sự khủng hoảng ở vùng tử ngoại” (tai biến cực tím)</strong>: lí thuyết điện từ cổ điển của Maxwell không thể giải thích được phổ bức xạ nhiệt của <em>vật đen tuyệt đối</em> ở vùng bước sóng ngắn.
+              </p>
+              <p>
+                <strong>Max Planck (1858–1947):</strong> Năm <strong>1900</strong>, ông đề xuất <strong>Thuyết lượng tử năng lượng (E = hf)</strong>, khẳng định năng lượng bức xạ không liên tục mà gồm từng lượng nhỏ (lượng tử), giải thích hoàn hảo bức xạ vật đen và khai sinh Cơ học lượng tử.
+              </p>
+            </div>
+          </div>
+          <div class="win__plate win__plate--waist">
+            <span>BỨC XẠ VẬT ĐEN TUYỆT ĐỐI // ĐỊNH LUẬT PLANCK vs. ĐỊNH LUẬT CỔ ĐIỂN RAYLEIGH–JEANS</span>
+          </div>
+          <div class="win__plate win__plate--east">
+            <div class="win__side-copy">
+              <h3>ALBERT EINSTEIN (1879–1955) &amp; BẠN CÓ BIẾT?</h3>
+              <p>
+                Đưa ra <strong>Thuyết tương đối hẹp (1905)</strong>, <strong>Thuyết tương đối rộng (1916, công bố kiểm chứng năm 1919)</strong> và hệ thức năng lượng – khối lượng <strong>E = mc²</strong>.
+              </p>
+              <div class="win__facts">
+                <div><strong>Bạn có biết (1):</strong> Bất chấp sự truy đuổi ráo riết của Đảng Quốc xã Đức, Einstein vẫn kiên trì tiếp tục nghiên cứu và hoàn thành Thuyết tương đối.</div>
+                <div><strong>Bạn có biết (2):</strong> Dù là cha đẻ của công thức <code>E = mc²</code> và nguyên lí năng lượng hạt nhân, khi biết Mỹ định dùng bom nguyên tử cho mục đích chiến tranh, ông đã <strong>kịch liệt phản đối</strong>.</div>
+              </div>
+            </div>
+          </div>
+          <div class="win__plate win__plate--foot">
+            <span>CHUYỂN GIAO KỈ NGUYÊN: TỪ CƠ HỌC CỔ ĐIỂN SANG LƯỢNG TỬ &amp; TƯƠNG ĐỐI TÍNH</span>
+          </div>
+        </article>
+
+        <!-- TRẠM THỰC HÀNH 03: BỨC XẠ VẬT ĐEN MAX PLANCK -->
+        <article class="planck-lab-plate" id="labPlanck">
+          <div class="planck-lab__left">
+            <div class="micro-index">TRẠM THỰC HÀNH 03 // BỨC XẠ VẬT ĐEN TUYỆT ĐỐI &amp; ĐỊNH LUẬT DỊCH CHUYỂN WIEN</div>
+            <h3 class="planck-lab__title">SO SÁNH ĐƯỜNG CONG CỔ ĐIỂN RAYLEIGH–JEANS &amp; ĐƯỜNG LƯỢNG TỬ PLANCK (1900)</h3>
+            <p class="planck-lab__desc">
+              Kéo thanh trượt nhiệt độ tuyệt đối <strong>T (3000 K – 7000 K)</strong> để quan sát đỉnh bức xạ dịch chuyển theo định luật Wien <code>λ<sub>max</sub> = 2.8978×10⁶ / T (nm)</code> và thấy vì sao lí thuyết cổ điển bị phân kì ở vùng tử ngoại.
+            </p>
+            <div class="lab-control-row">
+              <label for="planckTemp">Nhiệt độ tuyệt đối vật đen (T): <strong id="planckTempVal">5000 K</strong></label>
+              <input type="range" id="planckTemp" min="3000" max="7000" step="100" value="5000" />
+            </div>
+            <div class="lab-readout-grid">
+              <div><span>Đỉnh bước sóng λ<sub>max</sub>:</span> <strong id="planckLambdaVal">579.6 nm</strong></div>
+              <div><span>Năng lượng photon đỉnh E = hc/λ<sub>max</sub>:</span> <strong id="planckPhotonVal">2.14 eV</strong></div>
+            </div>
+          </div>
+
+          <div class="planck-lab__right">
+            <canvas class="lab-canvas" id="planckCanvas" width="460" height="170"></canvas>
+            <div class="lab-question">
+              <div class="lab-question__title">Câu hỏi kiểm chứng: Tại T = 5000 K (λ<sub>max</sub> ≈ 580 nm), vì sao đường cổ điển Rayleigh–Jeans gây ra “tai biến cực tím”?</div>
+              <div class="lab-options" id="planckOptions">
+                <label><input type="radio" name="planckQ" value="wrong1" /> Vì lí thuyết cổ điển cho rằng vật đen không phát ra tia tử ngoại.</label>
+                <label><input type="radio" name="planckQ" value="correct" /> Vì khi bước sóng λ tiến về vùng tử ngoại (λ → 0), công thức cổ điển dự đoán cường độ bức xạ tăng vọt ra vô cùng, trái ngược thực nghiệm.</label>
+                <label><input type="radio" name="planckQ" value="wrong2" /> Vì nhiệt độ 5000 K thấp hơn độ không tuyệt đối.</label>
+              </div>
+              <div class="lab-actions">
+                <button type="button" class="btn-swiss" id="btnCheckPlanck">[KIỂM CHỨNG LƯỢNG TỬ]</button>
+                <button type="button" class="btn-swiss btn-swiss--ghost" id="btnResetPlanck">[ĐẶT LẠI]</button>
+              </div>
+              <div class="lab-feedback" id="planckFeedback" aria-live="polite"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         CHƯƠNG 06: CƠ CHẾ 08 — TAM GIÁC HIỆN ĐẠI (.vee) → HẠT LƯỢNG TỬ .pip
+         (SPLINE 20 ĐIỂM) → CẶP MẶT SỐ 72-ĐỈNH (.gauge) → .poster & KIỂM TRA
+         ================================================================== -->
+    <section class="stage stage--modern-journey" id="sec-journey">
+
+      <!-- Hạt Lượng Tử .pip du hành theo Spline 20 điểm từ mũi .vee xuyên qua .gauge đáp vào .poster__seat -->
+      <div class="pip" id="quantumPip" aria-hidden="true"></div>
+
+      <!-- Khối .vee: 2 băng ngang chia đôi + Tam giác trắng vát đỉnh trình bày 3 lĩnh vực hiện đại -->
+      <div class="vee" id="modernVee">
+        <div class="vee__bands">
+          <article class="vee__band">
+            <div class="micro-index">4.2 · LĨNH VỰC NGHIÊN CỨU HIỆN ĐẠI (01 — VI MÔ)</div>
+            <h3>THẾ GIỚI VI MÔ &amp; HẠT CƠ BẢN</h3>
+            <p>Khám phá cấu trúc nguyên tử, hạt nhân và các hạt cơ bản: Vật lí hạt, vật lí năng lượng cao, vật lí nano và cơ học lượng tử.</p>
+          </article>
+          <article class="vee__band">
+            <div class="micro-index">4.3 · LĨNH VỰC NGHIÊN CỨU HIỆN ĐẠI (02 — CÔNG NGHỆ CAO)</div>
+            <h3>ỨNG DỤNG CÔNG NGHỆ CAO</h3>
+            <p>Động lực trực tiếp của văn minh hiện đại: Vật lí plasma, vật lí laser, công nghệ vật liệu bán dẫn, vi mạch và quang học lượng tử.</p>
+          </article>
+        </div>
+
+        <article class="vee__triangle" id="anchor-vee-triangle">
+          <div class="vee__tri-inner">
+            <div class="micro-index">4.4 · LĨNH VỰC NGHIÊN CỨU HIỆN ĐẠI (03 — VĨ MÔ &amp; VŨ TRỤ HỌC)</div>
+            <h2 class="vee__tri-title">THẾ GIỚI VĨ MÔ &amp; VẬT LÍ THIÊN VĂN</h2>
+            <p class="vee__tri-desc">
+              Nghiên cứu các hành tinh, hệ Mặt Trời, các thiên hà, bức ảnh chụp <strong>hố đen siêu khối lượng Messier 87 (M87)</strong>, sóng hấp dẫn, cũng như nguồn gốc và sự hình thành của toàn bộ vũ trụ.
+            </p>
+            <div class="vee__pip-origin">
+              <span class="micro-index">↓ ĐIỂM PHÓNG HẠT LƯỢNG TỬ (.pip SPLINE 20 ĐIỂM)</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Cặp Mặt Số Quang Học .gauge (2050*s) & Đa Giác 72-Đỉnh biến hình qua 6 mô hình vật lí -->
+      <div class="gauge" id="opticalGauge">
+        <div class="gauge__pin" id="gaugePin">
+          <!-- Mặt số bán nguyệt Trái -->
+          <div class="gauge__dial gauge__dial--left" id="gaugeLeft">
+            <div class="gauge__ring">
+              <div class="gauge__words" id="gaugeWordsLeft"></div>
+              <div class="gauge__needle" id="gaugeNeedleLeft"></div>
+              <div class="gauge__ring--glass"></div>
+            </div>
+          </div>
+
+          <!-- Đa giác 72 đỉnh ở tâm (.gauge__shape) -->
+          <div class="gauge__center" id="anchor-gauge-morph">
+            <div class="micro-index" id="gaugeModelIndex">MÔ HÌNH HÌNH HỌC 01 / 06</div>
+            <div class="gauge__shape" id="gaugeMorphShape"></div>
+            <div class="gauge__model-name" id="gaugeModelName">01 · NGUYÊN TỬ TRÒN</div>
           </div>
 
           <!-- Mặt số bán nguyệt Phải -->
           <div class="gauge__dial gauge__dial--right" id="gaugeRight">
-            <div class="gauge__ring gauge__ring--glass"></div>
-            <div class="gauge__needle" id="gaugeNeedleRight"></div>
-            <div class="gauge__words" id="gaugeWordsRight"></div>
+            <div class="gauge__ring">
+              <div class="gauge__words" id="gaugeWordsRight"></div>
+              <div class="gauge__needle" id="gaugeNeedleRight"></div>
+              <div class="gauge__ring--glass"></div>
+            </div>
           </div>
         </div>
+      </div>
+
+      <!-- .poster (1440x1617*s): Tuyên ngôn Vật lí, Chữ đẩy từ trường từng ký tự & Cụm Kiểm tra nhận thức -->
+      <div class="poster-wrap" id="sec-check">
+        <article class="poster" id="mainPoster">
+          <!-- Viền SVG 1px trắng tự bù tỷ lệ khi thu nhỏ bàn giao sang Matter.js -->
+          <svg class="poster__edge" viewBox="0 0 1440 1617" preserveAspectRatio="none" aria-hidden="true">
+            <rect x="1" y="1" width="1438" height="1615" vector-effect="non-scaling-stroke" />
+          </svg>
+
+          <!-- Bậc thang Poster Display 92*s có lực đẩy từ trường từng chữ cái (window.__magnet) -->
+          <div class="poster__hero" id="posterHeroMagnet">
+            <div class="micro-index">5.1 · TUYÊN NGÔN VẬT LÍ HỌC // RÊ CHUỘT HOẶC CUỘN HẠT .pip ĐỂ TƯƠNG TÁC TỪ TRƯỜNG CHỮ</div>
+            <div class="poster__say">
+              <div class="poster__line" data- step="0">VẬT LÍ HỌC</div>
+              <div class="poster__line" data-step="1">LÀ HÀNH TRÌNH</div>
+              <div class="poster__line" data-step="2">KHÔNG GIỚI HẠN (0)</div>
+            </div>
+            <div class="poster__sub-say">
+              <span>QUAN SÁT (1)</span>
+              <span>THỰC NGHIỆM (2)</span>
+              <span>LƯỢNG TỬ (3)</span>
+            </div>
+          </div>
+
+          <!-- Hàng giữa: Lưới Không-Thời Gian Einstein 2D + Ảnh Hố đen M87 + Đồng hồ giây thực 335x335*s + Ổ đáp .poster__seat -->
+          <div class="poster__mid-grid">
+            <div class="poster__spacetime-card" id="anchor-spacetime">
+              <div class="micro-index">MÔ PHỎNG TƯƠNG ĐỐI RỘNG (1916) // ĐỘ CONG KHÔNG–THỜI GIAN</div>
+              <canvas id="spacetimeCanvas" width="420" height="240"></canvas>
+              <div class="poster__spacetime-caption">Di chuyển chuột trên lưới để tạo giếng hấp dẫn bẻ cong không–thời gian</div>
+            </div>
+
+            <div class="poster__m87-card">
+              <img
+                class="parallax-img"
+                data-drift="0.06"
+                src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Black_hole_-_Messier_87_crop_max_res.jpg/1280px-Black_hole_-_Messier_87_crop_max_res.jpg"
+                alt="Hố đen siêu khối lượng Messier 87 (M87)"
+              />
+              <div class="poster__m87-label">
+                <span class="micro-index">EVENT HORIZON TELESCOPE</span>
+                <strong>HỐ ĐEN MESSIER 87 (M87*)</strong>
+              </div>
+            </div>
+
+            <div class="poster__sec-clock-card">
+              <svg class="poster__sec-svg" id="posterSecClock" viewBox="0 0 335 335" aria-label="Đồng hồ giây thực">
+                <circle cx="167.5" cy="167.5" r="160" class="poster__sec-ring" />
+                <line x1="167.5" y1="167.5" x2="167.5" y2="22" class="poster__sec-hand" id="posterSecHand" />
+                <circle cx="167.5" cy="167.5" r="3" class="poster__sec-pivot" />
+              </svg>
+              <div class="poster__sec-readout" id="posterTimeReadout">UTC+7 // 00:00:00</div>
+            </div>
+
+            <!-- Ổ tròn 335x335*s nơi hạt .pip phồng to đáp vào -->
+            <div class="poster__seat" id="posterPipSeat">
+              <div class="micro-index">(Ổ ĐÁP HẠT LƯỢNG TỬ .pip)</div>
+              <div class="poster__seat-formula">E = mc² · E = hf</div>
+            </div>
+          </div>
+
+          <!-- Cụm Kiểm Tra Nhận Thức Đầy Đủ: 4 Câu Tự Kiểm Tra (MT1–MT3) + 3 Câu Quiz Nhanh (gồm Quiz Ảnh Faraday) -->
+          <div class="poster__assessment" id="anchor-assessment">
+            <!-- Cột Trái: 4 câu Tự kiểm tra chuẩn mục tiêu bài học -->
+            <div class="assess-panel" id="selfCheckPanel">
+              <div class="micro-index">5.2 · TỰ KIỂM TRA NHẬN THỨC (4 CÂU ĐỐI CHIẾU MỤC TIÊU MT1 – MT3)</div>
+              <div class="assess-list" id="selfCheckList"></div>
+              <div class="lab-actions">
+                <button type="button" class="btn-swiss" id="btnGradeSelfCheck">[CHẤM BÀI TỰ KIỂM TRA]</button>
+                <button type="button" class="btn-swiss btn-swiss--ghost" id="btnResetSelfCheck">[LÀM LẠI]</button>
+              </div>
+              <div class="lab-feedback" id="selfCheckSummary" aria-live="polite"></div>
+            </div>
+
+            <!-- Cột Phải: 3 câu Quiz tương tác (Huygens, Popov, và Nhận diện ảnh chân dung Michael Faraday) -->
+            <div class="assess-panel" id="quizPanel">
+              <div class="micro-index">5.3 · 3 CÂU QUIZ TƯƠNG TÁC NHANH (CÓ NHẬN DIỆN CHÂN DUNG LỊCH SỬ)</div>
+              <div class="assess-list" id="quizList"></div>
+              <div class="lab-actions">
+                <button type="button" class="btn-swiss" id="btnGradeQuiz">[CHẤM ĐIỂM QUIZ]</button>
+                <button type="button" class="btn-swiss btn-swiss--ghost" id="btnResetQuiz">[ĐẶT LẠI QUIZ]</button>
+              </div>
+              <div class="lab-feedback" id="quizSummary" aria-live="polite"></div>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- ==================================================================
-         CHƯƠNG 7: TUYÊN NGÔN .poster (ĐẨY TỪ TRƯỜNG TỪNG KÝ TỰ + KIỂM TRA NHẬN THỨC)
-                   → RƠI XUỐNG SÂN CHƠI MATTER.JS .field (PHẢN TRỌNG LỰC)
+         CHƯƠNG 07: CƠ CHẾ 09 — SÂN CHƠI VẬT LÍ MATTER.JS (.field CLICK-CLACK
+         & PHẢN TRỌNG LỰC KHI CUỘN NHANH) + FOOTER KHÉP VÒNG
          ================================================================== -->
-    <section class="stage stage-poster-field" id="stagePosterField" aria-label="Chương 7: Tuyên ngôn Vật lí, Tự kiểm tra và Buồng rơi Matter.js">
-
-      <!-- Khung .poster-stage giữ cho .poster thu nhỏ rồi chuyển giao sang Matter.js -->
-      <div class="poster-stage" id="posterStage">
-        <div class="poster" id="mainPoster">
-          <!-- Khung viền SVG 1px trắng tự bù độ dày nét khi thu nhỏ -->
-          <svg class="poster__edge" viewBox="0 0 1440 1617" preserveAspectRatio="none" aria-hidden="true">
-            <rect x="1" y="1" width="1438" height="1615" fill="none" stroke="#FFFFFF" vector-effect="non-scaling-stroke" />
-          </svg>
-
-          <!-- Tiêu đề bậc thang 92*s có lực đẩy từ trường lò xo từng chữ cái (.poster__glyph) -->
-          <div class="poster__hero-type" id="posterMagnetZone">
-            <div class="poster__line poster__say" data-magnet-text="VẬT LÍ HỌC">VẬT LÍ HỌC</div>
-            <div class="poster__line poster__say poster__say--indent-1" data-magnet-text="LÀ HÀNH TRÌNH">LÀ HÀNH TRÌNH</div>
-            <div class="poster__line poster__say poster__say--indent-2" data-magnet-text="KHÔNG GIỚI HẠN (0)">KHÔNG GIỚI HẠN (0)</div>
-
-            <div class="poster__sublines">
-              <div class="poster__line poster__sub" data-magnet-text="QUAN SÁT (1) · 585 TCN">QUAN SÁT (1) · 585 TCN</div>
-              <div class="poster__line poster__sub" data-magnet-text="THỰC NGHIỆM (2) · 1589 PISA">THỰC NGHIỆM (2) · 1589 PISA</div>
-              <div class="poster__line poster__sub" data-magnet-text="LƯỢNG TỬ &amp; TƯƠNG ĐỐI (3) · 1900–NAY">LƯỢNG TỬ &amp; TƯƠNG ĐỐI (3) · 1900–NAY</div>
-            </div>
-          </div>
-
-          <!-- Hàng визуал: Lưới Không-Thời Gian Einstein 2D + Ảnh Hố đen M87 + Đồng hồ giây 335x335 + Ổ .poster__seat -->
-          <div class="poster__visual-band">
-            <div class="poster__spacetime">
-              <div class="micro-kicker">MÔ PHỎNG TƯƠNG TÁC // LƯỚI KHÔNG-THỜI GIAN EINSTEIN (1916)</div>
-              <canvas id="spacetimeCanvas" width="380" height="240" aria-label="Lưới không-thời gian uốn cong theo khối lượng và con trỏ chuột"></canvas>
-              <span class="micro-caption">Rê chuột trên lưới để quan sát độ cong không-thời gian quanh hố đen</span>
-            </div>
-
-            <div class="poster__m87">
-              <div class="parallax-frame">
-                <img
-                  src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Black_hole_-_Messier_87_crop_max_res.jpg/1280px-Black_hole_-_Messier_87_crop_max_res.jpg"
-                  alt="Ảnh chụp Hố đen siêu khối lượng tại tâm thiên hà Messier 87"
-                  class="parallax-img"
-                  data-drift="0.06"
-                />
-              </div>
-              <span class="micro-caption">MESSIER 87 BLACK HOLE // VẬT LÍ THIÊN VĂN HIỆN ĐẠI</span>
-            </div>
-
-            <div class="poster__sec-clock">
-              <svg viewBox="0 0 335 335" class="sec-clock-svg" aria-label="Đồng hồ giây thực 335x335">
-                <circle cx="167.5" cy="167.5" r="165" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
-                <circle cx="167.5" cy="167.5" r="3" fill="#FFFFFF" />
-                <line id="posterSecHand" x1="167.5" y1="167.5" x2="167.5" y2="18" stroke="#E63B2E" stroke-width="1.5" />
-              </svg>
-              <span class="micro-caption">THỜI GIAN THỰC // Δt RELATIVISTIC</span>
-            </div>
-
-            <!-- Ổ đáp tròn 335x335*s cho hạt .pip -->
-            <div class="poster__seat" id="posterSeat">
-              <div class="poster__seat-info">
-                <span>(ĐÍCH ĐÁP HẠT LƯỢNG TỬ .pip)</span>
-                <strong>h = 6.626 × 10⁻³⁴ J·s</strong>
-                <span>Cuộn xuống để thả rơi toàn bộ tấm Poster này vào buồng Matter.js!</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- CỤM KIỂM TRA NHẬN THỨC TOÀN DIỆN (4 CÂU TỰ KIỂM TRA MT1-MT3 + 3 CÂU QUIZ NHÓM 1) -->
-          <div class="poster__assessment" id="assessmentSection">
-
-            <!-- PHẦN A: 4 CÂU TỰ KIỂM TRA NHẬN THỨC (MT1–MT3) -->
-            <div class="assess-plate">
-              <div class="micro-kicker">PHẦN A // TỰ KIỂM TRA NHẬN THỨC BÀI HỌC (ĐỐI CHIẾU MT1 · MT2 · MT3)</div>
-              <h3 class="assess-plate__title">4 CÂU HỎI TỰ KIỂM TRA KIẾN THỨC CỐT LÕI</h3>
-
-              <div class="self-check-grid" id="selfCheckContainer">
-                <!-- Render và chấm điểm từ physics.js / data.js -->
-              </div>
-
-              <div class="lab-actions">
-                <button type="button" class="swiss-btn swiss-btn--primary" id="btnGradeSelfCheck">[CHẤM BÀI TỰ KIỂM TRA (4 CÂU)]</button>
-                <button type="button" class="swiss-btn" id="btnResetSelfCheck">[LÀM LẠI TỰ KIỂM TRA]</button>
-              </div>
-              <div class="lab-feedback" id="selfCheckSummary" role="status" aria-live="polite"></div>
-            </div>
-
-            <!-- PHẦN B: 3 CÂU QUIZ THUYẾT TRÌNH NHÓM 1 (CÓ NHẬN DIỆN ẢNH MICHAEL FARADAY) -->
-            <div class="assess-plate">
-              <div class="micro-kicker">PHẦN B // MINI-QUIZ TƯƠNG TÁC NHÓM 1 (3 CÂU HỎI TRẮC NGHIỆM &amp; NHẬN DIỆN CHÂN DUNG)</div>
-              <h3 class="assess-plate__title">THỬ THÁCH NHANH CÙNG MINH QUÂN &amp; TUẤN MINH</h3>
-
-              <div class="quiz-grid" id="quizContainer">
-                <!-- Render từ data.js / physics.js gồm cả câu hỏi 4 ảnh thật nhận diện Michael Faraday -->
-              </div>
-
-              <div class="lab-actions">
-                <button type="button" class="swiss-btn swiss-btn--primary" id="btnGradeQuiz">[KIỂM TRA ĐÁP ÁN QUIZ]</button>
-                <button type="button" class="swiss-btn" id="btnResetQuiz">[ĐẶT LẠI QUIZ]</button>
-              </div>
-              <div class="lab-feedback" id="quizSummary" role="status" aria-live="polite"></div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-
-      <!-- CƠ CHẾ 09: SÂN CHƠI VẬT LÍ MATTER.JS (.field) CÓ PHẢN TRỌNG LỰC KHI CUỘN NHANH -->
-      <div class="field" id="matterField" aria-label="Sân chơi vật lí Matter.js — Bấm chuột để thả các thẻ công thức vật lí">
+    <section class="stage stage--field" id="sec-playground">
+      <div class="field" id="matterField" title="Bấm chuột để thả rơi thẻ công thức Vật lí · Cuộn nhanh để kích hoạt phản trọng lực">
+        <!-- Lưới kỹ thuật nét đứt & 2 đường chéo động tính bằng Math.hypot / Math.atan2 -->
         <div class="field__axis field__axis--h" aria-hidden="true"></div>
         <div class="field__axis field__axis--v" aria-hidden="true"></div>
         <div class="field__diag field__diag--1" id="fieldDiag1" aria-hidden="true"></div>
         <div class="field__diag field__diag--2" id="fieldDiag2" aria-hidden="true"></div>
 
         <div class="field__hud">
-          <span>MATTER.JS CHAMBER // GRAVITY: <strong id="fieldGravityReadout">+1.00 g</strong></span>
-          <span>VẬT THỂ TRONG BUỒNG: <strong id="fieldBodyCount">01 / 30</strong></span>
-          <button type="button" class="field__clear-btn" id="btnClearField">[DỌN BUỒNG THÍ NGHIỆM ×]</button>
+          <span class="micro-index">BUỒNG THÍ NGHIỆM MATTER.JS // CLICK-CLACK PHYSICS SANDBOX (TỐI ĐA 30 VẬT THỂ)</span>
+          <span class="micro-index" id="fieldGravityStatus">TRỌNG TRƯỜNG: g = +1.00 (CUỘN NHANH ĐỂ ĐẢO PHẢN TRỌNG LỰC -0.20)</span>
         </div>
 
         <div class="field__prompt" id="fieldPrompt">
           <span>Click...</span>
-          <span>Thả công thức...</span>
+          <span>Thả công thức Vật lí...</span>
           <span>click, clack, click...</span>
         </div>
 
-        <!-- Nơi chứa các phần tử DOM đồng bộ tọa độ với Matter.js bodies -->
+        <!-- Nơi chứa các phần tử DOM đồng bộ trực tiếp với Matter.js bodies (bao gồm cả tấm .poster rơi xuống) -->
         <div class="field__bodies" id="fieldBodies"></div>
       </div>
     </section>
@@ -1037,60 +917,39 @@
   </main>
 
   <!-- ====================================================================
-       CHƯƠNG 8: FOOTER KHÉP VÒNG (.footer)
+       FOOTER KHÉP VÒNG (.footer)
        ==================================================================== -->
-  <footer class="footer" id="mainFooter" aria-label="Lời cảm ơn và thông tin Nhóm 1">
-    <svg class="logo-svg footer__svg" viewBox="0 0 1401 215" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      <g class="logo-svg__group" fill="#FFFFFF">
-        <g class="footer-letter"><path d="M8 12 H54 L118 164 L182 12 H226 L138 205 H96 Z" /></g>
-        <g class="footer-letter">
-          <path d="M312 42 L232 205 H275 L293 167 H375 L393 205 H437 L357 42 Z M308 133 L334 77 L360 133 Z" />
-          <path d="M315 6 L334 -14 L353 6 H338 L334 -1 L330 6 Z" transform="translate(0, 22)" />
-          <circle cx="334" cy="211" r="7" />
-        </g>
-        <g class="footer-letter"><path d="M462 12 H638 V49 H572 V205 H528 V49 H462 Z" /></g>
-        <g class="footer-letter"><rect x="702" y="96" width="98" height="14" /></g>
-        <g class="footer-letter"><path d="M876 12 H922 V168 H1042 V205 H876 Z" /></g>
-        <g class="footer-letter">
-          <rect x="1102" y="42" width="46" height="163" />
-          <path d="M1112 30 L1145 4 H1172 L1132 30 Z" />
-        </g>
-        <g class="footer-letter">
-          <path d="M1220 42 H1258 V205 H1220 Z" />
-          <path d="M1336 40 C1376 40 1396 72 1396 123 C1396 174 1376 207 1336 207 C1296 207 1276 174 1276 123 C1276 72 1296 40 1336 40 Z M1336 74 C1316 74 1310 92 1310 123 C1310 154 1316 173 1336 173 C1356 173 1362 154 1362 123 C1362 92 1356 74 1336 74 Z" />
-        </g>
-      </g>
+  <footer class="footer" id="siteFooter">
+    <svg class="footer__svg" viewBox="0 0 1401 215" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g class="footer__glyph"><text x="0" y="182" class="footer__svg-text">V</text></g>
+      <g class="footer__glyph"><text x="220" y="182" class="footer__svg-text">Ậ</text></g>
+      <g class="footer__glyph"><text x="455" y="182" class="footer__svg-text">T</text></g>
+      <g class="footer__glyph"><text x="725" y="182" class="footer__svg-text">L</text></g>
+      <g class="footer__glyph"><text x="935" y="182" class="footer__svg-text">Í</text></g>
+      <g class="footer__glyph"><text x="1080" y="182" class="footer__svg-text">10</text></g>
     </svg>
 
     <div class="footer__bar">
-      <div class="line">
-        <span class="line__in">“Cảm ơn cô và các bạn đã lắng nghe bài thuyết trình của Nhóm 1! Nếu có ý kiến đóng góp, xin mọi người chia sẻ ạ!”</span>
-      </div>
-      <div class="line">
-        <span class="line__in">NGUỒN TƯ LIỆU: SGK VẬT LÍ 10 · CHUYÊN ĐỀ HỌC TẬP VẬT LÍ 10 · WIKIMEDIA COMMONS · WIKIPEDIA</span>
-      </div>
+      <span>“Cảm ơn cô và các bạn đã lắng nghe bài thuyết trình của Nhóm 1! Nếu có ý kiến đóng góp, xin mọi người chia sẻ ạ!”</span>
+      <span>NGUỒN: SGK VẬT LÍ 10 · CHUYÊN ĐỀ VẬT LÍ 10 · WIKIMEDIA COMMONS · WIKIPEDIA</span>
     </div>
 
     <div class="footer__box">
-      <div class="line">
-        <span class="line__in">NHÓM 1: ĐĂNG QUANG (LEADER/EDITOR) · MINH QUÂN · PHÚ QUANG · TUẤN MINH</span>
-      </div>
+      <span>NHÓM 1: ĐĂNG QUANG (LEADER/EDITOR) · MINH QUÂN · PHÚ QUANG · TUẤN MINH</span>
+      <a href="#sec-intro" class="footer__top-link">[↑ LÊN ĐẦU TRANG]</a>
     </div>
   </footer>
 
   <!-- ====================================================================
-       CƠ CHẾ 10: LỚP GHI CHÚ GIẢNG VIÊN & LỜI DẪN (18 THẺ <aside class="note">)
+       CƠ CHẾ 10: CONTAINER CHỨA 18 THẺ GHI CHÚ (<aside class="note">)
        ==================================================================== -->
-  <div class="notes-layer" id="notesLayer" aria-label="18 ghi chú thuyết trình và giải thích kiến trúc"></div>
+  <div class="notes-layer" id="notesLayer" aria-label="Lớp ghi chú thuyết trình và kỹ thuật"></div>
 
-  <!-- ====================================================================
-       THƯ VIỆN CDN & 3 TỆP SCRIPT CỔ ĐIỂN (CHẠY THẲNG FILE:// VÀ GITHUB PAGES)
-       ==================================================================== -->
+  <!-- THƯ VIỆN CDN & 3 TỆP SCRIPT CỔ ĐIỂN (CHẠY THẲNG FILE:// VÀ GITHUB PAGES) -->
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
-
   <script src="data.js"></script>
   <script src="physics.js"></script>
   <script src="motion.js"></script>
