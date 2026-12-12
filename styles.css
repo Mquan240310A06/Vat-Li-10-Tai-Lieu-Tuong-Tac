@@ -2732,3 +2732,40 @@ circle.gauge__guide {
   position: relative;
   overflow: hidden;
 }
+
+
+/* ==========================================================================
+   PATCH FIXES V2 — GAUGE SVG, .field HEIGHT, QUIZ TEXT, PORTRAIT IMAGES
+   ========================================================================== */
+svg.gauge__svg,
+.gauge__svg * {
+  pointer-events: none !important;
+}
+
+.chapter--field .field,
+#field-playground,
+.field {
+  min-height: 560px !important;
+  height: 680px !important;
+  display: block !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+#sec-check .quiz-card,
+#sec-check .quiz-card *:not(button):not(.badge),
+#sec-check label,
+#sec-check h3,
+#sec-check h4 {
+  color: #000000 !important;
+}
+
+.chapter img:not(.ground__img),
+.fan img,
+.win img,
+.deck img,
+#sec-check img {
+  max-width: 100% !important;
+  max-height: 420px !important;
+  object-fit: cover !important;
+}
